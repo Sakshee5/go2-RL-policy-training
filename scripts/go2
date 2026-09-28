@@ -8,14 +8,22 @@ if [[ $# -gt 0 ]]; then shift; fi
 export UV_CACHE_DIR="${UV_CACHE_DIR:-$ROOT/outputs/uv-cache}"
 case "$component" in
   train)
+    export UV_PROJECT_ENVIRONMENT="$ROOT/simulation/go2/mjlab/.venv"
+    export MPLCONFIGDIR="${MPLCONFIGDIR:-$ROOT/outputs/matplotlib}"
+    export WARP_CACHE_PATH="${WARP_CACHE_PATH:-$ROOT/outputs/warp-cache}"
     extra="${GO2_TRAIN_EXTRA:-cpu}"
     [[ "$extra" == cpu || "$extra" == cu128 ]] || { echo 'GO2_TRAIN_EXTRA must be cpu or cu128' >&2; exit 2; }
     if [[ "$extra" == cu128 ]]; then export UV_PROJECT_ENVIRONMENT="$ROOT/simulation/go2/mjlab/.venv-cu128"; fi
     exec uv run --locked --project simulation/go2/mjlab --extra "$extra" "$@" ;;
   deploy)
+    export UV_PROJECT_ENVIRONMENT="$ROOT/robots/go2/runtime/.venv"
     export CYCLONEDDS_HOME="$ROOT/third_party/cyclonedds/install"
     exec uv run --locked --project robots/go2/runtime "$@" ;;
-  animate) exec uv run --locked --project tools/robot_animator "$@" ;;
-  artifacts) exec uv run --locked --project tools/policy_artifacts "$@" ;;
+  animate)
+    export UV_PROJECT_ENVIRONMENT="$ROOT/tools/robot_animator/.venv"
+    exec uv run --locked --project tools/robot_animator "$@" ;;
+  artifacts)
+    export UV_PROJECT_ENVIRONMENT="$ROOT/tools/policy_artifacts/.venv"
+    exec uv run --locked --project tools/policy_artifacts "$@" ;;
   *) echo 'Usage: scripts/go2 {train|deploy|animate|artifacts} <command> [args...]' >&2; exit 2 ;;
 esac

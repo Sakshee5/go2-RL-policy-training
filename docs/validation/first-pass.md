@@ -19,6 +19,7 @@ The correction has seven independently derived rotation-matrix regression cases,
 | Check | Result |
 | --- | --- |
 | Fresh application environments | Installed each component into a new local environment with its committed lock; native CycloneDDS rebuilt from recorded revision. |
+| Independent Git clone | Cloned the committed repository to `/tmp/go2-monorepo-clone-check`, installed animator with its locked dependencies, and loaded the model. All three first-party package imports resolved inside that clone. Training/deployment were tested in fresh environments in the main checkout, not separately bootstrapped in this clone. |
 | Critical dependency comparison | Existing versions preserved, including MuJoCo 3.11.0 / 3.12.0 / 3.13.0, Torch 2.7.1 variants, W&B 0.28.2 and Warp 1.17.0. Animator gains PyYAML through shared contracts. |
 | Training suite | 38 passed, including reference validation, export, task configuration and registration idempotence. |
 | Deployment suite | 42 passed, including the seven new rotation cases; supervisor, stream reset and per-step PD tests retained. |

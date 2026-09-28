@@ -4,6 +4,8 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 export UV_CACHE_DIR="${UV_CACHE_DIR:-$ROOT/outputs/uv-cache}"
 component="${1:-all}"
+# Each component has an explicit environment; do not inherit another project's override.
+unset UV_PROJECT_ENVIRONMENT
 case "$component" in train|deploy|animate|artifacts|all) ;; *) echo 'Usage: scripts/bootstrap.sh {train|deploy|animate|artifacts|all}' >&2; exit 2;; esac
 if [[ "$component" == train || "$component" == all ]]; then
   git submodule update --init --recursive third_party/mjlab
