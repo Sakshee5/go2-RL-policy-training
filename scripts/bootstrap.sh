@@ -9,7 +9,7 @@ unset UV_PROJECT_ENVIRONMENT
 case "$component" in train|deploy|animate|artifacts|all) ;; *) echo 'Usage: scripts/bootstrap.sh {train|deploy|animate|artifacts|all}' >&2; exit 2;; esac
 if [[ "$component" == train || "$component" == all ]]; then
   git submodule update --init --recursive third_party/mjlab
-  extra="${GO2_TRAIN_EXTRA:-cpu}"
+  extra="${GO2_TRAIN_EXTRA:-cu128}"
   [[ "$extra" == cpu || "$extra" == cu128 ]] || { echo 'GO2_TRAIN_EXTRA must be cpu or cu128' >&2; exit 2; }
   if [[ "$extra" == cu128 ]]; then export UV_PROJECT_ENVIRONMENT="$ROOT/simulation/go2/mjlab/.venv-cu128"; fi
   uv sync --locked --project simulation/go2/mjlab --extra "$extra" --python 3.12

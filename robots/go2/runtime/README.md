@@ -41,3 +41,5 @@ Use `--animation-bundle policies/go2/marking-v1` with the controller to enable t
 Teleoperation: `W/S` forward velocity, `A/D` lateral velocity, `Q/E` yaw, `I/K` pitch, `J/L` roll, `O/H` height, `X` stop velocity/yaw, `Z` zero all. See CLI help for hardware/interface selection and other controls. These quickstarts use the local simulator defaults; the migration itself does not add hardware validation.
 
 Run package checks with `./scripts/go2 deploy python -m pytest robots/go2/runtime/tests`. Robot configuration and model artifacts are owned by sibling/root directories rather than embedded in the Python source. Runtime V6 support was omitted from this first pass.
+
+Device selection: controller and inference dry-run already prefer `cuda:0` when `torch.cuda.is_available()` is true and otherwise use CPU. Omit `--device` for this behavior. Use `--device cuda:0` to require GPU or `--device cpu` to force CPU. This selects policy inference; the interactive native MuJoCo simulation and animator IK remain CPU computations.

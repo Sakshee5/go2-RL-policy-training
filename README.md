@@ -21,7 +21,7 @@ mkdir -p outputs
 ./scripts/go2 animate robot-animator-export tools/robot_animator/examples/territory_marking.json outputs/territory_marking.npz
 ```
 
-Install training dependencies with `./scripts/bootstrap.sh train`. CPU is the default; select the separately supported CUDA extra with `GO2_TRAIN_EXTRA=cu128 ./scripts/bootstrap.sh train` and the same variable when using `./scripts/go2 train …`. See [training](simulation/go2/mjlab/README.md) for task discovery and workflow locations.
+Install training dependencies with `./scripts/bootstrap.sh train`. The default is the CUDA 12.8 environment (`.venv-cu128`); training uses GPU 0 when CUDA is available and falls back to CPU otherwise. For the smaller CPU-only installation, use `GO2_TRAIN_EXTRA=cpu` for both bootstrap and launcher. See [training](simulation/go2/mjlab/README.md) for task discovery and workflow locations.
 
 Deployment needs the pinned native CycloneDDS installation as well as Python dependencies. Start with [runtime setup and simulation](robots/go2/runtime/README.md). `./scripts/bootstrap.sh all` installs all three application environments and the small artifact-transfer environment.
 

@@ -16,7 +16,7 @@ from go2_rl_skills_v1.task_families.locomotion.config.go2.env_cfgs import unitre
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--device", default="cpu")
+    parser.add_argument("--device", default="cuda:0" if torch.cuda.is_available() else "cpu")
     parser.add_argument("--steps", type=int, default=8)
     parser.add_argument("--num-envs", type=int, default=2)
     parser.add_argument("--output", type=Path, required=True)

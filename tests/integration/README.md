@@ -11,6 +11,10 @@ or policy files are failures, never skips. Workers run with Python isolated mode
 without `PYTHONPATH` or `GO2_REPO_ROOT`, from temporary directories outside the
 checkout. Packages must be installed in their respective environments.
 
+Training uses `.venv-cu128` by default, matching bootstrap. Set `GO2_TRAIN_EXTRA=cpu`
+if you installed the CPU-only `.venv`. These numerical integration checks explicitly
+hide CUDA devices so their CPU reference comparisons remain deterministic.
+
 Coverage:
 
 - Export a deterministic marking actor in training and load that exact bundle in

@@ -7,8 +7,12 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[2]
+TRAIN_EXTRA = os.environ.get("GO2_TRAIN_EXTRA", "cu128")
+if TRAIN_EXTRA not in {"cpu", "cu128"}:
+    raise ValueError("GO2_TRAIN_EXTRA must be cpu or cu128")
+TRAIN_VENV = ".venv" if TRAIN_EXTRA == "cpu" else ".venv-cu128"
 ENVIRONMENTS = {
-    "training": ROOT / "simulation/go2/mjlab/.venv/bin/python",
+    "training": ROOT / "simulation/go2/mjlab" / TRAIN_VENV / "bin/python",
     "runtime": ROOT / "robots/go2/runtime/.venv/bin/python",
     "animator": ROOT / "tools/robot_animator/.venv/bin/python",
 }

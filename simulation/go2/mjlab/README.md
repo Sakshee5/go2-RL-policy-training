@@ -11,7 +11,7 @@ From the monorepo root:
 ./scripts/go2 train python -m pytest simulation/go2/mjlab/tests
 ```
 
-CPU is the default installation. Use `GO2_TRAIN_EXTRA=cu128` for both bootstrap and launcher to select the CUDA extra. The CUDA stack preserves the inherited Torch constraint; changing it requires validation against the target host.
+CUDA (`cu128`, `.venv-cu128`) is the default installation. The root training launcher uses GPU 0 when CUDA is available and falls back to CPU otherwise. Use `GO2_TRAIN_EXTRA=cpu` for both bootstrap and launcher for a smaller CPU-only installation (`.venv`). Explicit `--gpu-ids None` forces CPU execution even in the CUDA environment; explicit GPU requests are preserved and fail normally if unavailable. The CUDA stack preserves the inherited Torch constraint; changing it requires validation against the target host.
 
 | Task ID | Purpose |
 | --- | --- |

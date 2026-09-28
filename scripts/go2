@@ -11,9 +11,13 @@ case "$component" in
     export UV_PROJECT_ENVIRONMENT="$ROOT/simulation/go2/mjlab/.venv"
     export MPLCONFIGDIR="${MPLCONFIGDIR:-$ROOT/outputs/matplotlib}"
     export WARP_CACHE_PATH="${WARP_CACHE_PATH:-$ROOT/outputs/warp-cache}"
-    extra="${GO2_TRAIN_EXTRA:-cpu}"
+    extra="${GO2_TRAIN_EXTRA:-cu128}"
     [[ "$extra" == cpu || "$extra" == cu128 ]] || { echo 'GO2_TRAIN_EXTRA must be cpu or cu128' >&2; exit 2; }
     if [[ "$extra" == cu128 ]]; then export UV_PROJECT_ENVIRONMENT="$ROOT/simulation/go2/mjlab/.venv-cu128"; fi
+    if [[ "${1:-}" == train ]]; then
+      shift
+      exec uv run --locked --project simulation/go2/mjlab --extra "$extra" python "$ROOT/scripts/train.py" "$@"
+    fi
     exec uv run --locked --project simulation/go2/mjlab --extra "$extra" "$@" ;;
   deploy)
     export UV_PROJECT_ENVIRONMENT="$ROOT/robots/go2/runtime/.venv"
