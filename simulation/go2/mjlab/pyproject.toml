@@ -1,0 +1,68 @@
+[project]
+name = "go2-rl-skills-v1"
+version = "0.1.0"
+description = "Project-owned MJLab Go2 starter workflows, examples, and custom tasks."
+readme = "README.md"
+authors = [
+    { name = "Tony Fortunato", email = "afortunato@chewy.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "robot-contracts",
+    "go2-description",
+    "mjlab",
+    # MJLab v1.6.0's RSL-RL writer still uses the pre-0.29 W&B settings API.
+    "wandb<0.29",
+]
+
+[project.optional-dependencies]
+# Torch 2.11+cu128 initializes unreliably against this host's CUDA 12.8 driver.
+# Keep the explicit cu128 install on the oldest supported MJLab Torch line until
+# the host driver is upgraded and the newer line is revalidated.
+cu128 = [
+    "torch==2.7.1",
+]
+cpu = [
+    "torch==2.7.1",
+]
+
+[project.scripts]
+go2-rl-skills-v1 = "go2_rl_skills_v1:main"
+
+[project.entry-points."mjlab.tasks"]
+go2_rl_skills_v1 = "go2_rl_skills_v1.tasks"
+
+[build-system]
+requires = ["uv_build>=0.10.6,<0.11.0"]
+build-backend = "uv_build"
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "nvidia"
+url = "https://pypi.nvidia.com/"
+explicit = true
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", extra = "cpu", marker = "sys_platform != 'darwin'" },
+    { index = "pytorch-cu128", extra = "cu128", marker = "sys_platform != 'darwin'" },
+]
+warp-lang = { index = "nvidia", marker = "sys_platform != 'darwin'" }
+mjlab = { path = "../../../third_party/mjlab", editable = true }
+robot-contracts = { path = "../../../common/contracts", editable = true }
+go2-description = { path = "../../../robots/go2/description", editable = true }
+
+[tool.uv]
+conflicts = [[{extra = "cpu"}, {extra = "cu128"}]]
+
+[dependency-groups]
+dev = ["pytest>=9.1.1"]

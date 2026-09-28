@@ -1,0 +1,66 @@
+1789149948.151822 [121]     python: config: //CycloneDDS/Domain/General: 'NetworkInterfaceAddress': deprecated element (CYCLONEDDS_URI+0 line 1)
+1789149948.155286 [121]     python: selected interface "lo" is not multicast-capable: disabling multicast
+Closed-loop controller listening on rt/lowstate (domain=121, interface=lo)
+Policy config: go2_posture_v5 / go2_joint_position_v1
+Checkpoint: /home/afortunato/projects/go2-marking-demo/worktrees/deployment/checkpoints/posture_control/model_12596.ts
+Command: +0.00, +0.00, +0.00, +0.00, +0.00, +0.00
+Keyboard teleop: W/S vx, A/D vy, Q/E yaw, I/K pitch, J/L roll, O/H height, X stop velocity, Z zero all, B ramp neutral, M mark.
+[teleop] vx=+0.00, vy=+0.00, yaw=+0.00, pitch=+0.00, roll=+0.00, height=+0.00
+[controller] updates=40 action_norm=2.213 q0=-0.345 q1=+0.924 q2=-1.643
+[controller] updates=142 action_norm=1.645 q0=-0.281 q1=+0.952 q2=-1.668
+[controller] updates=246 action_norm=1.630 q0=-0.280 q1=+0.950 q2=-1.669
+[controller] updates=346 action_norm=1.621 q0=-0.279 q1=+0.949 q2=-1.670
+[controller] updates=448 action_norm=1.614 q0=-0.278 q1=+0.949 q2=-1.670
+[teleop] vx=+0.00, vy=+0.00, yaw=+0.00, pitch=+0.00, roll=+0.00, height=+0.00
+[teleop] WALK -> RAMP_TO_ZERO (control time 2.02s)
+[controller] updates=549 action_norm=1.608 q0=-0.277 q1=+0.948 q2=-1.670
+[teleop] RAMP_TO_ZERO -> SETTLE (control time 2.52s)
+[controller] updates=651 action_norm=1.604 q0=-0.276 q1=+0.947 q2=-1.670
+[teleop] SETTLE -> ANIMATE (control time 2.82s)
+[controller] updates=754 action_norm=1.603 q0=+0.150 q1=+0.650 q2=-1.550
+[controller] updates=857 action_norm=1.603 q0=-0.266 q1=+0.679 q2=-1.595
+[controller] updates=959 action_norm=1.603 q0=-0.332 q1=+0.763 q2=-1.730
+[controller] updates=1061 action_norm=1.603 q0=-0.457 q1=+0.777 q2=-1.749
+[controller] updates=1163 action_norm=1.603 q0=-0.326 q1=+0.762 q2=-1.718
+[controller] updates=1264 action_norm=1.603 q0=-0.258 q1=+0.762 q2=-1.718
+[controller] updates=1366 action_norm=1.603 q0=-0.452 q1=+0.762 q2=-1.718
+[controller] updates=1468 action_norm=1.603 q0=-0.299 q1=+0.762 q2=-1.718
+[controller] updates=1569 action_norm=1.603 q0=-0.236 q1=+0.762 q2=-1.718
+[controller] updates=1671 action_norm=1.603 q0=-0.548 q1=+0.762 q2=-1.718
+[controller] updates=1772 action_norm=1.603 q0=-0.484 q1=+0.764 q2=-1.722
+[controller] updates=1873 action_norm=1.603 q0=-0.494 q1=+0.782 q2=-1.758
+[controller] updates=1975 action_norm=1.603 q0=-0.362 q1=+0.665 q2=-1.573
+[controller] updates=2077 action_norm=1.603 q0=-0.350 q1=+0.650 q2=-1.550
+[controller] updates=2180 action_norm=1.603 q0=-0.144 q1=+0.650 q2=-1.550
+[controller] updates=2283 action_norm=1.603 q0=-0.028 q1=+0.650 q2=-1.550
+[teleop] ANIMATE -> RETURN (control time 10.53s)
+[controller] updates=2386 action_norm=2.539 q0=-0.026 q1=+0.724 q2=-1.565
+[teleop] RETURN -> WALK (control time 10.83s)
+[controller] updates=2487 action_norm=1.666 q0=-0.207 q1=+0.959 q2=-1.592
+[controller] waiting for LowState progress; playback canceled, waiting for fresh state.
+[controller] updates=2595 action_norm=2.288 q0=-0.330 q1=+0.892 q2=-1.609
+[controller] updates=2699 action_norm=1.720 q0=-0.287 q1=+0.955 q2=-1.671
+[controller] updates=2799 action_norm=1.707 q0=-0.285 q1=+0.953 q2=-1.671
+[controller] updates=2902 action_norm=1.695 q0=-0.284 q1=+0.951 q2=-1.671
+[controller] updates=3003 action_norm=1.686 q0=-0.282 q1=+0.950 q2=-1.671
+[controller] updates=3105 action_norm=1.677 q0=-0.281 q1=+0.949 q2=-1.671
+[controller] updates=3206 action_norm=1.669 q0=-0.280 q1=+0.948 q2=-1.671
+[controller] updates=3306 action_norm=1.662 q0=-0.279 q1=+0.947 q2=-1.671
+[controller] updates=3409 action_norm=1.655 q0=-0.277 q1=+0.947 q2=-1.671
+[controller] updates=3512 action_norm=1.649 q0=-0.276 q1=+0.946 q2=-1.671
+[controller] updates=3613 action_norm=1.643 q0=-0.275 q1=+0.945 q2=-1.671
+[controller] updates=3714 action_norm=1.637 q0=-0.275 q1=+0.945 q2=-1.671
+[controller] updates=3819 action_norm=1.632 q0=-0.274 q1=+0.944 q2=-1.671
+[controller] updates=3920 action_norm=1.627 q0=-0.273 q1=+0.944 q2=-1.670
+[controller] updates=4021 action_norm=1.622 q0=-0.272 q1=+0.943 q2=-1.670
+[controller] updates=4122 action_norm=1.618 q0=-0.271 q1=+0.943 q2=-1.670
+[controller] updates=4225 action_norm=1.613 q0=-0.271 q1=+0.943 q2=-1.670
+[controller] updates=4327 action_norm=1.609 q0=-0.270 q1=+0.942 q2=-1.670
+[controller] updates=4431 action_norm=1.605 q0=-0.269 q1=+0.942 q2=-1.670
+[controller] updates=4535 action_norm=1.602 q0=-0.269 q1=+0.942 q2=-1.670
+[controller] updates=4638 action_norm=1.598 q0=-0.268 q1=+0.941 q2=-1.670
+[controller] updates=4741 action_norm=1.595 q0=-0.268 q1=+0.941 q2=-1.669
+[controller] updates=4841 action_norm=1.592 q0=-0.267 q1=+0.941 q2=-1.669
+[controller] updates=4945 action_norm=1.589 q0=-0.267 q1=+0.940 q2=-1.669
+[controller] updates=5047 action_norm=1.586 q0=-0.266 q1=+0.940 q2=-1.669
+[controller] waiting for LowState progress; playback canceled, waiting for fresh state.

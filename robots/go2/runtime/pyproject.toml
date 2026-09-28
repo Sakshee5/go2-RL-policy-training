@@ -1,0 +1,40 @@
+[project]
+name = "dog-training-deploy"
+version = "0.1.0"
+description = "Project-owned deployment-style tools for local Go2 validation."
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "robot-contracts",
+    "go2-description",
+    "mujoco",
+    "numpy",
+    "pygame",
+    "pyyaml",
+    "torch",
+    "unitree_sdk2py",
+]
+
+[project.scripts]
+dog-training-lowstate-monitor = "dog_training_deploy.cli.lowstate_monitor:main"
+dog-training-posture-inference-dryrun = "dog_training_deploy.cli.posture_inference_dryrun:main"
+dog-training-posture-controller = "dog_training_deploy.cli.posture_controller:main"
+dog-training-mujoco-sim = "dog_training_deploy.cli.mujoco_sim:main"
+
+[build-system]
+requires = ["uv_build>=0.10.6,<0.11.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+unitree_sdk2py = { path = "../../../third_party/unitree_sdk2_python", editable = true }
+robot-contracts = { path = "../../../common/contracts", editable = true }
+go2-description = { path = "../description", editable = true }
+torch = { index = "pytorch-cu128", marker = "sys_platform != 'darwin'" }
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[dependency-groups]
+dev = ["pytest>=9.1.1"]

@@ -1,0 +1,354 @@
+from __future__ import annotations
+
+import argparse
+import math
+import time
+from pathlib import Path
+from go2_description import repository_root
+from threading import Lock
+
+import torch
+from unitree_sdk2py.core.channel import (
+    ChannelPublisher,
+    ChannelSubscriber,
+)
+from unitree_sdk2py.idl.unitree_go.msg.dds_ import LowCmd_, LowState_
+from unitree_sdk2py.utils.crc import CRC
+
+from dog_training_deploy.cli.keyboard_command import KeyboardCommandSource
+from dog_training_deploy.go2.state_stream import StateStreamClock
+from dog_training_deploy.go2.animation_runtime import AnimationBundle
+from dog_training_deploy.go2.animation_supervisor import AnimationState, AnimationSupervisor, StateHealth
+from dog_training_deploy.config import add_channel_arguments, channel_config_from_args
+from dog_training_deploy.dds import initialize_unitree_dds
+from dog_training_deploy.go2.hardware import (
+    HARDWARE_DAMP_KD,
+    confirm_hardware_takeover,
+    make_low_cmd,
+    publish_damp,
+    release_sport_mode,
+)
+from dog_training_deploy.go2.policy_config import resolve_policy_config
+from dog_training_deploy.go2.policy_registry import make_policy_adapters
+from dog_training_deploy.go2.posture_runtime import (
+    GO2_DAMPING,
+    GO2_JOINT_IDS_MAP,
+    GO2_STIFFNESS,
+    clamp_command,
+    extract_action_tensor,
+    load_posture_policy,
+    resolve_device,
+)
+
+
+class LatestLowState:
+    def __init__(self) -> None:
+        self._lock = Lock()
+        self._msg: LowState_ | None = None
+        self._updates = 0
+        self._received_at = 0.0
+
+    def handle(self, msg: LowState_) -> None:
+        with self._lock:
+            self._msg = msg
+            self._updates += 1
+            self._received_at = time.perf_counter()
+
+    def snapshot(self) -> tuple[LowState_ | None, int, float]:
+        with self._lock:
+            return self._msg, self._updates, self._received_at
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--policy-config", type=Path, help="Path to a three-field policy.yaml bundle config.")
+    parser.add_argument("--checkpoint", type=Path, help="Legacy direct V5 TorchScript path.")
+    parser.add_argument(
+        "--animation-bundle", type=Path,
+        help="Self-contained marking bundle directory (policy.yaml, metadata.json, reference.npz).",
+    )
+    add_channel_arguments(parser)
+    parser.add_argument("--device", default=resolve_device())
+    parser.add_argument(
+        "--command",
+        type=float,
+        nargs=6,
+        default=(0.0, 0.0, 0.0, 0.0, 0.0, 0.0),
+        metavar=("VX", "VY", "YAW", "PITCH", "ROLL", "HEIGHT"),
+        help="Fixed 6D posture command used for closed-loop control.",
+    )
+    parser.add_argument(
+        "--control-dt",
+        type=float,
+        default=0.02,
+        help="Controller period in seconds.",
+    )
+    parser.add_argument(
+        "--log-period",
+        type=float,
+        default=0.5,
+        help="Seconds between status summaries.",
+    )
+    parser.add_argument(
+        "--teleop",
+        action="store_true",
+        help="Read incremental 6D posture commands from the keyboard.",
+    )
+    parser.add_argument(
+        "--yes",
+        action="store_true",
+        help="Skip the hardware takeover confirmation prompt.",
+    )
+    parser.add_argument(
+        "--damp-kd",
+        type=float,
+        default=HARDWARE_DAMP_KD,
+        help="Velocity damping gain applied to every actuator on hardware exit.",
+    )
+    return parser.parse_args()
+
+
+def main() -> int:
+    """Run posture checkpoint inference and publish Unitree LowCmd targets."""
+
+    args = parse_args()
+    if args.control_dt <= 0:
+        raise ValueError("--control-dt must be positive")
+    if args.animation_bundle is not None and args.control_dt != 0.02:
+        raise ValueError("--animation-bundle requires --control-dt 0.02")
+    if args.log_period <= 0:
+        raise ValueError("--log-period must be positive")
+    if args.damp_kd < 0:
+        raise ValueError("--damp-kd must be >= 0")
+
+    config = channel_config_from_args(args)
+    policy_config = resolve_policy_config(
+        policy_config=args.policy_config if args.policy_config is not None else (None if args.checkpoint else repository_root() / "robots/go2/configs/posture-v5.yaml"),
+        checkpoint=args.checkpoint,
+    )
+    bundle = load_posture_policy(policy_config.model.expanduser().resolve(), device=args.device)
+    builder, action_adapter = make_policy_adapters(
+        policy_config,
+        default_joint_pos=bundle.default_joint_pos,
+        action_scale=bundle.action_scale,
+        device=bundle.device,
+    )
+    animation = AnimationBundle.load(args.animation_bundle, device=bundle.device) if args.animation_bundle else None
+    supervisor = AnimationSupervisor(tuple(float(x) for x in bundle.default_joint_pos.detach().cpu()))
+    latest = LatestLowState()
+    command = clamp_command(
+        torch.tensor(args.command, dtype=torch.float32, device=bundle.device),
+        bundle.command_limits,
+    )
+    keyboard: KeyboardCommandSource | None = None
+    if args.teleop:
+        keyboard = KeyboardCommandSource(command, bundle.command_limits)
+    reported_state = AnimationState.WALK
+    keyboard_epoch = 0
+    walking_command = command.clone()
+    walking_targets: torch.Tensor | None = None
+    last_animation_targets: torch.Tensor | None = None
+    stream = StateStreamClock(simulated=not args.hardware, period_s=args.control_dt)
+    crc = CRC()
+    low_cmd = make_low_cmd()
+    took_over = False
+
+    initialize_unitree_dds(config, hardware=args.hardware)
+    subscriber = ChannelSubscriber(config.lowstate_topic, LowState_)
+    subscriber.Init(latest.handle, 10)
+    publisher = ChannelPublisher(config.lowcmd_topic, LowCmd_)
+    publisher.Init()
+
+    print(
+        "Closed-loop controller listening on "
+        f"{config.lowstate_topic} (domain={config.domain_id}, interface={config.interface})"
+    )
+    print(f"Policy config: {policy_config.observation_adapter} / {policy_config.action_adapter}")
+    print(f"Checkpoint: {bundle.checkpoint}")
+    print(
+        "Command: "
+        + ", ".join(f"{value:+.2f}" for value in command.detach().cpu().tolist())
+    )
+
+    next_log_at = time.perf_counter()
+    try:
+        if args.hardware:
+            print("[hardware] waiting for first lowstate before taking over...")
+            while latest.snapshot()[0] is None:
+                now = time.perf_counter()
+                if now >= next_log_at:
+                    print("[controller] waiting for first lowstate message...")
+                    next_log_at = now + args.log_period
+                time.sleep(min(args.control_dt, 0.01))
+            _, updates, _ = latest.snapshot()
+            print(f"[hardware] received lowstate (updates={updates}).")
+            if not args.yes:
+                confirm_hardware_takeover()
+            took_over = True
+            release_sport_mode()
+
+        if keyboard is not None:
+            keyboard.start()
+
+        with torch.no_grad():
+            while True:
+                loop_start = time.perf_counter()
+                low_state, updates, received_at = latest.snapshot()
+                if low_state is None:
+                    if loop_start >= next_log_at:
+                        print("[controller] waiting for first lowstate message...")
+                        next_log_at = loop_start + args.log_period
+                    time.sleep(min(args.control_dt, 0.01))
+                    continue
+                health = _state_health(low_state, received_at, loop_start)
+                sample = stream.update(tick=health.tick, now_s=loop_start,
+                                       age_s=health.age_s, valid=_valid_control_state(health))
+                if sample.reset:
+                    if args.hardware:
+                        raise RuntimeError(sample.reason)
+                    supervisor.reset(sample.control_s)
+                    builder.reset()
+                    if animation is not None:
+                        animation.reset()
+                    walking_command.zero_()
+                    walking_targets = None
+                    last_animation_targets = None
+                    if keyboard is not None:
+                        keyboard.neutralize()
+                        keyboard.advance_epoch(supervisor.epoch)
+                        keyboard_epoch = supervisor.epoch
+                        keyboard.set_movement_enabled(False)
+                    print(f"[controller] {sample.reason}; playback canceled, waiting for fresh state.")
+                if not sample.ready:
+                    if keyboard is not None and stream.suspended:
+                        keyboard.drain_events()
+                        keyboard.neutralize()
+                    time.sleep(min(args.control_dt, .005))
+                    continue
+                control_now = sample.control_s
+                if keyboard is not None:
+                    for event in keyboard.drain_events():
+                        if event.key == "m" and animation is None:
+                            print("[teleop] M ignored: pass --animation-bundle to enable marking.")
+                            continue
+                        if supervisor.event(event.key, control_now, event.epoch):
+                            if supervisor.state is AnimationState.RAMP_TO_ZERO:
+                                walking_command = keyboard.snapshot()
+                                keyboard.neutralize()
+                                keyboard.set_movement_enabled(False)
+
+                control = supervisor.step(control_now, health)
+                if control.state is not reported_state:
+                    print(f"[teleop] {reported_state.value} -> {control.state.value} (control time {control_now:.2f}s)")
+                    reported_state = control.state
+                if keyboard is not None and control.epoch != keyboard_epoch:
+                    keyboard.advance_epoch(control.epoch)
+                    keyboard_epoch = control.epoch
+                if keyboard is not None:
+                    keyboard.set_movement_enabled(control.state is AnimationState.WALK)
+                if control.reset_walking_runtime:
+                    builder.reset()
+                if control.reset_animation_runtime and animation is not None:
+                    animation.reset()
+
+                if control.state is AnimationState.WALK and keyboard is not None:
+                    walking_command = keyboard.snapshot()
+                zero_command = torch.zeros_like(walking_command)
+                active_command = walking_command * control.command_scale if control.state is AnimationState.RAMP_TO_ZERO else zero_command
+                if control.state in {AnimationState.WALK, AnimationState.RAMP_TO_ZERO, AnimationState.SETTLE, AnimationState.RETURN}:
+                    if control.state is AnimationState.WALK:
+                        active_command = walking_command
+                    obs = builder.build(low_state, active_command)
+                    raw_action = extract_action_tensor(bundle.policy(obs))
+                    if raw_action.shape != (1, 12) or not torch.isfinite(raw_action).all():
+                        raise ValueError("walking policy produced invalid action")
+                    builder.update_last_action(raw_action)
+                    walking_targets = action_adapter(raw_action)
+                if walking_targets is None:
+                    raise RuntimeError("walking targets unavailable")
+                if control.state is AnimationState.ANIMATE:
+                    assert animation is not None and control.animation_elapsed_s is not None
+                    animation_targets = animation.infer(low_state, control.animation_elapsed_s).unsqueeze(0)
+                    last_animation_targets = animation_targets
+                    joint_targets = torch.lerp(walking_targets, animation_targets, control.animation_blend)
+                elif control.state is AnimationState.RETURN:
+                    # ``animation_blend`` decays from the final animation target to zero-command walking.
+                    if animation is None or last_animation_targets is None:
+                        raise RuntimeError("animation runtime missing during return")
+                    joint_targets = torch.lerp(walking_targets, last_animation_targets, control.animation_blend)
+                else:
+                    joint_targets = walking_targets
+                if joint_targets.shape != (1, 12) or not torch.isfinite(joint_targets).all():
+                    raise ValueError("controller produced invalid joint targets")
+                for policy_joint_idx, motor_idx in enumerate(GO2_JOINT_IDS_MAP):
+                    low_cmd.motor_cmd[motor_idx].q = float(joint_targets[0, policy_joint_idx])
+                    low_cmd.motor_cmd[motor_idx].dq = 0.0
+                    low_cmd.motor_cmd[motor_idx].kp = GO2_STIFFNESS[policy_joint_idx]
+                    low_cmd.motor_cmd[motor_idx].kd = GO2_DAMPING[policy_joint_idx]
+                    low_cmd.motor_cmd[motor_idx].tau = 0.0
+                low_cmd.crc = crc.Crc(low_cmd)
+                publisher.Write(low_cmd)
+
+                if loop_start >= next_log_at:
+                    action_norm = float(torch.linalg.norm(raw_action.reshape(-1)).cpu())
+                    print(
+                        "[controller] updates={} action_norm={:.3f} q0={:+.3f} q1={:+.3f} q2={:+.3f}".format(
+                            updates,
+                            action_norm,
+                            float(joint_targets[0, 0]),
+                            float(joint_targets[0, 1]),
+                            float(joint_targets[0, 2]),
+                        )
+                    )
+                    next_log_at = loop_start + args.log_period
+
+                elapsed = time.perf_counter() - loop_start
+                remaining = args.control_dt - elapsed
+                if remaining > 0:
+                    time.sleep(remaining)
+    except KeyboardInterrupt:
+        print("\nStopping closed-loop controller.")
+    finally:
+        if took_over:
+            print(f"[hardware] damping actuators (kp=0, kd={args.damp_kd:.1f})...")
+            try:
+                publish_damp(publisher, crc, low_cmd, kd=args.damp_kd)
+                print("[hardware] damp commands sent.")
+            except Exception as exc:
+                print(f"[hardware] damp publish failed: {exc}")
+        if keyboard is not None:
+            keyboard.stop()
+        bundle.close()
+    return 0
+
+
+def _state_health(low_state: LowState_, received_at: float, now_s: float) -> StateHealth:
+    return StateHealth(
+        tick=int(low_state.tick),
+        age_s=max(0.0, now_s - received_at),
+        quaternion_wxyz=tuple(float(x) for x in low_state.imu_state.quaternion[:4]),
+        joint_positions=tuple(float(low_state.motor_state[i].q) for i in GO2_JOINT_IDS_MAP),
+        joint_velocities=tuple(float(low_state.motor_state[i].dq) for i in GO2_JOINT_IDS_MAP),
+        gyro=tuple(float(x) for x in low_state.imu_state.gyroscope[:3]),
+    )
+
+
+def _valid_control_state(health: StateHealth) -> bool:
+    if (
+        len(health.quaternion_wxyz) != 4
+        or len(health.gyro) != 3
+        or len(health.joint_positions) != 12
+        or len(health.joint_velocities) != 12
+    ):
+        return False
+    values = (*health.quaternion_wxyz, *health.joint_positions, *health.joint_velocities, *health.gyro)
+    norm = math.sqrt(sum(value * value for value in health.quaternion_wxyz))
+    return (
+        health.age_s <= AnimationSupervisor.MAX_STATE_AGE_S
+        and all(math.isfinite(value) for value in values)
+        and abs(norm - 1.0) <= 0.05
+    )
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

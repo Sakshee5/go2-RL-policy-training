@@ -1,0 +1,36 @@
+from pathlib import Path
+
+import pytest
+
+from dog_training_deploy.go2.policy_config import load_policy_config
+
+
+def test_policy_config_resolves_a_bundle_local_model_and_known_adapters(tmp_path: Path):
+    bundle = tmp_path / "go2-v5"
+    bundle.mkdir()
+    model = bundle / "model.ts"
+    model.touch()
+    config = bundle / "policy.yaml"
+    config.write_text(
+        "model: model.ts\n"
+        "observation_adapter: go2_posture_v5\n"
+        "action_adapter: go2_joint_position_v1\n"
+    )
+
+    loaded = load_policy_config(config)
+
+    assert loaded.model == model
+    assert loaded.observation_adapter == "go2_posture_v5"
+    assert loaded.action_adapter == "go2_joint_position_v1"
+
+
+def test_policy_config_rejects_unknown_observation_adapter(tmp_path: Path):
+    config = tmp_path / "policy.yaml"
+    config.write_text(
+        "model: model.ts\n"
+        "observation_adapter: arbitrary_python_path\n"
+        "action_adapter: go2_joint_position_v1\n"
+    )
+
+    with pytest.raises(ValueError, match="observation_adapter"):
+        load_policy_config(config)

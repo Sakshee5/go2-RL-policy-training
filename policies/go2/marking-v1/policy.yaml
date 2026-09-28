@@ -1,0 +1,5 @@
+model: model.ts
+observation_adapter: go2_marking_v1
+action_adapter: go2_marking_correction_v1
+metadata: metadata.json
+reference: reference.npz

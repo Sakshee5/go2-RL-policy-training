@@ -1,0 +1,4398 @@
+{
+  "inspection_date": "2026-09-25",
+  "scope": "Source and documentation inspection only; no new behavioral validation",
+  "projects": [
+    {
+      "path": "dog_training",
+      "head": "ac5d1c272f2fe507366165b6cb2d695e0d94cc72",
+      "branch": "tony/policy-config-teleop-20260908",
+      "status": "M .gitignore\n?? .vscode/",
+      "upstream_pins": [
+        "4134cb5dc7ff1ba7f484deda48b5274b58694519 3rdparty/unitree_mujoco (heads/main)",
+        " 65691c8a8bc53b98d3976dba4dbf9d5d20b2e7f5 3rdparty/unitree_sdk2_python (heads/master)"
+      ],
+      "selected_lock_entries": [
+        {
+          "name": "cyclonedds",
+          "version": "0.10.2",
+          "source": {
+            "registry": "https://pypi.org/simple"
+          }
+        },
+        {
+          "name": "mujoco",
+          "version": "3.12.0",
+          "source": {
+            "registry": "https://pypi.org/simple"
+          }
+        },
+        {
+          "name": "numpy",
+          "version": "2.4.6",
+          "source": {
+            "registry": "https://pypi.org/simple"
+          }
+        },
+        {
+          "name": "numpy",
+          "version": "2.5.2",
+          "source": {
+            "registry": "https://pypi.org/simple"
+          }
+        },
+        {
+          "name": "torch",
+          "version": "2.7.1",
+          "source": {
+            "registry": "https://pypi.org/simple"
+          }
+        },
+        {
+          "name": "torch",
+          "version": "2.7.1+cu128",
+          "source": {
+            "registry": "https://download.pytorch.org/whl/cu128"
+          }
+        }
+      ],
+      "tracked_entries": [
+        {
+          "path": ".agents/notes.md",
+          "git_mode": "100644",
+          "git_object": "f73887bf2e95916dcf632b430b44ed63451b9e37",
+          "bytes": 1675,
+          "sha256": "93c173501b2e321fde8e35aa8eee86da07b9a861e8c70853612e890825b27dcb"
+        },
+        {
+          "path": ".gitignore",
+          "git_mode": "100644",
+          "git_object": "b0fd967556ad87501addc2ad5885b1ee3b4b567d",
+          "bytes": 308,
+          "sha256": "6955103d6ef12c6642c105935c196c0e07be1ad7c4e7ef22d4462aad3feb9c2b"
+        },
+        {
+          "path": ".gitmodules",
+          "git_mode": "100644",
+          "git_object": "836d523d31285b2d607b0e7720f4ebc3e4c27849",
+          "bytes": 269,
+          "sha256": "dc2eb4b3fa28595cbb2d5e840662aedc3c7d2e401f96cd1864f0590ce8c152ab"
+        },
+        {
+          "path": ".python-version",
+          "git_mode": "100644",
+          "git_object": "e4fba2183587225f216eeada4c78dfab6b2e65f5",
+          "bytes": 5,
+          "sha256": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d"
+        },
+        {
+          "path": "3rdparty/unitree_mujoco",
+          "git_mode": "160000",
+          "git_object": "4134cb5dc7ff1ba7f484deda48b5274b58694519"
+        },
+        {
+          "path": "3rdparty/unitree_sdk2_python",
+          "git_mode": "160000",
+          "git_object": "65691c8a8bc53b98d3976dba4dbf9d5d20b2e7f5"
+        },
+        {
+          "path": "AGENTS.md",
+          "git_mode": "100644",
+          "git_object": "fc4b993c2393bcc87d3c812f5dd77e369bba13a1",
+          "bytes": 2949,
+          "sha256": "64d572749647cd98bd0b50238266247c6e9af8bddb8cbb1550fb13d045b7f7df"
+        },
+        {
+          "path": "README.md",
+          "git_mode": "100644",
+          "git_object": "a1287997fb23b5a052a2c6a52d1780b2ebf9bb4f",
+          "bytes": 6345,
+          "sha256": "acf63093465bdff7c513ca50eb091b6ba7ae02402539824f206e28862e89b385"
+        },
+        {
+          "path": "checkpoints/posture_control/model_12596.pt",
+          "git_mode": "100644",
+          "git_object": "f6d25d840b5a314607fabace65e632ecc46acdfc",
+          "bytes": 4779015,
+          "sha256": "e387a3f1888e32fa220a256a04fa6d2b327dba9397fff817a294ab7bea6565f4"
+        },
+        {
+          "path": "checkpoints/posture_control/model_12596.ts",
+          "git_mode": "100644",
+          "git_object": "665ba79a5789bf1f877bf78b1605e38d2b524d73",
+          "bytes": 784772,
+          "sha256": "01d42d5f6ec249a9bf09c92a1e38daaecc12f86f553cc7827c7c74cd9faf30bc"
+        },
+        {
+          "path": "checkpoints/posture_control/model_12596.ts.meta.json",
+          "git_mode": "100644",
+          "git_object": "86de7642dae8d85ddd1df058f097117aab741702",
+          "bytes": 638,
+          "sha256": "a8d9ef40df17d7f0269ec26898ac86513d9561219a68d335775034584ce5ff93"
+        },
+        {
+          "path": "configs/go2-posture-v5.yaml",
+          "git_mode": "100644",
+          "git_object": "e339a507b3e131b16752d4b57493e806812d6589",
+          "bytes": 127,
+          "sha256": "797f59a80f211b09744cf8064320be60fd1ae5c59a3c948c2a379a0b6b1ae7d0"
+        },
+        {
+          "path": "packages/dog_training_deploy/README.md",
+          "git_mode": "100644",
+          "git_object": "fa898875839d11ac485e2167eaec08be05c599df",
+          "bytes": 1029,
+          "sha256": "eb300f821f571528647f6cf6f080ee0d00a5a9e6a3a1246f56cca168d5f0e4bc"
+        },
+        {
+          "path": "packages/dog_training_deploy/pyproject.toml",
+          "git_mode": "100644",
+          "git_object": "fe9c00b260115d5fb99f8840591393d26426009a",
+          "bytes": 860,
+          "sha256": "8dfda5f0d3ad40519b804b4f2297280689f4cc725ec37d7dd40fe36f25cde383"
+        },
+        {
+          "path": "packages/dog_training_deploy/src/dog_training_deploy/__init__.py",
+          "git_mode": "100644",
+          "git_object": "eb9d535109d0ebe806208736c36f3a7fbf87b724",
+          "bytes": 69,
+          "sha256": "8eaa31a912a5b2a0bc84caeb167e5743b25587cfd22f20e6e2e7a67b11e7c66f"
+        },
+        {
+          "path": "packages/dog_training_deploy/src/dog_training_deploy/cli/__init__.py",
+          "git_mode": "100644",
+          "git_object": "06b40056080ee9682cadca119bdb2dc1c0987367",
+          "bytes": 58,
+          "sha256": "fa73f7a2c105017dc38ea0a720201fa259cbb96682de06210d5a656ec66df287"
+        },
+        {
+          "path": "packages/dog_training_deploy/src/dog_training_deploy/cli/keyboard_command.py",
+          "git_mode": "100644",
+          "git_object": "91fe94de93b960b290931a726a54b09eca63ddef",
+          "bytes": 3150,
+          "sha256": "4ae2362b88124ee439e8e4f53e414dc58741843696acf58705e7153b62faa990"
+        },
+        {
+          "path": "packages/dog_training_deploy/src/dog_training_deploy/cli/lowstate_monitor.py",
+          "git_mode": "100644",
+          "git_object": "af6e16ba357c088a49eade18986c44c482133f55",
+          "bytes": 6398,
+          "sha256": "897867bf541b3f021b5ec9c73ca486df94ce007a4cce7853b675afa07336ee89"
+        },
+        {
+          "path": "packages/dog_training_deploy/src/dog_training_deploy/cli/mujoco_sim.py",
+          "git_mode": "100644",
+          "git_object": "a90741839579b4aafc9926622840281dfe4ba399",
+          "bytes": 4441,
+          "sha256": "56bc855a6af0770c63ce195859ab70e4b7fcca1461dd666986759869078f8c36"
+        },
+        {
+          "path": "packages/dog_training_deploy/src/dog_training_deploy/cli/posture_controller.py",
+          "git_mode": "100644",
+          "git_object": "5c25c1cf705880ed5871affd7b3dd46e9bf4afd7",
+          "bytes": 8412,
+          "sha256": "0ffd6801a0ba02d78e2d87e2ca0b67c0605f9b1d1ee288401a0d45eedf7bf662"
+        },
+        {
+          "path": "packages/dog_training_deploy/src/dog_training_deploy/cli/posture_inference_dryrun.py",
+          "git_mode": "100644",
+          "git_object": "3eaddef5aefdebe98305cc1d098a56b72c4cc237",
+          "bytes": 4532,
+          "sha256": "a45305091521336dbecabb04b08f66baf98022d68827022c9d1a44760be380dc"
+        },
+        {
+          "path": "packages/dog_training_deploy/src/dog_training_deploy/config.py",
+          "git_mode": "100644",
+          "git_object": "824b230250913c814a1fa04859dedf71d8ff9f90",
+          "bytes": 1924,
+          "sha256": "0502a7ac84933344d6ee542c75a5999c4466fe4233bf49d59d54f5030233b18c"
+        },
+        {
+          "path": "packages/dog_training_deploy/src/dog_training_deploy/dds.py",
+          "git_mode": "100644",
+          "git_object": "53a00aeafd07296c38703ef1d7aceaf7b6b1d679",
+          "bytes": 2247,
+          "sha256": "ff4a77f03579b85c8e5ad79d62249ced1f0270056ae155cbba60cac73631e901"
+        },
+        {
+          "path": "packages/dog_training_deploy/src/dog_training_deploy/go2/__init__.py",
+          "git_mode": "100644",
+          "git_object": "4f1107cab9887160efb94ac6154062e06c5d3a13",
+          "bytes": 45,
+          "sha256": "15cdbb9e4d02fae28c597a07a117f614b3d9eabe15e72dc11feb1a343253976b"
+        },
+        {
+          "path": "packages/dog_training_deploy/src/dog_training_deploy/go2/hardware.py",
+          "git_mode": "100644",
+          "git_object": "ee2d5ae6d387d89add4f4f262182cc1795895f02",
+          "bytes": 4390,
+          "sha256": "6377ecb61a023a90e59e79656d02de83d22d5a8640b4821fcca36358d6935917"
+        },
+        {
+          "path": "packages/dog_training_deploy/src/dog_training_deploy/go2/policy_config.py",
+          "git_mode": "100644",
+          "git_object": "07a9b0d160fe6142efc113ccca09fecdde6afabb",
+          "bytes": 1977,
+          "sha256": "b0e238578b5ea89f9d522b77668b6924991775934afcdc036d0958f729f8ee9d"
+        },
+        {
+          "path": "packages/dog_training_deploy/src/dog_training_deploy/go2/policy_registry.py",
+          "git_mode": "100644",
+          "git_object": "05a6139f24396775ec01c67ffcdac976ea945a8f",
+          "bytes": 1066,
+          "sha256": "598f72c3dcedc4c14d9a856aae63ad4f7325466eeb0b2a42100519b107c7d0fa"
+        },
+        {
+          "path": "packages/dog_training_deploy/src/dog_training_deploy/go2/posture_runtime.py",
+          "git_mode": "100644",
+          "git_object": "c4dba5fc60e45488a5502892f981eac27d7d9530",
+          "bytes": 7680,
+          "sha256": "54855e388a64e059a89f8b5c1bdd01473f6d802d531c19d7c36edb78c721aa5f"
+        },
+        {
+          "path": "packages/dog_training_deploy/src/dog_training_deploy/sim.py",
+          "git_mode": "100644",
+          "git_object": "15f31e8ab8abad70b2346ec3584efd9b620026c1",
+          "bytes": 5059,
+          "sha256": "28f50b0765207bf3af2475995de8fc09d69dcf9465a6a858b0616f15b4a95470"
+        },
+        {
+          "path": "packages/dog_training_deploy/tests/test_dds.py",
+          "git_mode": "100644",
+          "git_object": "b95c91eac93e63e54fe3000f6c37790ed68fe64d",
+          "bytes": 287,
+          "sha256": "7425b16e9f26af44dc31ce528385875d4321237330542c5a86f2c08b471100d0"
+        },
+        {
+          "path": "packages/dog_training_deploy/tests/test_hf_policy_scripts.py",
+          "git_mode": "100644",
+          "git_object": "9f812c95e8f7555d860e635d4474034646082d1e",
+          "bytes": 384,
+          "sha256": "5577164989120005b49db05cd971029dd2fce1b95f2fd8cfcd7def0b3ffc7ce9"
+        },
+        {
+          "path": "packages/dog_training_deploy/tests/test_policy_config.py",
+          "git_mode": "100644",
+          "git_object": "b54ecf6fd02c6b9d79eed7bc871014d106eef26a",
+          "bytes": 1086,
+          "sha256": "6a46ee3d8fbd204fd76a81ef9d194d32fd47df12d4cff185b67243d573be8b63"
+        },
+        {
+          "path": "packages/dog_training_deploy/tests/test_policy_config_resolution.py",
+          "git_mode": "100644",
+          "git_object": "3f01818fc8a00be599f282b2eafd1b210a74afbe",
+          "bytes": 849,
+          "sha256": "c14abceb272f7b99d832c0916fc23f96fe9fff8f4497474ed6e3425b658fc2aa"
+        },
+        {
+          "path": "packages/dog_training_deploy/tests/test_policy_registry.py",
+          "git_mode": "100644",
+          "git_object": "04f214b66b16ee8aa0f5dcd890ca289f90ab1ac8",
+          "bytes": 925,
+          "sha256": "76986adce7aa974cd25fd272bad0e9207f54631c5b4f532600be0877e008e608"
+        },
+        {
+          "path": "packages/dog_training_deploy/tests/test_v6_observation_builder.py",
+          "git_mode": "100644",
+          "git_object": "e2902a78b0e96c602a7a20116a79b164238ff784",
+          "bytes": 1053,
+          "sha256": "0cf322d1aa0e96c493a27abec9f71b8ac9c32e457b379c789d21f13caba4ed28"
+        },
+        {
+          "path": "pyproject.toml",
+          "git_mode": "100644",
+          "git_object": "05080a2c696bb343c0a4796d4a55b095213bad52",
+          "bytes": 961,
+          "sha256": "1f4aff75a87cfb76ce039dc1f7fe977103c0eb37fa51f16a023ff0f0dc31de03"
+        },
+        {
+          "path": "scripts/export_posture_torchscript.py",
+          "git_mode": "100644",
+          "git_object": "f881439e06344241df6c34b0154d4424cc7938cb",
+          "bytes": 5142,
+          "sha256": "2e7742d8a560ff03b38aad2d51ea7a1421a4f0fbbcbd9d5644034d773f0ece2e"
+        },
+        {
+          "path": "scripts/pull_policy_bundle_from_hf.py",
+          "git_mode": "100644",
+          "git_object": "03861b668e9f4406224a5cba8614fa478245e098",
+          "bytes": 1709,
+          "sha256": "1a1087982fc6f74dcd700f10694445ad78396fef22b4ef9190f031f21a23a7a8"
+        },
+        {
+          "path": "scripts/push_policy_bundle_to_hf.py",
+          "git_mode": "100644",
+          "git_object": "34966ab9c2c7ac754b10e9c3cd3e0d9ee22926ba",
+          "bytes": 1804,
+          "sha256": "61963dfd5c1920132b5a91617bf67997c7945acff34d6785835ea86f4b94c9d2"
+        },
+        {
+          "path": "scripts/setup_cyclonedds.sh",
+          "git_mode": "100755",
+          "git_object": "b48144fa9e3d2251541a0ab4e47f7a87adfb1331",
+          "bytes": 1293,
+          "sha256": "4403368b65b428845bdec663664f71d9edeb186236e1d254d15e32738bb15f87"
+        },
+        {
+          "path": "src/dog_training_workspace/__init__.py",
+          "git_mode": "100644",
+          "git_object": "fa293269acecd945eac8fe3e8aa42eda3129895e",
+          "bytes": 64,
+          "sha256": "9e6ef2d2f25ae263a654e37602255491ee8bdc2e5fd042db89998e901ba020be"
+        },
+        {
+          "path": "uv.lock",
+          "git_mode": "100644",
+          "git_object": "1077fc072423a03fa63458d019bb58b43926d60a",
+          "bytes": 82038,
+          "sha256": "cc126953bb4753f48a476dc48e38c0d8a0b7c68f0973c0e12203502ab27b9a8d"
+        }
+      ]
+    },
+    {
+      "path": "go2-rl-skills-v1",
+      "head": "1acaf4d6599434008eb9409ead4eebe384b3bc55",
+      "branch": "tony/go2-policy-bundle-20260908",
+      "status": "?? .vscode/",
+      "upstream_pins": [
+        "0fb8a681136be94ffc636a3dd423cabb97d91f10 3rdparty/mjlab (v1.5.2-39-g0fb8a6811)",
+        " a3cc612e9a3b13f365608121331e331d9f9dcc48 3rdparty/unitree_rl_mjlab (heads/main)"
+      ],
+      "selected_lock_entries": [
+        {
+          "name": "mjlab",
+          "version": "1.6.0",
+          "source": {
+            "editable": "3rdparty/mjlab"
+          }
+        },
+        {
+          "name": "mujoco",
+          "version": "3.11.0",
+          "source": {
+            "registry": "https://pypi.org/simple"
+          }
+        },
+        {
+          "name": "mujoco-warp",
+          "version": "3.11.0",
+          "source": {
+            "registry": "https://pypi.org/simple"
+          }
+        },
+        {
+          "name": "numpy",
+          "version": "2.4.3",
+          "source": {
+            "registry": "https://pypi.org/simple"
+          }
+        },
+        {
+          "name": "rsl-rl-lib",
+          "version": "5.4.2",
+          "source": {
+            "registry": "https://pypi.org/simple"
+          }
+        },
+        {
+          "name": "scipy",
+          "version": "1.17.1",
+          "source": {
+            "registry": "https://pypi.org/simple"
+          }
+        },
+        {
+          "name": "torch",
+          "version": "2.7.1",
+          "source": {
+            "registry": "https://pypi.org/simple"
+          }
+        },
+        {
+          "name": "torch",
+          "version": "2.7.1+cpu",
+          "source": {
+            "registry": "https://download.pytorch.org/whl/cpu"
+          }
+        },
+        {
+          "name": "torch",
+          "version": "2.7.1+cu128",
+          "source": {
+            "registry": "https://download.pytorch.org/whl/cu128"
+          }
+        },
+        {
+          "name": "viser",
+          "version": "1.1.0",
+          "source": {
+            "registry": "https://pypi.org/simple"
+          }
+        },
+        {
+          "name": "wandb",
+          "version": "0.25.1",
+          "source": {
+            "registry": "https://pypi.org/simple"
+          }
+        }
+      ],
+      "tracked_entries": [
+        {
+          "path": ".gitignore",
+          "git_mode": "100644",
+          "git_object": "6408105db31aef05c41655b704b02716b3e7aad2",
+          "bytes": 1427,
+          "sha256": "f0fc78a6985188408d01ee9aa4533f2668336f63a45f17311a33e73685ac202d"
+        },
+        {
+          "path": ".gitmodules",
+          "git_mode": "100644",
+          "git_object": "8a5e6972eceaaac63484dcf93cc60a43ae85177d",
+          "bytes": 235,
+          "sha256": "449aefc95764c85e88d82fe93e38863c9038382ecaf2f02a9147403b235de871"
+        },
+        {
+          "path": ".python-version",
+          "git_mode": "100644",
+          "git_object": "e4fba2183587225f216eeada4c78dfab6b2e65f5",
+          "bytes": 5,
+          "sha256": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d"
+        },
+        {
+          "path": "3rdparty/mjlab",
+          "git_mode": "160000",
+          "git_object": "0fb8a681136be94ffc636a3dd423cabb97d91f10"
+        },
+        {
+          "path": "3rdparty/unitree_rl_mjlab",
+          "git_mode": "160000",
+          "git_object": "a3cc612e9a3b13f365608121331e331d9f9dcc48"
+        },
+        {
+          "path": "README.md",
+          "git_mode": "100644",
+          "git_object": "9831ae2b5ba502e8bbf876188e092fdbf4a3e10a",
+          "bytes": 3486,
+          "sha256": "e57a9b2c2ca673dc3825c6b6dfe50209ed5e98cfcd796845143e0e96d08b2ae3"
+        },
+        {
+          "path": "artifacts/phase1_search_run_registry_20260830.md",
+          "git_mode": "100644",
+          "git_object": "e1a00bc313c95588cc2c778905dfefc3a5836d39",
+          "bytes": 1891,
+          "sha256": "9270e884d239a44257e05627cc77bf626333c7676814a186af06d3ded6d9c845"
+        },
+        {
+          "path": "artifacts/v5_v6_push_ablation_20260905/lateral_no_torque/episodes.csv",
+          "git_mode": "100644",
+          "git_object": "564855b489876314cee4beddc8b4418a55b86a70",
+          "bytes": 100983,
+          "sha256": "fe39f530fb243967c695e501e49786de52b805f7180e0f674d54d9e496383176"
+        },
+        {
+          "path": "artifacts/v5_v6_push_ablation_20260905/lateral_no_torque/summary.json",
+          "git_mode": "100644",
+          "git_object": "597f4e212a55cd1456340a6eb6c383ad7818e536",
+          "bytes": 5411,
+          "sha256": "1d8ce4fa04342d66f3589326a6adf8f4aca61934f5036110e323548cae1dc487"
+        },
+        {
+          "path": "artifacts/v5_v6_push_ablation_20260905/lateral_no_torque/videos/v5_forward_0p7_80N_200ms_seed101.mp4",
+          "git_mode": "100644",
+          "git_object": "e43248c69c5c03a2ff7ef376f98340a0a10d9a60",
+          "bytes": 791864,
+          "sha256": "82897e7bd8605d16adb702da76cdd676f508abf2d9cc96805292ef22cb22a910"
+        },
+        {
+          "path": "artifacts/v5_v6_push_ablation_20260905/lateral_no_torque/videos/v5_neutral_80N_200ms_seed101.mp4",
+          "git_mode": "100644",
+          "git_object": "48a7568f578c15ae637f123e3c56abb4c45978bb",
+          "bytes": 287362,
+          "sha256": "609598b12a1cc110fbb3f54c6c46733e928ce1dc5e4d0fcc1eca649d4b24f468"
+        },
+        {
+          "path": "artifacts/v5_v6_push_ablation_20260905/lateral_no_torque/videos/v6_forward_0p7_80N_200ms_seed101.mp4",
+          "git_mode": "100644",
+          "git_object": "a4e1e246b52ca42ab693ebe294b3de112961f5e6",
+          "bytes": 777423,
+          "sha256": "0652a3b8dd5648d8d9966ab2a48d15e03200a338c5e3d8b7ba99608947cbd0f8"
+        },
+        {
+          "path": "artifacts/v5_v6_push_ablation_20260905/lateral_no_torque/videos/v6_neutral_80N_200ms_seed101.mp4",
+          "git_mode": "100644",
+          "git_object": "2f3fbfdb051490ad8e94a2b5c81afa8133923f98",
+          "bytes": 293986,
+          "sha256": "1cfa42ebdcafcc75ec93b0851f8fc69d6ddb91d668c1335f84af0616f434638d"
+        },
+        {
+          "path": "artifacts/v5_v6_yaw_torque_phase_20260906/calibration_20260906/calibration.json",
+          "git_mode": "100644",
+          "git_object": "e8e4579ae0dab086e83047b415f67f0e168b347d",
+          "bytes": 751,
+          "sha256": "9e8a298a7db571296986d3699f4360b3195e6641ef8ed70b01494185633de4e6"
+        },
+        {
+          "path": "artifacts/v5_v6_yaw_torque_phase_20260906/full_8seed_calibrated/summary.json",
+          "git_mode": "100644",
+          "git_object": "d16b0a88e08d5621f308da3b7d2f5d91efd5e7ad",
+          "bytes": 241442,
+          "sha256": "27376582bf8c5d468b2b645c2fb195ac14001a62738d4908311148aa82446905"
+        },
+        {
+          "path": "artifacts/v5_v6_yaw_torque_phase_20260906/full_8seed_calibrated/videos/v5_forward_0p7_0N_+8Nm_200ms_phase75_seed101.mp4",
+          "git_mode": "100644",
+          "git_object": "b9671476e8ac80aeff8a5a5872ad69583ca6e2f4",
+          "bytes": 781900,
+          "sha256": "b3c516410acb7a43f6a48a5d259bd148943f1a4485a5909457ce4b63a2a9a5a1"
+        },
+        {
+          "path": "artifacts/v5_v6_yaw_torque_phase_20260906/full_8seed_calibrated/videos/v6_forward_0p7_0N_+8Nm_200ms_phase75_seed101.mp4",
+          "git_mode": "100644",
+          "git_object": "be168853b5478e64a226fa6e105f6c6a3bd3a131",
+          "bytes": 765924,
+          "sha256": "ce90dc8aead664c3b7ec7d45701c90cad42ca7f3f31a2315a37d597e7c48af93"
+        },
+        {
+          "path": "docs/bootstrap-fresh-machine.md",
+          "git_mode": "100644",
+          "git_object": "41f542569ab584dba01e6f15900aa4051386ad0e",
+          "bytes": 3623,
+          "sha256": "048203dfad2fa242928b94f9230bd6f7d979604d4087fa8b08c38dbffe3f6cf0"
+        },
+        {
+          "path": "docs/code-layout.md",
+          "git_mode": "100644",
+          "git_object": "2d999b703fe38740fef0bccb45ec34ce52d0874c",
+          "bytes": 3782,
+          "sha256": "1d5afe85aa2fe473f0e83c3e776397d46f2e5ea74ae563c9a82e05270c5ab37b"
+        },
+        {
+          "path": "docs/concepts/manager-based-envs.md",
+          "git_mode": "100644",
+          "git_object": "b3f6b7ca5cfe468bac73f0dc934430883c25862f",
+          "bytes": 6683,
+          "sha256": "1a5aafdb46a904376401f3a47b9b656a483db637dbf94f0b6efcef4077e0f32d"
+        },
+        {
+          "path": "docs/examples/go2-flat-baseline.md",
+          "git_mode": "100644",
+          "git_object": "3d592d5e1ec0316e7164d804ebb0990cfbf500a1",
+          "bytes": 5279,
+          "sha256": "5aafc155d54e184e905e83c920b69e254fb783902ce0eef2bdf0964cfd923787"
+        },
+        {
+          "path": "docs/examples/go2-posture-extension.md",
+          "git_mode": "100644",
+          "git_object": "d04b70f0722db482ee237578e2c03e0c812c3ad1",
+          "bytes": 5512,
+          "sha256": "ace5fd6797ac84f4a02c3fec6c22d9308427424e78b3e0af7afc10cf598a7bb1"
+        },
+        {
+          "path": "docs/examples/go2-rough-from-scratch.md",
+          "git_mode": "100644",
+          "git_object": "410b0dac7f5264b4ee795e7316fbe97b25bb8b75",
+          "bytes": 4949,
+          "sha256": "8f8eb80d64936a179a61e196f3990da080bc4f17910be07accc7e596bf5a226c"
+        },
+        {
+          "path": "docs/examples/go2-stand-from-scratch.md",
+          "git_mode": "100644",
+          "git_object": "9301ef51d98bb87f48ad7f8e89b324963fd5b2c9",
+          "bytes": 5680,
+          "sha256": "da8ef04eea443a9ee38812a5e8b5ee9aa4a1678101c1985dc28e47f6a6abf4d3"
+        },
+        {
+          "path": "docs/experiments/2026-08-29-go2-ball-chase-physical-v2.md",
+          "git_mode": "100644",
+          "git_object": "37ef72e5dbdc99fbfcd0d3c4359041e8ef51517e",
+          "bytes": 4217,
+          "sha256": "2d975f8fe52e085e05ecdfa0713f6780124a1f7bfc0465522366f8268d332711"
+        },
+        {
+          "path": "docs/experiments/2026-08-30-ball-placement-acquire-v1.md",
+          "git_mode": "100644",
+          "git_object": "bf1b11edb9e7255dc6391fc7a2a5b33a77a97192",
+          "bytes": 12804,
+          "sha256": "07b9b85e62a66f67dda50743e0e2aaee60ee450df873e1e08998e407461d6986"
+        },
+        {
+          "path": "docs/experiments/2026-08-30-ball-placement-place-v1.md",
+          "git_mode": "100644",
+          "git_object": "6cd31198506ab8ac6f87807d4a1b54bf0730c1b4",
+          "bytes": 71297,
+          "sha256": "96ce18ffec64c1a43902d8de62d90f1a3830610b5b118203789b11dbd2e2aeaf"
+        },
+        {
+          "path": "docs/experiments/2026-08-30-ball-placement-search-gaze-only-v2.md",
+          "git_mode": "100644",
+          "git_object": "85c42627516355a0cc81deff126053a61557a5bc",
+          "bytes": 4629,
+          "sha256": "db70f625e9dc39c78064f161767f5a47bb055bf7625d66b92c56199c4d51f890"
+        },
+        {
+          "path": "docs/experiments/2026-08-31-go2-ball-dribble-place-curriculum-v2.md",
+          "git_mode": "100644",
+          "git_object": "92ddcdd732f1095149771315edd7f033f75c3cf0",
+          "bytes": 1693,
+          "sha256": "866cc3e347bfb6ab2582bd828bf0ee8266c15e5275517aacf95e99ac0a514b1e"
+        },
+        {
+          "path": "docs/experiments/2026-08-31-go2-ball-dribble-place-v1.md",
+          "git_mode": "100644",
+          "git_object": "aecd81e84a43f82c49ee22d60ddfbc0ed59a0382",
+          "bytes": 2609,
+          "sha256": "ecd5b7f0f396699effae292a48835b555d784703ec26ed6dabc428c7940d2bdb"
+        },
+        {
+          "path": "docs/experiments/2026-08-31-go2-ball-push-expert-v1.md",
+          "git_mode": "100644",
+          "git_object": "8f2172fe79bee47635c9d1712f55d7e80b90c58f",
+          "bytes": 4287,
+          "sha256": "4dfc29f999a38aef1ad27068a950771c91d21eadd051fdf59389014c91cf9be8"
+        },
+        {
+          "path": "docs/experiments/2026-08-31-go2-fetch-specialists-first-review.md",
+          "git_mode": "100644",
+          "git_object": "c38061f5be047875124ed4c0b5b6d47cf49e2160",
+          "bytes": 3089,
+          "sha256": "03572a46c6f8bf6366b70fec3589779074fb3f9194afaf79b5801d3f19b9092e"
+        },
+        {
+          "path": "docs/experiments/2026-08-31-go2-posture-speed-v4-reward-rewrite.md",
+          "git_mode": "100644",
+          "git_object": "1d52ca2255807c85dd3470c845584961ab615e60",
+          "bytes": 5630,
+          "sha256": "ec1bae1a81e71a17c18f4803272a9a5d20ab60d7fc9c9c6062b69bda69401abc"
+        },
+        {
+          "path": "docs/experiments/2026-09-01-go2-fetch-experts-v5.md",
+          "git_mode": "100644",
+          "git_object": "977c9e876fb4c887ee285befd1159e2ccac1e0af",
+          "bytes": 8070,
+          "sha256": "00d8831c94672b43246a5f341fefee046e9c00c578dc543096eedb7b2d53f572"
+        },
+        {
+          "path": "docs/experiments/2026-09-03-go2-locomotion-robustness-audit.md",
+          "git_mode": "100644",
+          "git_object": "37d022e2d82777bb18824a29b8eb5b12dbc06c62",
+          "bytes": 12810,
+          "sha256": "3ba4b907bc384a6197f5dbaf4cae52242d0a635fdda825439a18144a9037c77d"
+        },
+        {
+          "path": "docs/experiments/2026-09-04-go2-v6-implementation-notes.md",
+          "git_mode": "100644",
+          "git_object": "8f86e022624d74aae37efa8b8254d672372dfb59",
+          "bytes": 7606,
+          "sha256": "2f8812c15bba5ec747681006d47c4cdbdff03a95b19c77203f2d4d4b55634a43"
+        },
+        {
+          "path": "docs/experiments/2026-09-04-quadruped-locomotion-robustness-literature-notes.md",
+          "git_mode": "100644",
+          "git_object": "60408d88ca2f962ee90ed6271a03765729977e04",
+          "bytes": 16407,
+          "sha256": "5bda3875b069dcd388f15fd11f9fb613517bd9d1a83bf82855c72409e68f8164"
+        },
+        {
+          "path": "docs/experiments/2026-09-09-go2-locomotion-foundations-reaudit.md",
+          "git_mode": "100644",
+          "git_object": "77ab722f36eb794e0a9fb9dca90b73598ba7f846",
+          "bytes": 10314,
+          "sha256": "ce8030fa5f5af60601ce2d214d5527688103407b1b99a099921c0e7c6864cc8c"
+        },
+        {
+          "path": "docs/plans/2026-08-29-go2-ball-placement-curriculum.md",
+          "git_mode": "100644",
+          "git_object": "5c015d803956158034ebcfb34ae390b81786d640",
+          "bytes": 2680,
+          "sha256": "495e272f30bcb90fcb6c72eb1153d7b6a13cea7cf306da8fb5dfbaad4fc6d0fa"
+        },
+        {
+          "path": "docs/plans/2026-08-30-go2-contact-recovery-physics-investigation.md",
+          "git_mode": "100644",
+          "git_object": "890ee42989c08b47799faba79aee0b92923567d9",
+          "bytes": 2423,
+          "sha256": "ab7bb468dc91b3cb710d3dd3c28a80efba1bc1d58f60ec8a6f9c54f152f54876"
+        },
+        {
+          "path": "docs/plans/2026-08-31-policy-inspector.md",
+          "git_mode": "100644",
+          "git_object": "c8b0b619bdda30aedd568007c523653aab4a45c0",
+          "bytes": 1153,
+          "sha256": "3e9ef456cebc92e7ac5acccc87ddf085f5486d4177da6ef608a71af7ece42e12"
+        },
+        {
+          "path": "docs/plans/2026-09-04-go2-v6-coupled-command-online-adaptation-design.md",
+          "git_mode": "100644",
+          "git_object": "bbc683e6996b55bf122873fc1bf778e755ae9e75",
+          "bytes": 10987,
+          "sha256": "ce13a0db5f5aa466b0b0622b37587dde13f19549b794e24c4219d72e531e7860"
+        },
+        {
+          "path": "docs/playbooks/fetch-supervisor-rollouts.md",
+          "git_mode": "100644",
+          "git_object": "fc04a7f044471af3e075b0bdf2b85b1f6fd0770f",
+          "bytes": 8190,
+          "sha256": "1a636615498319bfdf7589037e0e8185518ecdab4a7aa4440d7e5fbff2b49a43"
+        },
+        {
+          "path": "docs/playbooks/train-play-render.md",
+          "git_mode": "100644",
+          "git_object": "7b3adb2a116e34153ed859dbd22d7f31a9546c0e",
+          "bytes": 5210,
+          "sha256": "06227606fc1b41672adb7e5e2bc510c3c0910219e3c551d5125be3621587ecb5"
+        },
+        {
+          "path": "docs/policy-inspector.md",
+          "git_mode": "100644",
+          "git_object": "8cf5e1e86ad6ab689ce2fcae2964588e65ed4c4d",
+          "bytes": 1289,
+          "sha256": "33dad43d9a06cd7adbe09de49fd974a506fa1960df97162a2ecc7feecb3cf6ca"
+        },
+        {
+          "path": "docs/provenance/go2-asset.md",
+          "git_mode": "100644",
+          "git_object": "9b2bb6220f5caca774537d2d485860b9d82a4ed1",
+          "bytes": 961,
+          "sha256": "f4eda2057bcde1f7add7cc0dd6ec71813f29376b20094d0f8795f0bcf0b9d02d"
+        },
+        {
+          "path": "docs/review-guide.md",
+          "git_mode": "100644",
+          "git_object": "89521c58d2a7a9319b80951b579f8ec800ed9937",
+          "bytes": 2642,
+          "sha256": "d00313ea129ddb35ef92a1f0efd08dec166a252b8043ea82925c596f5c6d323a"
+        },
+        {
+          "path": "docs/setup.md",
+          "git_mode": "100644",
+          "git_object": "61dd176679869199814ad764e527b43eeb4c4d8a",
+          "bytes": 3534,
+          "sha256": "11e270c0916a1b31917137a6d5a9e1951f9f763e45a54fe6a5696ad324b553c8"
+        },
+        {
+          "path": "docs/teleop.md",
+          "git_mode": "100644",
+          "git_object": "8f5799b8932b276ed69c315ad46e121d28b64a52",
+          "bytes": 2336,
+          "sha256": "e2a68e5853f93462d1f429e0cd8d7242868f9561a690db478c906503a3a6fd6b"
+        },
+        {
+          "path": "docs/tutorials/mjlab-manager-based-task-anatomy.md",
+          "git_mode": "100644",
+          "git_object": "933668e1a6974fe114b54b84c2c79b15df108731",
+          "bytes": 7638,
+          "sha256": "852636525d1dd5192634b44654ee54ea601878a2e8519dba83908822823d25b1"
+        },
+        {
+          "path": "pyproject.toml",
+          "git_mode": "100644",
+          "git_object": "14d6d26b313b66a81ea342f7b0c763997405c509",
+          "bytes": 1112,
+          "sha256": "b171f8bf6e44954ede4ee0b608ec646e64e28d2351ed8dbd95069a6347dbc732"
+        },
+        {
+          "path": "scripts/analyze_events.py",
+          "git_mode": "100644",
+          "git_object": "c2abafc03c0c0403b9b01c129a591d7d67452a75",
+          "bytes": 1501,
+          "sha256": "197313d477298d45d12e71cc91fffbf6b25b5b09240cb986555c5f72be83cf05"
+        },
+        {
+          "path": "scripts/build_go2_v6_policy_bundle.py",
+          "git_mode": "100644",
+          "git_object": "6fcd9e35fa1fe9e751f6b5a9e555a01288a1c82a",
+          "bytes": 682,
+          "sha256": "4a84a8cbde11658ed7403b4ca901c815fc506d161e1acdea3337e4d6c95adcce"
+        },
+        {
+          "path": "scripts/collect_go2_v6_privileged_rollouts.py",
+          "git_mode": "100644",
+          "git_object": "965a9a4dad9019a75bc957e1d2b58aaebda866b2",
+          "bytes": 4777,
+          "sha256": "abf63666ab206e61e08eaef2b8d99b585cd3c67d07d5accfed9d25d886159ed0"
+        },
+        {
+          "path": "scripts/diagnose_contact_recovery.py",
+          "git_mode": "100644",
+          "git_object": "2ff73230fd0d0b1a7e4fbe0d9269d538e2a30f2e",
+          "bytes": 9539,
+          "sha256": "431bcdbf3ef6ec5a523dc34692dedf82d0baee004a0cd1d7562200dba387f546"
+        },
+        {
+          "path": "scripts/evaluate_ball_acquire.py",
+          "git_mode": "100644",
+          "git_object": "f9fd84fb158680c82d03e7a741ecd7ac28b14084",
+          "bytes": 8389,
+          "sha256": "6216507ea2ef733870c154331217864da33fccb8708a24952d0f1b8288a2249b"
+        },
+        {
+          "path": "scripts/evaluate_frozen_pursuit.py",
+          "git_mode": "100644",
+          "git_object": "2d86a3da40ef1449aa36fcfafa515e6690a8dbe7",
+          "bytes": 4301,
+          "sha256": "6c6dccd3f80a7c308806fe2e838c49ab09b95b6c46274e9af3a6d63601f93fd4"
+        },
+        {
+          "path": "scripts/evaluate_hybrid_search_place.py",
+          "git_mode": "100644",
+          "git_object": "81536a1f174f7abab877e90132d01366229cd0b0",
+          "bytes": 17521,
+          "sha256": "0154f360963724f4298b0ecd1352e1086dd219c892a12e1f873fb75c00d245b8"
+        },
+        {
+          "path": "scripts/evaluate_posture_policy.py",
+          "git_mode": "100644",
+          "git_object": "d639aca5563f5be68f5086201d3a269fe7b5cdcc",
+          "bytes": 5495,
+          "sha256": "db47903be9904ca98b35e0622c0e440baa2ac28a254ff676074bc7efb59ee3a1"
+        },
+        {
+          "path": "scripts/evaluate_search_pursuit.py",
+          "git_mode": "100644",
+          "git_object": "96c15f4ae82af997fe7416661541cd7616ed7224",
+          "bytes": 5512,
+          "sha256": "1e0f9d848f61b01b88593fbdcc497a542a81464b5e1bb041bcf16e944e281288"
+        },
+        {
+          "path": "scripts/evaluate_v5_v6_push_ablation.py",
+          "git_mode": "100644",
+          "git_object": "12439f7ce43f74d2a9f94ca8a7920c47daec5c87",
+          "bytes": 20224,
+          "sha256": "49467a0cbaf8eb0810e5f5e04e828d000fe814582567664a8e991171e08eee46"
+        },
+        {
+          "path": "scripts/evaluate_v6_student_teacher.py",
+          "git_mode": "100644",
+          "git_object": "69580843cc757ffe87425dc65cf79dcb86f45f0e",
+          "bytes": 42634,
+          "sha256": "d186b9c4029519046b325044331d3703cb9f53a083f697d7ba378005b0d35c4c"
+        },
+        {
+          "path": "scripts/plot_posture_transition_trace.py",
+          "git_mode": "100644",
+          "git_object": "1297fd896d9ef300a791d8c42cca3dfcd4c2b6b9",
+          "bytes": 2648,
+          "sha256": "8e3ea6b7c0e12b8604aeb1407f75648318111c0182c0b5a60f8cd10a4df1d9de"
+        },
+        {
+          "path": "scripts/policy_inspector.py",
+          "git_mode": "100644",
+          "git_object": "63d8dbf529430f9edcde5d640816d92dc7fa94ca",
+          "bytes": 562,
+          "sha256": "f38046f51943f947e46736492d6a5ccd658e0cdd44eb2b82210681a1309c3f68"
+        },
+        {
+          "path": "scripts/pull_policy_bundle_from_hf.py",
+          "git_mode": "100644",
+          "git_object": "03861b668e9f4406224a5cba8614fa478245e098",
+          "bytes": 1709,
+          "sha256": "1a1087982fc6f74dcd700f10694445ad78396fef22b4ef9190f031f21a23a7a8"
+        },
+        {
+          "path": "scripts/push_policy_bundle_to_hf.py",
+          "git_mode": "100644",
+          "git_object": "34966ab9c2c7ac754b10e9c3cd3e0d9ee22926ba",
+          "bytes": 1804,
+          "sha256": "61963dfd5c1920132b5a91617bf67997c7945acff34d6785835ea86f4b94c9d2"
+        },
+        {
+          "path": "scripts/render_physical_ball_deployment.py",
+          "git_mode": "100644",
+          "git_object": "a819013735f290aa7029487005430d90ec5ea026",
+          "bytes": 10699,
+          "sha256": "46dc1262edb7bda9068a040107c5a4a339c97c88186456ff1058d6271fbc3374"
+        },
+        {
+          "path": "scripts/render_posture_demo.py",
+          "git_mode": "100644",
+          "git_object": "1a14b6b61927ad0b2c57c11749ebe36a0aec4bdf",
+          "bytes": 3583,
+          "sha256": "7931d9cb61d0d9635d5ad5c2169d8dbea79014a1da6fc58b51413bbb3be0b74a"
+        },
+        {
+          "path": "scripts/render_posture_transition_demo.py",
+          "git_mode": "100644",
+          "git_object": "d578f9f3649fddf40018c15e7f6a121e875d06c5",
+          "bytes": 4128,
+          "sha256": "669c0064f9f72b327772a49ed945c77766beda1a693c62bde01d5bf2d4d1bc1e"
+        },
+        {
+          "path": "scripts/render_rollout.py",
+          "git_mode": "100644",
+          "git_object": "06444420805dad28ee987a294c4607d6214b2932",
+          "bytes": 2559,
+          "sha256": "99ea2aff8ade8f880410a0b0b62f3f913581e8142b4893b49f4c9f0f1dbbcda0"
+        },
+        {
+          "path": "scripts/smoke_test.sh",
+          "git_mode": "100755",
+          "git_object": "8e2b2f124183fc4b7acd18a0a7679bb3f230cf14",
+          "bytes": 1106,
+          "sha256": "92db9062f9b38aaf9810fa974880104e3bfba077c7cbee174977f0bdc4b2d87b"
+        },
+        {
+          "path": "scripts/teleop_posture.py",
+          "git_mode": "100644",
+          "git_object": "c8acb07f42d90db5dcf66e9cede8ba99fae0d511",
+          "bytes": 6599,
+          "sha256": "ba1b3084769c47f2f221d2fac6b79059e8531610f872d8246c8a5e186f370108"
+        },
+        {
+          "path": "scripts/trace_posture_transition.py",
+          "git_mode": "100644",
+          "git_object": "ba4f2e595faca7e408c81f4eab43c1e672d9a7ee",
+          "bytes": 7168,
+          "sha256": "cde9359e382342f1ab611e85320ec1069e866e170f8cee4f61008c8058ce8446"
+        },
+        {
+          "path": "scripts/train_go2_baseline.sh",
+          "git_mode": "100755",
+          "git_object": "2b5c5ccc1c4395fa4b6c525a3a4235d0e399f03e",
+          "bytes": 148,
+          "sha256": "ecb6706ae3b5d7173686dbe24698a9511b1b4f7abcd4c7f08405680a33cff3c3"
+        },
+        {
+          "path": "scripts/train_go2_posture.sh",
+          "git_mode": "100755",
+          "git_object": "fb9df2b288c572ec654ad13ebe38aaa8a6a23004",
+          "bytes": 167,
+          "sha256": "257f3bf97b24280c89b0857e18505461460df7852eb6a4858298d536b8c6a67b"
+        },
+        {
+          "path": "scripts/train_go2_rough_from_scratch.sh",
+          "git_mode": "100644",
+          "git_object": "c2ac4dc9ee5baca5cb1e73bf76213e19a06cd662",
+          "bytes": 161,
+          "sha256": "b803471657fa1020b59b6d9db718a2b9ae75bf39c832a59ff6a9f87c65ecb2b4"
+        },
+        {
+          "path": "scripts/train_go2_stand_from_scratch.sh",
+          "git_mode": "100755",
+          "git_object": "a6f8d534d7804eacebb38bfdb0195b5b9276237a",
+          "bytes": 161,
+          "sha256": "5bd50977edb95ca7723bd225e49c8c2a3dbbe81896c43c9b3dbaf37a7549501a"
+        },
+        {
+          "path": "scripts/train_go2_v6_distillation.py",
+          "git_mode": "100644",
+          "git_object": "c7fd7d6f19b2e00f4c5c94fac84e75b5b539e8f5",
+          "bytes": 4524,
+          "sha256": "236b823775c0ef8496b947975de61765e9dbd1c3479898472d412ea245cfbebb"
+        },
+        {
+          "path": "scripts/train_go2_v6_online_distillation.py",
+          "git_mode": "100644",
+          "git_object": "208225094635d90b9e872631f83980d706c5a649",
+          "bytes": 10715,
+          "sha256": "4b94751c1d9198322d7479560972bf9ced835fbb9a5bdb1ac40c5d4d66ea1124"
+        },
+        {
+          "path": "scripts/yaw_torque_calibration.py",
+          "git_mode": "100644",
+          "git_object": "083941c9bd9f155fb03aec5110b5f1f938c4aa95",
+          "bytes": 9789,
+          "sha256": "d4bba0c132643e35f51fd042d1afa0ccdf3ac33a08e370375b9f2afdd5d64f0b"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/__init__.py",
+          "git_mode": "100644",
+          "git_object": "1dff4d0a96243f7d0754c0810059645a837c4a9b",
+          "bytes": 177,
+          "sha256": "feea8c814553aec1745809f27f9f1847cad1ac78a4ef0f3bfa38b8487b6ed242"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/__init__.py",
+          "git_mode": "100644",
+          "git_object": "61016a597573e3c423c9ac11942e654561cdf2b2",
+          "bytes": 136,
+          "sha256": "897ea3b497853c39851164e007772ad32c3613d330c3693b7521daab8cc9a310"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/objects/elastic_ball.xml",
+          "git_mode": "100644",
+          "git_object": "ead85eddf67640d4ab933cb102177f2bbe4a689e",
+          "bytes": 344,
+          "sha256": "a2eecc600051b58f19299dbd54410e8e4da9b6d530e10ed44c1dde1362bf0b76"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/robots/__init__.py",
+          "git_mode": "100644",
+          "git_object": "9f96f077d6a4cfeb54164a11360b8b7427e2d808",
+          "bytes": 136,
+          "sha256": "ddfdbdb6e9662992b65cd66e4651d3398f2631ae56a8ef887609b404498bb02b"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/robots/unitree_go2/__init__.py",
+          "git_mode": "100644",
+          "git_object": "5e905849607db4de8d06f7908c960d611c4f171b",
+          "bytes": 78,
+          "sha256": "0496acf65486d7f84c3cdb1c2f3121fa461e1bec4aaf1153a5e72ca461448a97"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/robots/unitree_go2/go2_constants.py",
+          "git_mode": "100644",
+          "git_object": "186a660de6beddfb2ed2e25238806b40753dbe80",
+          "bytes": 3132,
+          "sha256": "931cf2a7c112735b386e3b8dda8c2d75640f389b9326546f6895f13ad0664bf8"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/robots/unitree_go2/xmls/assets/base_0.obj",
+          "git_mode": "100644",
+          "git_object": "f2e688236f56bd2738468a213ea61fd2f69baf0b",
+          "bytes": 1330465,
+          "sha256": "8cdc53719002a5ee737d867904e534a6d6fa930b616bdcc1b3131e577d4e46c0"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/robots/unitree_go2/xmls/assets/base_1.obj",
+          "git_mode": "100644",
+          "git_object": "e9a44eb668902b7f934f8328e4d33c6e38df8db9",
+          "bytes": 811791,
+          "sha256": "39d2f4724ff64dd5a0640c308fd98902a2946660a8d033ec8dbf368fd5af0dd6"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/robots/unitree_go2/xmls/assets/base_2.obj",
+          "git_mode": "100644",
+          "git_object": "bc661591f01c760072cb9f3fb6d80b2545bb1d53",
+          "bytes": 294090,
+          "sha256": "29cae463f95d678e4ede863c36c9b19b0d356b8340412add10670d70bdcc3095"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/robots/unitree_go2/xmls/assets/base_3.obj",
+          "git_mode": "100644",
+          "git_object": "5c98393efeb90c26bef36279e000d738dff8ff9d",
+          "bytes": 379093,
+          "sha256": "f51ba43bf300e68957a0c1aa83eaf3e4926f4ac7e64a0d6c33ae5d21fcbcf5f6"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/robots/unitree_go2/xmls/assets/base_4.obj",
+          "git_mode": "100644",
+          "git_object": "1f45bc4fa84604cd8e69124084805104b96be188",
+          "bytes": 7776234,
+          "sha256": "49ddec0129546e5dd2075d5beacf7f207baa2860aeff7626818e64d2efbf3821"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/robots/unitree_go2/xmls/assets/calf_0.obj",
+          "git_mode": "100644",
+          "git_object": "1d9be4c392ba62a96a07043096d96d0a981fb9e9",
+          "bytes": 877174,
+          "sha256": "4a818cd563c5b7e2a271504442d05fd777d38cbaa028d4a10ad29c9f87bb355e"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/robots/unitree_go2/xmls/assets/calf_1.obj",
+          "git_mode": "100644",
+          "git_object": "01197551ce8ad7d7118590f949897c72a57b0e11",
+          "bytes": 326865,
+          "sha256": "51950c3a153ae3208592df86ea11c9d6756f8f645ebca5caf6910c61aeb03817"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/robots/unitree_go2/xmls/assets/calf_mirror_0.obj",
+          "git_mode": "100644",
+          "git_object": "710bbe9ee5190e182e31730acb0e9ec6ed4c87db",
+          "bytes": 876538,
+          "sha256": "6dc0406207a1c08a5953fd5962aca1a270fd06593d30d100205e05c1b32d4af2"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/robots/unitree_go2/xmls/assets/calf_mirror_1.obj",
+          "git_mode": "100644",
+          "git_object": "6b27378a4e44d27bf974ec7ba311f5725c4dc2da",
+          "bytes": 327261,
+          "sha256": "f84f5af90b914633165beb3a5493ee499169144c5797dcf04c6eb5842f74b31a"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/robots/unitree_go2/xmls/assets/foot.obj",
+          "git_mode": "100644",
+          "git_object": "edc559eeb5b385e3df55573074e35ce1ef227a46",
+          "bytes": 1144729,
+          "sha256": "df9e78a7c0110d02557439010f2a5f11f0ec4fd907b32704145dbd6aa7affc0b"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/robots/unitree_go2/xmls/assets/hip_0.obj",
+          "git_mode": "100644",
+          "git_object": "551f12437a92cf72206aa56dca412c88220b6c4a",
+          "bytes": 2863864,
+          "sha256": "cc29932ab4d251ce3f72389ec4c1f757e44eee138b87e772b648c2bc76b506cd"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/robots/unitree_go2/xmls/assets/hip_1.obj",
+          "git_mode": "100644",
+          "git_object": "ed2bebfc4c2febfef45a1c67c40397964a6df6e4",
+          "bytes": 2767918,
+          "sha256": "3fd5bd9b2ef6abe622c0739d3c67eaa1679b19b47132951972c4892a779ea7cf"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/robots/unitree_go2/xmls/assets/thigh_0.obj",
+          "git_mode": "100644",
+          "git_object": "0b99756ffd7d3391abeff66fc510a1ae7c5a4c8b",
+          "bytes": 2841868,
+          "sha256": "bb3edfe6a7b04f4f4dff1ce7b05d426ddce941e276cc6372fb542055893c71ec"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/robots/unitree_go2/xmls/assets/thigh_1.obj",
+          "git_mode": "100644",
+          "git_object": "5005be1de988534d0f4b94ec51eaf1ff41ba7970",
+          "bytes": 1491320,
+          "sha256": "3a631822f9f7d2114b1b79dcdff5abf95103630abb7d91d1f3b8b18117132ed2"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/robots/unitree_go2/xmls/assets/thigh_mirror_0.obj",
+          "git_mode": "100644",
+          "git_object": "7c2fd2ce44ed9e4f1d550ca1847c7c9e58f91be1",
+          "bytes": 2817674,
+          "sha256": "07abaedce761f1dd48647384ac14ba1959276bc78d5a2a62051e8f1c6093933b"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/robots/unitree_go2/xmls/assets/thigh_mirror_1.obj",
+          "git_mode": "100644",
+          "git_object": "fb7e0b4963b9889fe6b1127bbca03844163b1bc7",
+          "bytes": 1482261,
+          "sha256": "db984a3e983eabbc9b38183427cca9ab0bb3bdb049f9eab030e06edda36579d6"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/robots/unitree_go2/xmls/go2.xml",
+          "git_mode": "100644",
+          "git_object": "40d6b2ad49e056c3484ecc9c4f725a0cc2867761",
+          "bytes": 11233,
+          "sha256": "077fc7f70ce2ddcfdab814aa0800efa2c974db6c98594b2f7663f779509fb912"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/hybrid_supervisor.py",
+          "git_mode": "100644",
+          "git_object": "d1a148b7fe2ab527e99cca7815feacd12794105c",
+          "bytes": 3594,
+          "sha256": "9d7a19e1bb89544e5d00e0acb41b22226100aedc2171ec7eed04c25981d76d5c"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/policy_bundle.py",
+          "git_mode": "100644",
+          "git_object": "ff361ad1ecd533e53ecedb8dc6e06f202c14ce75",
+          "bytes": 1340,
+          "sha256": "b2de2dfd71ec943b80b33757d466d0b9eec517f708968de63d547d2bfbb1365c"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/policy_inspector.py",
+          "git_mode": "100644",
+          "git_object": "e2a95bdc1c13fc52154e0999800141a1f0802580",
+          "bytes": 6641,
+          "sha256": "d05e459a72c79d1d8a7f80c1622284273c9cb451de991bcfffead60e41111fe3"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/task_families/__init__.py",
+          "git_mode": "100644",
+          "git_object": "d3755f9ee6cc3660f5f310d3fca4165eaf3e7aae",
+          "bytes": 63,
+          "sha256": "5b434041c454d6d8a9ee6034773a817779c15789336245e8d3b54d655b67d0e0"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/task_families/locomotion/__init__.py",
+          "git_mode": "100644",
+          "git_object": "5ad271975141cd9bdea59a845703a3328c1639f9",
+          "bytes": 93,
+          "sha256": "7786940429447468d425644fc4497b57e2ec2ea35296a651079c4364328f674e"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/task_families/locomotion/config/__init__.py",
+          "git_mode": "100644",
+          "git_object": "1c09501bca0cf4a60621bf7620f24c35cecd8e67",
+          "bytes": 53,
+          "sha256": "06fac6bb5ca71d5a905fc5bb2d3ca0c1efb470915b021c33ea277ac39e6d6256"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/task_families/locomotion/config/go2/__init__.py",
+          "git_mode": "100644",
+          "git_object": "dd83e74f07abd4826a33dd8e4cb3132e916776c0",
+          "bytes": 235,
+          "sha256": "de442a8356d9c63f1973b246a0fcaf6c3e423ec07987cb0a9585bcd308932b04"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/task_families/locomotion/config/go2/env_cfgs.py",
+          "git_mode": "100644",
+          "git_object": "b0f6c436197d5bbccdd62ab45f95475582cc851d",
+          "bytes": 5804,
+          "sha256": "982e8ffe41720298d42b8874768e656495a3be33a7c1d33941858a1dea741391"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/task_families/locomotion/config/go2/rl_cfg.py",
+          "git_mode": "100644",
+          "git_object": "bb57c93bf31b21b5949d3e089e2a40aa4e56d7a2",
+          "bytes": 1149,
+          "sha256": "8850b0544c50731a30d34995a887c79dca625411b3bf2f0317ab5eaf32f50bdc"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/task_families/locomotion/env_factory.py",
+          "git_mode": "100644",
+          "git_object": "29c9966cba4367c65a50b4f22ed67ef3875f412f",
+          "bytes": 11826,
+          "sha256": "04f530af4c1bf16b43e4fb5a14688ba527dd98d4e4258ac288bc0f6312e9b721"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/task_families/locomotion/mdp/__init__.py",
+          "git_mode": "100644",
+          "git_object": "1d3be5283eb41bc3b768522e4b401b69f46f4386",
+          "bytes": 258,
+          "sha256": "231f35d88929e89ae17dbf403b6d049dd9f1f8bba21bfaf74a087bb9435e7dfe"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/task_families/locomotion/mdp/curriculums.py",
+          "git_mode": "100644",
+          "git_object": "3de0a5f6ae2718c9aa6b47de7435836faa3fe687",
+          "bytes": 3324,
+          "sha256": "1577cd47b45d6812bee934c4edf89cfaec1b07e16e1acbc21de28049a8324f35"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/task_families/locomotion/mdp/observations.py",
+          "git_mode": "100644",
+          "git_object": "b63793b006bf40c6c55c78643d45b5faf940e2a7",
+          "bytes": 1941,
+          "sha256": "1207e5bdd8b780fcfdf140ee4dc1d0aa787d4df40e0038ccb6f049748e7355df"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/task_families/locomotion/mdp/rewards.py",
+          "git_mode": "100644",
+          "git_object": "ef78b63a6bd712f1c8b06f1214eb2c01e02eb7d3",
+          "bytes": 16105,
+          "sha256": "5deb9a9ef2bffba30a29c757cf7cb833280e6d18d3e69f430dfa519680ff0034"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/task_families/locomotion/mdp/terminations.py",
+          "git_mode": "100644",
+          "git_object": "509ea5ef64132e29597986a152c5c8e382742c96",
+          "bytes": 657,
+          "sha256": "24d0abf600372026327d32d10f133f9a7cba117de85604515d20eeb7884ba13d"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/task_families/locomotion/mdp/velocity_command.py",
+          "git_mode": "100644",
+          "git_object": "54cab439c564b3e0aa3eabaf91bc7c7fc995340d",
+          "bytes": 9876,
+          "sha256": "f9f55d5507e318494a690cb7929d4e4ae92419cea76425fbab0873914b279482"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/task_families/locomotion/rl/__init__.py",
+          "git_mode": "100644",
+          "git_object": "6e5e039d84e56d106c8883d73987d07aa23afa92",
+          "bytes": 76,
+          "sha256": "c0df1a85535f191511cf7ee3d45c6bf9236081e8a72903e0b52e0a017a07d6df"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/task_families/locomotion/rl/runner.py",
+          "git_mode": "100644",
+          "git_object": "75508485e2b8d6f7049ae8eb4a24c0c25f0e14fb",
+          "bytes": 1285,
+          "sha256": "af68c6ac2f0a14a007ac63e80445675aa5f5ab36f6f9d52c61f3aeea9bb62ffd"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/__init__.py",
+          "git_mode": "100644",
+          "git_object": "8f85023d9ee8add1efba62d467fbed810f0a0cb9",
+          "bytes": 155,
+          "sha256": "8d928fbd978526dc9395efb8afebea5ded89c0704408bf6c445cd2b8f0ef04d9"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/__init__.py",
+          "git_mode": "100644",
+          "git_object": "bf779d3cbebce40e9382ff10f9a7c0f176b774ef",
+          "bytes": 336,
+          "sha256": "e81d119e340be871c7e80af9140e683c9d11d7ceef4ce484aeac9e4538ea4a63"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/ball_chase.py",
+          "git_mode": "100644",
+          "git_object": "e863c3242abfb1cfa54e744c298f72b699387739",
+          "bytes": 29719,
+          "sha256": "950c93640398b1c8e81cf6f6dbbe057e84b3b26bbae7597b9c928658b6d7f1e3"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/ball_chase_terms.py",
+          "git_mode": "100644",
+          "git_object": "c994152df603823e811950bd928e901d45412004",
+          "bytes": 33318,
+          "sha256": "46f91a5a4060b65e47f401197d9eafb76301abf97a6ff031e6e407005b90315f"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/front_camera_frustum.py",
+          "git_mode": "100644",
+          "git_object": "d901f231b11e15971545ffa50e5ca9e54e847460",
+          "bytes": 2507,
+          "sha256": "da5c0c8dc492e2be3d4b42be8c3609ddc78a73210628bac9eff2100c126d602c"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/frozen_posture_action.py",
+          "git_mode": "100644",
+          "git_object": "f0de74d62900666e5d8ec8c3860a3317c1327e01",
+          "bytes": 5438,
+          "sha256": "5df2df7722b38cf6a1d871a2d2a665252e39147e5e82eafa0a4edb09921e7ed4"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/posture_flat.py",
+          "git_mode": "100644",
+          "git_object": "26b158d4b119e23aebbc82f80ba8f8c5bd832c1f",
+          "bytes": 13293,
+          "sha256": "f5b2d3520ad7a611786a27806b5c8ff88945bea64b0766089c8cc30c09f5362e"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/posture_terms.py",
+          "git_mode": "100644",
+          "git_object": "d2bad06e7b5b0c258d536c3ab3c509cc0c6cfd56",
+          "bytes": 17843,
+          "sha256": "d9215d86905ad3ffa1c52dd3cd42deb108c91a7d54dc3f7083e1552c530b064a"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/rough_from_scratch.py",
+          "git_mode": "100644",
+          "git_object": "1e87c8fc600b8dfcb3312abb1e174db2fbeff91b",
+          "bytes": 19827,
+          "sha256": "83ee85384dc11414d6f12f37e452a6ddf3d1c92f1ff24921c9f1c717fc3826a8"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/stand_from_scratch.py",
+          "git_mode": "100644",
+          "git_object": "15ea23bbd0efafb668f4940d7e9192c91dd80927",
+          "bytes": 12387,
+          "sha256": "5a9d21bd734762312cb4075c8a68bfeaab30ddf29a95cefc4808faea5692c25b"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/v6_actor.py",
+          "git_mode": "100644",
+          "git_object": "eb349955938abfe2183a276c0bd152af61d4dd3b",
+          "bytes": 4390,
+          "sha256": "f4d24ed1c8b49f135ddf8857736a038a06af284e8a382abc11c05f7ed015d547"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/v6_adaptation.py",
+          "git_mode": "100644",
+          "git_object": "56b5412efce8730adbd2ed30d034baceb8104c13",
+          "bytes": 4778,
+          "sha256": "b4f6c6f617120b2856c0b5f9962b685f14231bbef949690b0202927ba651dd5f"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/v6_coverage_schedule.py",
+          "git_mode": "100644",
+          "git_object": "6aa11ff4cf34ac5437f337e36c7728a90193a062",
+          "bytes": 8394,
+          "sha256": "02d094be8f9d9d5527f16a3afe887fecc81f817af7fb650af5483b6298220953"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/v6_distillation.py",
+          "git_mode": "100644",
+          "git_object": "0d2ae97a2222064cb422596983522524a9c066a0",
+          "bytes": 7023,
+          "sha256": "b26773dd59290bc5c5cf2f3a8f6f1b0e2598f21f5b3e767d0c3ba05502e4ab43"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/v6_history.py",
+          "git_mode": "100644",
+          "git_object": "73c757beb1332427fda634d974377946a02980bb",
+          "bytes": 3634,
+          "sha256": "f9822291534dad0363b2ae49670e8c23ea7513774706e8114706f12ab4577117"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/v6_observations.py",
+          "git_mode": "100644",
+          "git_object": "7b5a16dafca20daf673a12839f44d2ad57454660",
+          "bytes": 2707,
+          "sha256": "a20238e8fe08254330efecebefac64442789e613dcde33599059edb77b2409d8"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/v6_online_distillation.py",
+          "git_mode": "100644",
+          "git_object": "c17253f7c5f336b2700bf84ced9ca3a0013339b8",
+          "bytes": 4543,
+          "sha256": "97f76f175a612eec65c31d194d295efda2882bcbd8c4c493d071cf21a38775b5"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/v6_realized_dr.py",
+          "git_mode": "100644",
+          "git_object": "40f784d4f8055120bb6acb7e44700a03ffd9742f",
+          "bytes": 7040,
+          "sha256": "8819c82120cc297f9aa62c5636814e39b13ca88ecb79ba64d85ca252a367922a"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/v6_rollout_collector.py",
+          "git_mode": "100644",
+          "git_object": "870a4d7a470461d7faa42b0f7263454a6762f455",
+          "bytes": 2521,
+          "sha256": "30acfe2b5d790c269df4bc5cefde6f099a728525e8b3d3bb5570708a8d63d7a2"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/v6_teacher.py",
+          "git_mode": "100644",
+          "git_object": "4368a81e34d1b3dfc9ff9fc6594c1388efdeb247",
+          "bytes": 2808,
+          "sha256": "614e76c74a494d4925b9f6d283e986f46b6e21e313186770fa1e07e5a589359d"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/velocity_flat.py",
+          "git_mode": "100644",
+          "git_object": "75c75b525434bdcef8c6558763a91fa8eea91945",
+          "bytes": 1176,
+          "sha256": "4b5a30e3d951ea6fd4c90bb031cc80c97f59cddad50bd0400793d21cf2b4de3a"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/registry.py",
+          "git_mode": "100644",
+          "git_object": "ac90cef1851dfd52cbfa065bc053746205b05f00",
+          "bytes": 743,
+          "sha256": "1a9ada9141741fbec7c9eb6c7cb4b684275eb516ddde56f7ce46e7cd39846729"
+        },
+        {
+          "path": "tests/test_ball_chase_terms.py",
+          "git_mode": "100644",
+          "git_object": "666bcaa52595210f1b6bfd79b4a80ffef99ea3d5",
+          "bytes": 13516,
+          "sha256": "73c346ac996943154920700daad0ff77e41ebe19cc74cc12cbb613c86a8594bb"
+        },
+        {
+          "path": "tests/test_contact_recovery_diagnostics.py",
+          "git_mode": "100644",
+          "git_object": "e6f0e566209d97fb09c158d398143b25637c7327",
+          "bytes": 3311,
+          "sha256": "8c8394b82a9259f93415b78b986aabb3478fc8b5f0f0604da399143639812697"
+        },
+        {
+          "path": "tests/test_evaluate_posture_policy.py",
+          "git_mode": "100644",
+          "git_object": "4c8ab11d3a47326de78d64a6a2fde24758e417e3",
+          "bytes": 440,
+          "sha256": "5f4dfe042177c4ca4a606f1e2d03e22247d00b554078f71710b290ea98823398"
+        },
+        {
+          "path": "tests/test_evaluate_v5_v6_push_ablation.py",
+          "git_mode": "100644",
+          "git_object": "e2889c2f1db2384ffca7a8c0ec86ebf6bd42e127",
+          "bytes": 5065,
+          "sha256": "5391126b084692d3c079cbf020392c6c94752c04496e3eb008cd8e4d35703a3d"
+        },
+        {
+          "path": "tests/test_evaluate_v6_student_teacher.py",
+          "git_mode": "100644",
+          "git_object": "b8895a69c5f9dce9c9bd5fd6f79522c32c91420c",
+          "bytes": 13653,
+          "sha256": "d796e66e4e40ff6474cea194dff5dc8e37c65a9bf8133013cb741630f0abd035"
+        },
+        {
+          "path": "tests/test_front_camera_frustum.py",
+          "git_mode": "100644",
+          "git_object": "5643a29bffe51f09c45eb2254899195821832991",
+          "bytes": 2638,
+          "sha256": "b454b14e7891a6811dfd07ae5e121d1585a1952744f9083a3f19fa2587c23473"
+        },
+        {
+          "path": "tests/test_hf_policy_scripts.py",
+          "git_mode": "100644",
+          "git_object": "617a2d8ca11b94550e087a1d92db4e567ae9dea5",
+          "bytes": 384,
+          "sha256": "6cd2ec6512d3ec753f96cc6a0aeaef7e73b3fb542cf03a50e50493ff3ee6239b"
+        },
+        {
+          "path": "tests/test_hierarchical_runner.py",
+          "git_mode": "100644",
+          "git_object": "9136deb69bea91d22ac0ba1d3bce4e464b13da31",
+          "bytes": 668,
+          "sha256": "ea614f90ffb2b8ffd8d10eebec6e1d27d622d0aae1490784239473e17e6fc8c2"
+        },
+        {
+          "path": "tests/test_hybrid_supervisor.py",
+          "git_mode": "100644",
+          "git_object": "e102a2edd414ac351272116fb49c2aaf436d89b2",
+          "bytes": 1767,
+          "sha256": "571d537d9554b2bf98fbf7ebc46e851a898d9ca5fb988bc763cb89dfde25c5da"
+        },
+        {
+          "path": "tests/test_policy_bundle.py",
+          "git_mode": "100644",
+          "git_object": "40c5b832f160747d0ba97cf5087ec9ca1a8952cf",
+          "bytes": 915,
+          "sha256": "941c98bb8be20149c61f63a810f4468e2720f58fce9d22b3f5de205bc6070002"
+        },
+        {
+          "path": "tests/test_policy_inspector.py",
+          "git_mode": "100644",
+          "git_object": "fd16ffe3a0c5f6685c9605448cde0d9a34679be7",
+          "bytes": 899,
+          "sha256": "d7af015fd67c2004a5fede7fcd0b0582fc049da983da6a684d52c5a53259b3d7"
+        },
+        {
+          "path": "tests/test_posture_speed_v4.py",
+          "git_mode": "100644",
+          "git_object": "2a00e8efac59fbfb088b6a2e81be304da529db91",
+          "bytes": 2621,
+          "sha256": "a98decc6c02e9900c07a227e41028a22b5c340bc8ac4e5c8d36f2a64749d2c62"
+        },
+        {
+          "path": "tests/test_signed_velocity_yaw_grid.py",
+          "git_mode": "100644",
+          "git_object": "21e0d61fbc5ce3644cbd4d77f24a1a265f16a02e",
+          "bytes": 4201,
+          "sha256": "45b59f129f09aba4641fa447356de664100dfca0179725a423f789d799afe100"
+        },
+        {
+          "path": "tests/test_train_go2_v6_distillation.py",
+          "git_mode": "100644",
+          "git_object": "58d145331320466922027fd56f7967120c83d71e",
+          "bytes": 1941,
+          "sha256": "88d073aad86032c46e1b3ae2c146e9e542ff327a5b1c07d27e098bc7d1170de8"
+        },
+        {
+          "path": "tests/test_v6_actor.py",
+          "git_mode": "100644",
+          "git_object": "ee5e552b3aba1cab46c397409bbc7486ffc1661f",
+          "bytes": 967,
+          "sha256": "cbca836810f71c2b74b87fa443fd20f73b65953b24a40764795e8b5d93f9e0fb"
+        },
+        {
+          "path": "tests/test_v6_adaptation.py",
+          "git_mode": "100644",
+          "git_object": "d2ad7b8b51272e612649318cee14ca818f180c08",
+          "bytes": 2432,
+          "sha256": "c523d78ef04bf861a420cb002ca6e55750569de4fdc160b46b83836ab2c5bff1"
+        },
+        {
+          "path": "tests/test_v6_coverage_schedule.py",
+          "git_mode": "100644",
+          "git_object": "e9f29c5ef7732050be1c61552cda7985a7f8a453",
+          "bytes": 3723,
+          "sha256": "fe50a7b6a7135903998c02a65f176a9c1a15e84b47884a836b8cd1f69ca9237f"
+        },
+        {
+          "path": "tests/test_v6_distillation.py",
+          "git_mode": "100644",
+          "git_object": "ecd204f4e10ca0d750bc8436d270f0109acc7d76",
+          "bytes": 4773,
+          "sha256": "15598b915de462fa0e37139c00ae5583269f5463df082a82d30e8ca5ea5fe3c1"
+        },
+        {
+          "path": "tests/test_v6_history.py",
+          "git_mode": "100644",
+          "git_object": "d17ed4e77713d75f9d3c3a84dced5ab661b3dc29",
+          "bytes": 1687,
+          "sha256": "daa16ee55144b29dc01935ae36eed628482ef8368889bccf91d3ccc1e03efa1c"
+        },
+        {
+          "path": "tests/test_v6_observations.py",
+          "git_mode": "100644",
+          "git_object": "7ed403d28af37ff2fa29f367d90c49c4356a2d96",
+          "bytes": 1038,
+          "sha256": "8defc727ec4ed3bbbdfa4ba7f748a74acfd7e21bdb8aa66f6429951dc9c95b19"
+        },
+        {
+          "path": "tests/test_v6_online_distillation.py",
+          "git_mode": "100644",
+          "git_object": "71ea70c9fb03dfa2b54c5a2c4305d2ad2bd71386",
+          "bytes": 4799,
+          "sha256": "509ec4fc11070a48f5a5c0cfacf9ebb1c93bb09373500ba9c8019d9b6b4361ec"
+        },
+        {
+          "path": "tests/test_v6_realized_dr.py",
+          "git_mode": "100644",
+          "git_object": "a00ea67bd2d88478e1647932ed8db3184643c1f8",
+          "bytes": 5518,
+          "sha256": "c3bad15af34415a29e525263e80cc314c564bc495ddc8855ac0b186b3580490a"
+        },
+        {
+          "path": "tests/test_v6_rollout_collector.py",
+          "git_mode": "100644",
+          "git_object": "46ed168bf83a7e91ca42ebe7574a527726633657",
+          "bytes": 1954,
+          "sha256": "e464c598075049757764fd869ba44f9c54e57741528159b414816fec79feb7d1"
+        },
+        {
+          "path": "tests/test_v6_task_config.py",
+          "git_mode": "100644",
+          "git_object": "de0ef6946290755854ebf5e23401e53580fe9ff7",
+          "bytes": 2338,
+          "sha256": "3e027868049654f30f12ac2c6f3d362fa92df66ebd372cccdfc132d769bca3d9"
+        },
+        {
+          "path": "tests/test_v6_teacher.py",
+          "git_mode": "100644",
+          "git_object": "baffbcff4b20792306c1c5a9139bb409319b6128",
+          "bytes": 756,
+          "sha256": "e1d38c687c1a57684de14ab60740d28232f40b1b24790e700e876a61b1257885"
+        },
+        {
+          "path": "tests/test_yaw_torque_calibration.py",
+          "git_mode": "100644",
+          "git_object": "0e47fcb086e4830956f03df1a106dbc14f768527",
+          "bytes": 1565,
+          "sha256": "5dad840883830286083fce3a15e0d01a45f2ff17a0fa0ad59d6f8b11103a9c7a"
+        },
+        {
+          "path": "wandb.env.example",
+          "git_mode": "100644",
+          "git_object": "fd7572ed209b2fc7dcd494097db05009cd43803b",
+          "bytes": 411,
+          "sha256": "666dd8868f26fbd5b3099d92003893ff40b9b9e8bd8522a3e4ddc8768cb37222"
+        }
+      ]
+    },
+    {
+      "path": "go2-marking-demo/worktrees/training",
+      "head": "d915ab8d43feb972ecfd157b582d87ff93f44262",
+      "branch": "tony/go2-marking-demo-20260910",
+      "status": "",
+      "upstream_pins": [
+        "0fb8a681136be94ffc636a3dd423cabb97d91f10 3rdparty/mjlab (v1.5.2-39-g0fb8a6811)",
+        " a3cc612e9a3b13f365608121331e331d9f9dcc48 3rdparty/unitree_rl_mjlab (a3cc612)"
+      ],
+      "selected_lock_entries": [
+        {
+          "name": "mjlab",
+          "version": "1.6.0",
+          "source": {
+            "editable": "3rdparty/mjlab"
+          }
+        },
+        {
+          "name": "mujoco",
+          "version": "3.11.0",
+          "source": {
+            "registry": "https://pypi.org/simple"
+          }
+        },
+        {
+          "name": "mujoco-warp",
+          "version": "3.11.0",
+          "source": {
+            "registry": "https://pypi.org/simple"
+          }
+        },
+        {
+          "name": "numpy",
+          "version": "2.4.6",
+          "source": {
+            "registry": "https://pypi.org/simple"
+          }
+        },
+        {
+          "name": "numpy",
+          "version": "2.5.3",
+          "source": {
+            "registry": "https://pypi.org/simple"
+          }
+        },
+        {
+          "name": "rsl-rl-lib",
+          "version": "5.4.2",
+          "source": {
+            "registry": "https://pypi.org/simple"
+          }
+        },
+        {
+          "name": "scipy",
+          "version": "1.17.1",
+          "source": {
+            "registry": "https://pypi.org/simple"
+          }
+        },
+        {
+          "name": "scipy",
+          "version": "1.18.1",
+          "source": {
+            "registry": "https://pypi.org/simple"
+          }
+        },
+        {
+          "name": "torch",
+          "version": "2.7.1",
+          "source": {
+            "registry": "https://pypi.org/simple"
+          }
+        },
+        {
+          "name": "torch",
+          "version": "2.7.1+cpu",
+          "source": {
+            "registry": "https://download.pytorch.org/whl/cpu"
+          }
+        },
+        {
+          "name": "torch",
+          "version": "2.7.1+cu128",
+          "source": {
+            "registry": "https://download.pytorch.org/whl/cu128"
+          }
+        },
+        {
+          "name": "viser",
+          "version": "1.1.0",
+          "source": {
+            "registry": "https://pypi.org/simple"
+          }
+        },
+        {
+          "name": "wandb",
+          "version": "0.28.2",
+          "source": {
+            "registry": "https://pypi.org/simple"
+          }
+        }
+      ],
+      "tracked_entries": [
+        {
+          "path": ".gitignore",
+          "git_mode": "100644",
+          "git_object": "9fe18175ca122d8e3a66305b3d0e755a9242d319",
+          "bytes": 1435,
+          "sha256": "adad3081ea48eb9d57e961679282c3b883591fbaca06b5e7da4d136fa06178bd"
+        },
+        {
+          "path": ".gitmodules",
+          "git_mode": "100644",
+          "git_object": "8a5e6972eceaaac63484dcf93cc60a43ae85177d",
+          "bytes": 235,
+          "sha256": "449aefc95764c85e88d82fe93e38863c9038382ecaf2f02a9147403b235de871"
+        },
+        {
+          "path": ".python-version",
+          "git_mode": "100644",
+          "git_object": "e4fba2183587225f216eeada4c78dfab6b2e65f5",
+          "bytes": 5,
+          "sha256": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d"
+        },
+        {
+          "path": "3rdparty/mjlab",
+          "git_mode": "160000",
+          "git_object": "0fb8a681136be94ffc636a3dd423cabb97d91f10"
+        },
+        {
+          "path": "3rdparty/unitree_rl_mjlab",
+          "git_mode": "160000",
+          "git_object": "a3cc612e9a3b13f365608121331e331d9f9dcc48"
+        },
+        {
+          "path": "README.md",
+          "git_mode": "100644",
+          "git_object": "4ede22d20e00dbbfd9a4e85287935ad4c918a450",
+          "bytes": 4055,
+          "sha256": "97b48910e5e92dd996026be2ca9f3ff5be5e2ac1b26761d91e14838dc7d9423a"
+        },
+        {
+          "path": "artifacts/marking-bundle/metadata.json",
+          "git_mode": "100644",
+          "git_object": "6310098b88f009687672ae9fcaa7aa28fa78f255",
+          "bytes": 2191,
+          "sha256": "ac1fd2e90d8e9e1eae1013ee0c877f38be069f8d3ce1d389ce05d6c96d741175"
+        },
+        {
+          "path": "artifacts/marking-bundle/model.ts",
+          "git_mode": "100644",
+          "git_object": "9d3e006928f0e2565bbbbbcac7eb36739cc330e7",
+          "bytes": 275511,
+          "sha256": "d3289252f9e5958fdc60b098f78dfdeed6b4e61dc836cee72a94695e5067b41f"
+        },
+        {
+          "path": "artifacts/marking-bundle/policy.yaml",
+          "git_mode": "100644",
+          "git_object": "8670e2cd81e8a4dfa49fa77c6899bacc63eba97a",
+          "bytes": 143,
+          "sha256": "c0ec1d472ded623d16f244140dcd244169a5fee1504b24e2f554a550ea477d64"
+        },
+        {
+          "path": "artifacts/marking-bundle/provenance.json",
+          "git_mode": "100644",
+          "git_object": "0e06909e3fd00607566f4057432ecdd110b65949",
+          "bytes": 867,
+          "sha256": "c7e405a17aa6d71b468c1612a3fdfef77c7c2004d5425420f7d18d024ea73fa9"
+        },
+        {
+          "path": "artifacts/marking-bundle/reference.npz",
+          "git_mode": "100644",
+          "git_object": "c128dc08f3103be8a71cc7c3b9db0f875082e015",
+          "bytes": 56602,
+          "sha256": "8d690c4796a5b006f44396eae67354a54afa4d940b7f319e834748956efbc5f0"
+        },
+        {
+          "path": "artifacts/marking-evaluation/checkpoint-1499.mp4",
+          "git_mode": "100644",
+          "git_object": "6c764dc0e6f305fa5769d0440fb2eb42cc4ec44a",
+          "bytes": 194929,
+          "sha256": "ea9274650eb74b7fe1ed66677f7902dcdc61ba2500e7cf720ee40173f5b250ea"
+        },
+        {
+          "path": "artifacts/phase1_search_run_registry_20260830.md",
+          "git_mode": "100644",
+          "git_object": "e1a00bc313c95588cc2c778905dfefc3a5836d39",
+          "bytes": 1891,
+          "sha256": "9270e884d239a44257e05627cc77bf626333c7676814a186af06d3ded6d9c845"
+        },
+        {
+          "path": "artifacts/v5_v6_push_ablation_20260905/lateral_no_torque/episodes.csv",
+          "git_mode": "100644",
+          "git_object": "564855b489876314cee4beddc8b4418a55b86a70",
+          "bytes": 100983,
+          "sha256": "fe39f530fb243967c695e501e49786de52b805f7180e0f674d54d9e496383176"
+        },
+        {
+          "path": "artifacts/v5_v6_push_ablation_20260905/lateral_no_torque/summary.json",
+          "git_mode": "100644",
+          "git_object": "597f4e212a55cd1456340a6eb6c383ad7818e536",
+          "bytes": 5411,
+          "sha256": "1d8ce4fa04342d66f3589326a6adf8f4aca61934f5036110e323548cae1dc487"
+        },
+        {
+          "path": "artifacts/v5_v6_push_ablation_20260905/lateral_no_torque/videos/v5_forward_0p7_80N_200ms_seed101.mp4",
+          "git_mode": "100644",
+          "git_object": "e43248c69c5c03a2ff7ef376f98340a0a10d9a60",
+          "bytes": 791864,
+          "sha256": "82897e7bd8605d16adb702da76cdd676f508abf2d9cc96805292ef22cb22a910"
+        },
+        {
+          "path": "artifacts/v5_v6_push_ablation_20260905/lateral_no_torque/videos/v5_neutral_80N_200ms_seed101.mp4",
+          "git_mode": "100644",
+          "git_object": "48a7568f578c15ae637f123e3c56abb4c45978bb",
+          "bytes": 287362,
+          "sha256": "609598b12a1cc110fbb3f54c6c46733e928ce1dc5e4d0fcc1eca649d4b24f468"
+        },
+        {
+          "path": "artifacts/v5_v6_push_ablation_20260905/lateral_no_torque/videos/v6_forward_0p7_80N_200ms_seed101.mp4",
+          "git_mode": "100644",
+          "git_object": "a4e1e246b52ca42ab693ebe294b3de112961f5e6",
+          "bytes": 777423,
+          "sha256": "0652a3b8dd5648d8d9966ab2a48d15e03200a338c5e3d8b7ba99608947cbd0f8"
+        },
+        {
+          "path": "artifacts/v5_v6_push_ablation_20260905/lateral_no_torque/videos/v6_neutral_80N_200ms_seed101.mp4",
+          "git_mode": "100644",
+          "git_object": "2f3fbfdb051490ad8e94a2b5c81afa8133923f98",
+          "bytes": 293986,
+          "sha256": "1cfa42ebdcafcc75ec93b0851f8fc69d6ddb91d668c1335f84af0616f434638d"
+        },
+        {
+          "path": "artifacts/v5_v6_yaw_torque_phase_20260906/calibration_20260906/calibration.json",
+          "git_mode": "100644",
+          "git_object": "e8e4579ae0dab086e83047b415f67f0e168b347d",
+          "bytes": 751,
+          "sha256": "9e8a298a7db571296986d3699f4360b3195e6641ef8ed70b01494185633de4e6"
+        },
+        {
+          "path": "artifacts/v5_v6_yaw_torque_phase_20260906/full_8seed_calibrated/summary.json",
+          "git_mode": "100644",
+          "git_object": "d16b0a88e08d5621f308da3b7d2f5d91efd5e7ad",
+          "bytes": 241442,
+          "sha256": "27376582bf8c5d468b2b645c2fb195ac14001a62738d4908311148aa82446905"
+        },
+        {
+          "path": "artifacts/v5_v6_yaw_torque_phase_20260906/full_8seed_calibrated/videos/v5_forward_0p7_0N_+8Nm_200ms_phase75_seed101.mp4",
+          "git_mode": "100644",
+          "git_object": "b9671476e8ac80aeff8a5a5872ad69583ca6e2f4",
+          "bytes": 781900,
+          "sha256": "b3c516410acb7a43f6a48a5d259bd148943f1a4485a5909457ce4b63a2a9a5a1"
+        },
+        {
+          "path": "artifacts/v5_v6_yaw_torque_phase_20260906/full_8seed_calibrated/videos/v6_forward_0p7_0N_+8Nm_200ms_phase75_seed101.mp4",
+          "git_mode": "100644",
+          "git_object": "be168853b5478e64a226fa6e105f6c6a3bd3a131",
+          "bytes": 765924,
+          "sha256": "ce90dc8aead664c3b7ec7d45701c90cad42ca7f3f31a2315a37d597e7c48af93"
+        },
+        {
+          "path": "data/marking/external-data-handoff.md",
+          "git_mode": "100644",
+          "git_object": "7a3eeb1b9bd8d92a55cfca69d0980492adb6f76d",
+          "bytes": 6797,
+          "sha256": "9e25c4495d22d3f9888b626e1b11ff30a4bf951ee42c3d9fe65ee2c53129fb98"
+        },
+        {
+          "path": "data/marking/leg-lift-mark.json",
+          "git_mode": "100644",
+          "git_object": "b978a5c31cf501df59ca597c24ea63033a55fcd4",
+          "bytes": 13127,
+          "sha256": "be9f76278dfe99a5c08a63767512007b01879ba1aab8429ca6ff50a502feae3e"
+        },
+        {
+          "path": "data/marking/leg-lift-mark.npz",
+          "git_mode": "100644",
+          "git_object": "c128dc08f3103be8a71cc7c3b9db0f875082e015",
+          "bytes": 56602,
+          "sha256": "8d690c4796a5b006f44396eae67354a54afa4d940b7f319e834748956efbc5f0"
+        },
+        {
+          "path": "data/marking/provenance.json",
+          "git_mode": "100644",
+          "git_object": "e9e88742dd6590a4e69370a51cc34aef487a1ed8",
+          "bytes": 440,
+          "sha256": "71bba4ed503bac2adc512f4a5fe8cd42f4d23f9b8b6a52ac819cd7a7c1fce28e"
+        },
+        {
+          "path": "docs/bootstrap-fresh-machine.md",
+          "git_mode": "100644",
+          "git_object": "41f542569ab584dba01e6f15900aa4051386ad0e",
+          "bytes": 3623,
+          "sha256": "048203dfad2fa242928b94f9230bd6f7d979604d4087fa8b08c38dbffe3f6cf0"
+        },
+        {
+          "path": "docs/code-layout.md",
+          "git_mode": "100644",
+          "git_object": "2d999b703fe38740fef0bccb45ec34ce52d0874c",
+          "bytes": 3782,
+          "sha256": "1d5afe85aa2fe473f0e83c3e776397d46f2e5ea74ae563c9a82e05270c5ab37b"
+        },
+        {
+          "path": "docs/concepts/manager-based-envs.md",
+          "git_mode": "100644",
+          "git_object": "b3f6b7ca5cfe468bac73f0dc934430883c25862f",
+          "bytes": 6683,
+          "sha256": "1a5aafdb46a904376401f3a47b9b656a483db637dbf94f0b6efcef4077e0f32d"
+        },
+        {
+          "path": "docs/examples/go2-flat-baseline.md",
+          "git_mode": "100644",
+          "git_object": "3d592d5e1ec0316e7164d804ebb0990cfbf500a1",
+          "bytes": 5279,
+          "sha256": "5aafc155d54e184e905e83c920b69e254fb783902ce0eef2bdf0964cfd923787"
+        },
+        {
+          "path": "docs/examples/go2-posture-extension.md",
+          "git_mode": "100644",
+          "git_object": "d04b70f0722db482ee237578e2c03e0c812c3ad1",
+          "bytes": 5512,
+          "sha256": "ace5fd6797ac84f4a02c3fec6c22d9308427424e78b3e0af7afc10cf598a7bb1"
+        },
+        {
+          "path": "docs/examples/go2-rough-from-scratch.md",
+          "git_mode": "100644",
+          "git_object": "410b0dac7f5264b4ee795e7316fbe97b25bb8b75",
+          "bytes": 4949,
+          "sha256": "8f8eb80d64936a179a61e196f3990da080bc4f17910be07accc7e596bf5a226c"
+        },
+        {
+          "path": "docs/examples/go2-stand-from-scratch.md",
+          "git_mode": "100644",
+          "git_object": "9301ef51d98bb87f48ad7f8e89b324963fd5b2c9",
+          "bytes": 5680,
+          "sha256": "da8ef04eea443a9ee38812a5e8b5ee9aa4a1678101c1985dc28e47f6a6abf4d3"
+        },
+        {
+          "path": "docs/experiments/2026-08-29-go2-ball-chase-physical-v2.md",
+          "git_mode": "100644",
+          "git_object": "37ef72e5dbdc99fbfcd0d3c4359041e8ef51517e",
+          "bytes": 4217,
+          "sha256": "2d975f8fe52e085e05ecdfa0713f6780124a1f7bfc0465522366f8268d332711"
+        },
+        {
+          "path": "docs/experiments/2026-08-30-ball-placement-acquire-v1.md",
+          "git_mode": "100644",
+          "git_object": "bf1b11edb9e7255dc6391fc7a2a5b33a77a97192",
+          "bytes": 12804,
+          "sha256": "07b9b85e62a66f67dda50743e0e2aaee60ee450df873e1e08998e407461d6986"
+        },
+        {
+          "path": "docs/experiments/2026-08-30-ball-placement-place-v1.md",
+          "git_mode": "100644",
+          "git_object": "6cd31198506ab8ac6f87807d4a1b54bf0730c1b4",
+          "bytes": 71297,
+          "sha256": "96ce18ffec64c1a43902d8de62d90f1a3830610b5b118203789b11dbd2e2aeaf"
+        },
+        {
+          "path": "docs/experiments/2026-08-30-ball-placement-search-gaze-only-v2.md",
+          "git_mode": "100644",
+          "git_object": "85c42627516355a0cc81deff126053a61557a5bc",
+          "bytes": 4629,
+          "sha256": "db70f625e9dc39c78064f161767f5a47bb055bf7625d66b92c56199c4d51f890"
+        },
+        {
+          "path": "docs/experiments/2026-08-31-go2-ball-dribble-place-curriculum-v2.md",
+          "git_mode": "100644",
+          "git_object": "92ddcdd732f1095149771315edd7f033f75c3cf0",
+          "bytes": 1693,
+          "sha256": "866cc3e347bfb6ab2582bd828bf0ee8266c15e5275517aacf95e99ac0a514b1e"
+        },
+        {
+          "path": "docs/experiments/2026-08-31-go2-ball-dribble-place-v1.md",
+          "git_mode": "100644",
+          "git_object": "aecd81e84a43f82c49ee22d60ddfbc0ed59a0382",
+          "bytes": 2609,
+          "sha256": "ecd5b7f0f396699effae292a48835b555d784703ec26ed6dabc428c7940d2bdb"
+        },
+        {
+          "path": "docs/experiments/2026-08-31-go2-ball-push-expert-v1.md",
+          "git_mode": "100644",
+          "git_object": "8f2172fe79bee47635c9d1712f55d7e80b90c58f",
+          "bytes": 4287,
+          "sha256": "4dfc29f999a38aef1ad27068a950771c91d21eadd051fdf59389014c91cf9be8"
+        },
+        {
+          "path": "docs/experiments/2026-08-31-go2-fetch-specialists-first-review.md",
+          "git_mode": "100644",
+          "git_object": "c38061f5be047875124ed4c0b5b6d47cf49e2160",
+          "bytes": 3089,
+          "sha256": "03572a46c6f8bf6366b70fec3589779074fb3f9194afaf79b5801d3f19b9092e"
+        },
+        {
+          "path": "docs/experiments/2026-08-31-go2-posture-speed-v4-reward-rewrite.md",
+          "git_mode": "100644",
+          "git_object": "1d52ca2255807c85dd3470c845584961ab615e60",
+          "bytes": 5630,
+          "sha256": "ec1bae1a81e71a17c18f4803272a9a5d20ab60d7fc9c9c6062b69bda69401abc"
+        },
+        {
+          "path": "docs/experiments/2026-09-01-go2-fetch-experts-v5.md",
+          "git_mode": "100644",
+          "git_object": "977c9e876fb4c887ee285befd1159e2ccac1e0af",
+          "bytes": 8070,
+          "sha256": "00d8831c94672b43246a5f341fefee046e9c00c578dc543096eedb7b2d53f572"
+        },
+        {
+          "path": "docs/experiments/2026-09-03-go2-locomotion-robustness-audit.md",
+          "git_mode": "100644",
+          "git_object": "37d022e2d82777bb18824a29b8eb5b12dbc06c62",
+          "bytes": 12810,
+          "sha256": "3ba4b907bc384a6197f5dbaf4cae52242d0a635fdda825439a18144a9037c77d"
+        },
+        {
+          "path": "docs/experiments/2026-09-04-go2-v6-implementation-notes.md",
+          "git_mode": "100644",
+          "git_object": "8f86e022624d74aae37efa8b8254d672372dfb59",
+          "bytes": 7606,
+          "sha256": "2f8812c15bba5ec747681006d47c4cdbdff03a95b19c77203f2d4d4b55634a43"
+        },
+        {
+          "path": "docs/experiments/2026-09-04-quadruped-locomotion-robustness-literature-notes.md",
+          "git_mode": "100644",
+          "git_object": "60408d88ca2f962ee90ed6271a03765729977e04",
+          "bytes": 16407,
+          "sha256": "5bda3875b069dcd388f15fd11f9fb613517bd9d1a83bf82855c72409e68f8164"
+        },
+        {
+          "path": "docs/experiments/2026-09-09-go2-locomotion-foundations-reaudit.md",
+          "git_mode": "100644",
+          "git_object": "77ab722f36eb794e0a9fb9dca90b73598ba7f846",
+          "bytes": 10314,
+          "sha256": "ce8030fa5f5af60601ce2d214d5527688103407b1b99a099921c0e7c6864cc8c"
+        },
+        {
+          "path": "docs/marking/contracts.md",
+          "git_mode": "100644",
+          "git_object": "604b2582622aa3e2458f3c5bba842bff94c68745",
+          "bytes": 9645,
+          "sha256": "3c052c1bb56595141270b2b705563acbf0fc947d872a089c7147361bd809c297"
+        },
+        {
+          "path": "docs/marking/evaluation-1499-review.md",
+          "git_mode": "100644",
+          "git_object": "b4a9c67c2ee15196e352f95e7abe3520ca275b16",
+          "bytes": 2205,
+          "sha256": "c8b14fb5feed871796149a014e5d4f421841c3a716d6ccf316902da61d668ba0"
+        },
+        {
+          "path": "docs/marking/evaluation-300-review.md",
+          "git_mode": "100644",
+          "git_object": "87444d528ffa3386208bdba0db1314b4028735c5",
+          "bytes": 2079,
+          "sha256": "d668eaba589d4fc770f0d6ca28ff13c47a78d259eae1cc7ffc9e3f0fe348eedb"
+        },
+        {
+          "path": "docs/marking/evidence/deployment-learned-probe.json",
+          "git_mode": "100644",
+          "git_object": "9a27d4d27f85d580ea6c15a09eb271c7758bff10",
+          "bytes": 3085,
+          "sha256": "7c643742458f3d42d79b39bd421927f902ce9d3c09bfafd08ae7f70536a74639"
+        },
+        {
+          "path": "docs/marking/evidence/deployment-learned-probe.log",
+          "git_mode": "100644",
+          "git_object": "9a27d4d27f85d580ea6c15a09eb271c7758bff10",
+          "bytes": 3085,
+          "sha256": "7c643742458f3d42d79b39bd421927f902ce9d3c09bfafd08ae7f70536a74639"
+        },
+        {
+          "path": "docs/marking/evidence/deployment-learned-probe.py",
+          "git_mode": "100644",
+          "git_object": "50f9c57f92ccf09e89d117a7e2400c795af099e1",
+          "bytes": 7125,
+          "sha256": "efb76ffbbf234b855b507b99575e4ab61abb1c1426a5b932a05f277a154f9377"
+        },
+        {
+          "path": "docs/marking/evidence/evaluation-1499.json",
+          "git_mode": "100644",
+          "git_object": "99a56ca66f50b12e551dc9aa5eb8791a52caebcd",
+          "bytes": 88026,
+          "sha256": "26f48af2701e1cb7ed5021f94697d50d3e04df716c5658169fc723a626ffb413"
+        },
+        {
+          "path": "docs/marking/evidence/evaluation-300.json",
+          "git_mode": "100644",
+          "git_object": "476d9e5573ad7155c7725d3b52cc64940d1fb20f",
+          "bytes": 87855,
+          "sha256": "a780cac90322f8be3eee6e68464d2ed690ec49a180a648784a5244469aef6cc4"
+        },
+        {
+          "path": "docs/marking/evidence/interactive-dds-check.json",
+          "git_mode": "100644",
+          "git_object": "2c0b55702b8f702fc8eee4c98e74f0c777ea8563",
+          "bytes": 1797,
+          "sha256": "8f9a82671a6991200c874986275ddc160d3c2eced760bdd7984b8042230f251b"
+        },
+        {
+          "path": "docs/marking/evidence/interactive-dds-check.log",
+          "git_mode": "100644",
+          "git_object": "aab4d26bb1fdc087e262e2c9eac15b6a1d4d3891",
+          "bytes": 4945,
+          "sha256": "c3f52d758dc430124caacbd05bf07be85233980ec22e81378abc71418f69feda"
+        },
+        {
+          "path": "docs/marking/evidence/interactive-dds-check.py",
+          "git_mode": "100644",
+          "git_object": "a8537e66a6df84d29b43fa39482651cc955849c3",
+          "bytes": 7421,
+          "sha256": "b833e3b23ca375266f01dac7744fb06a0c41c1f2c5f2736d43352938254ac9b0"
+        },
+        {
+          "path": "docs/marking/evidence/interactive-parity-audit.json",
+          "git_mode": "100644",
+          "git_object": "a62df38cd401dd54a3c6c1536e655286c16a5930",
+          "bytes": 5890,
+          "sha256": "bc0e8ce78bade68cc0b21d3b756646251a30d6ca39195136125ad77b58057d38"
+        },
+        {
+          "path": "docs/marking/evidence/interactive-parity-audit.py",
+          "git_mode": "100644",
+          "git_object": "9fd68e4f2779d105ab31b56209d4ae16a3e9c988",
+          "bytes": 8177,
+          "sha256": "2f61906b1d07bfd2ccf2bd8e36f89e553c19ef2b9e3ae3edb175e9fc22f3a6b9"
+        },
+        {
+          "path": "docs/marking/evidence/pretraining-cpu.json",
+          "git_mode": "100644",
+          "git_object": "5d941a19099fac6ab44584972d9bea505f04c5d9",
+          "bytes": 560,
+          "sha256": "a56ce900a16f6fd6268aaeb4020f7ce972abffc5acf38203e861f2efca0c0443"
+        },
+        {
+          "path": "docs/marking/evidence/pretraining-cuda-512.json",
+          "git_mode": "100644",
+          "git_object": "be39f2d32499b676095168d776fe73bd22116b1b",
+          "bytes": 607,
+          "sha256": "981b1bc597c2e8a2897c0bec4259e3599ab8795aedc3b1f1ad4fd01daa1657aa"
+        },
+        {
+          "path": "docs/marking/evidence/pretraining-native-probe.json",
+          "git_mode": "100644",
+          "git_object": "1ae94b516822bf0039431dd3708821b50521ee60",
+          "bytes": 74248,
+          "sha256": "15f965ad8e89b9526c37e5d8eccd5dc7c5862a66dc27f3812e13ff2bdba8ed90"
+        },
+        {
+          "path": "docs/marking/evidence/preview-1499.json",
+          "git_mode": "100644",
+          "git_object": "24a6787e3dfb10a4832e242dd86f5724c3ddd8c6",
+          "bytes": 4647,
+          "sha256": "3e9e69a7e1c186530136e5c1faecfe6cc7f2877cf19e2951b19fc7c45e93181c"
+        },
+        {
+          "path": "docs/marking/experiment-backlog.md",
+          "git_mode": "100644",
+          "git_object": "35cce1c56aa28d1f7f1622345d7e67320cd417ab",
+          "bytes": 3708,
+          "sha256": "def8017dba93387c70aa32a050492de5a94b380ab902285a18550f53f49ddb5c"
+        },
+        {
+          "path": "docs/marking/interactive-failure-review.md",
+          "git_mode": "100644",
+          "git_object": "da620b68533b75ac314aa843295af786bf1e9838",
+          "bytes": 5252,
+          "sha256": "85d0a37da5427d9373b50d5cebd300f1e1c129ef415d8926fef48798250fa8f5"
+        },
+        {
+          "path": "docs/marking/pretraining-validation.md",
+          "git_mode": "100644",
+          "git_object": "a70a0b28509a53f24e51addcab7e4ef0659137c7",
+          "bytes": 7659,
+          "sha256": "10b5ffae3b089c6308971ab09613cda56e5a8ac3a2b751ca7df887f33350c286"
+        },
+        {
+          "path": "docs/marking/reward-implementation-notes.md",
+          "git_mode": "100644",
+          "git_object": "ec315a8dbfe74bc00b45892a9ca7cfcf531ea713",
+          "bytes": 15784,
+          "sha256": "3f29b4a7299e9a82562286f87f0ee5199dbb23831bdf517b57d05068d4493191"
+        },
+        {
+          "path": "docs/marking/runbook.md",
+          "git_mode": "100644",
+          "git_object": "fcc93569ae172ee1ffba4d5e07ed16ac53307831",
+          "bytes": 10735,
+          "sha256": "bf1b1d9a1cf0f867761401579c81ac3083e5010abbe9eb6a6a037ea752a190c2"
+        },
+        {
+          "path": "docs/plans/2026-08-29-go2-ball-placement-curriculum.md",
+          "git_mode": "100644",
+          "git_object": "5c015d803956158034ebcfb34ae390b81786d640",
+          "bytes": 2680,
+          "sha256": "495e272f30bcb90fcb6c72eb1153d7b6a13cea7cf306da8fb5dfbaad4fc6d0fa"
+        },
+        {
+          "path": "docs/plans/2026-08-30-go2-contact-recovery-physics-investigation.md",
+          "git_mode": "100644",
+          "git_object": "890ee42989c08b47799faba79aee0b92923567d9",
+          "bytes": 2423,
+          "sha256": "ab7bb468dc91b3cb710d3dd3c28a80efba1bc1d58f60ec8a6f9c54f152f54876"
+        },
+        {
+          "path": "docs/plans/2026-08-31-policy-inspector.md",
+          "git_mode": "100644",
+          "git_object": "c8b0b619bdda30aedd568007c523653aab4a45c0",
+          "bytes": 1153,
+          "sha256": "3e9ef456cebc92e7ac5acccc87ddf085f5486d4177da6ef608a71af7ece42e12"
+        },
+        {
+          "path": "docs/plans/2026-09-04-go2-v6-coupled-command-online-adaptation-design.md",
+          "git_mode": "100644",
+          "git_object": "bbc683e6996b55bf122873fc1bf778e755ae9e75",
+          "bytes": 10987,
+          "sha256": "ce13a0db5f5aa466b0b0622b37587dde13f19549b794e24c4219d72e531e7860"
+        },
+        {
+          "path": "docs/playbooks/fetch-supervisor-rollouts.md",
+          "git_mode": "100644",
+          "git_object": "fc04a7f044471af3e075b0bdf2b85b1f6fd0770f",
+          "bytes": 8190,
+          "sha256": "1a636615498319bfdf7589037e0e8185518ecdab4a7aa4440d7e5fbff2b49a43"
+        },
+        {
+          "path": "docs/playbooks/train-play-render.md",
+          "git_mode": "100644",
+          "git_object": "7b3adb2a116e34153ed859dbd22d7f31a9546c0e",
+          "bytes": 5210,
+          "sha256": "06227606fc1b41672adb7e5e2bc510c3c0910219e3c551d5125be3621587ecb5"
+        },
+        {
+          "path": "docs/policy-inspector.md",
+          "git_mode": "100644",
+          "git_object": "8cf5e1e86ad6ab689ce2fcae2964588e65ed4c4d",
+          "bytes": 1289,
+          "sha256": "33dad43d9a06cd7adbe09de49fd974a506fa1960df97162a2ecc7feecb3cf6ca"
+        },
+        {
+          "path": "docs/provenance/go2-asset.md",
+          "git_mode": "100644",
+          "git_object": "9b2bb6220f5caca774537d2d485860b9d82a4ed1",
+          "bytes": 961,
+          "sha256": "f4eda2057bcde1f7add7cc0dd6ec71813f29376b20094d0f8795f0bcf0b9d02d"
+        },
+        {
+          "path": "docs/review-guide.md",
+          "git_mode": "100644",
+          "git_object": "89521c58d2a7a9319b80951b579f8ec800ed9937",
+          "bytes": 2642,
+          "sha256": "d00313ea129ddb35ef92a1f0efd08dec166a252b8043ea82925c596f5c6d323a"
+        },
+        {
+          "path": "docs/setup.md",
+          "git_mode": "100644",
+          "git_object": "61dd176679869199814ad764e527b43eeb4c4d8a",
+          "bytes": 3534,
+          "sha256": "11e270c0916a1b31917137a6d5a9e1951f9f763e45a54fe6a5696ad324b553c8"
+        },
+        {
+          "path": "docs/teleop.md",
+          "git_mode": "100644",
+          "git_object": "8f5799b8932b276ed69c315ad46e121d28b64a52",
+          "bytes": 2336,
+          "sha256": "e2a68e5853f93462d1f429e0cd8d7242868f9561a690db478c906503a3a6fd6b"
+        },
+        {
+          "path": "docs/tutorials/mjlab-manager-based-task-anatomy.md",
+          "git_mode": "100644",
+          "git_object": "933668e1a6974fe114b54b84c2c79b15df108731",
+          "bytes": 7638,
+          "sha256": "852636525d1dd5192634b44654ee54ea601878a2e8519dba83908822823d25b1"
+        },
+        {
+          "path": "pyproject.toml",
+          "git_mode": "100644",
+          "git_object": "9bb3cd89e21362b7128f1dad6030469ccf4d131d",
+          "bytes": 1164,
+          "sha256": "5f5045550e182969139cec338be19ae70c1cf6ed8b11c54b3a91c1c6927febc7"
+        },
+        {
+          "path": "scripts/analyze_events.py",
+          "git_mode": "100644",
+          "git_object": "c2abafc03c0c0403b9b01c129a591d7d67452a75",
+          "bytes": 1501,
+          "sha256": "197313d477298d45d12e71cc91fffbf6b25b5b09240cb986555c5f72be83cf05"
+        },
+        {
+          "path": "scripts/build_go2_v6_policy_bundle.py",
+          "git_mode": "100644",
+          "git_object": "6fcd9e35fa1fe9e751f6b5a9e555a01288a1c82a",
+          "bytes": 682,
+          "sha256": "4a84a8cbde11658ed7403b4ca901c815fc506d161e1acdea3337e4d6c95adcce"
+        },
+        {
+          "path": "scripts/check_marking_pretraining.py",
+          "git_mode": "100644",
+          "git_object": "4c1d8067b103ebe8c80cd337e06ada660a80b7f5",
+          "bytes": 3452,
+          "sha256": "93438ac914860ae856fefce48773fa42448ea83d51b641bbfc460ea80e4c12d2"
+        },
+        {
+          "path": "scripts/collect_go2_v6_privileged_rollouts.py",
+          "git_mode": "100644",
+          "git_object": "965a9a4dad9019a75bc957e1d2b58aaebda866b2",
+          "bytes": 4777,
+          "sha256": "abf63666ab206e61e08eaef2b8d99b585cd3c67d07d5accfed9d25d886159ed0"
+        },
+        {
+          "path": "scripts/diagnose_contact_recovery.py",
+          "git_mode": "100644",
+          "git_object": "2ff73230fd0d0b1a7e4fbe0d9269d538e2a30f2e",
+          "bytes": 9539,
+          "sha256": "431bcdbf3ef6ec5a523dc34692dedf82d0baee004a0cd1d7562200dba387f546"
+        },
+        {
+          "path": "scripts/evaluate_ball_acquire.py",
+          "git_mode": "100644",
+          "git_object": "f9fd84fb158680c82d03e7a741ecd7ac28b14084",
+          "bytes": 8389,
+          "sha256": "6216507ea2ef733870c154331217864da33fccb8708a24952d0f1b8288a2249b"
+        },
+        {
+          "path": "scripts/evaluate_frozen_pursuit.py",
+          "git_mode": "100644",
+          "git_object": "2d86a3da40ef1449aa36fcfafa515e6690a8dbe7",
+          "bytes": 4301,
+          "sha256": "6c6dccd3f80a7c308806fe2e838c49ab09b95b6c46274e9af3a6d63601f93fd4"
+        },
+        {
+          "path": "scripts/evaluate_go2_marking.py",
+          "git_mode": "100644",
+          "git_object": "38b2a96bf3ea042110552e826fe15c87cac12129",
+          "bytes": 2842,
+          "sha256": "9fb87b4db2695eeeba89781d939d4d7acc51b5af71b16bb693f6bf4ed496efdf"
+        },
+        {
+          "path": "scripts/evaluate_hybrid_search_place.py",
+          "git_mode": "100644",
+          "git_object": "81536a1f174f7abab877e90132d01366229cd0b0",
+          "bytes": 17521,
+          "sha256": "0154f360963724f4298b0ecd1352e1086dd219c892a12e1f873fb75c00d245b8"
+        },
+        {
+          "path": "scripts/evaluate_posture_policy.py",
+          "git_mode": "100644",
+          "git_object": "d639aca5563f5be68f5086201d3a269fe7b5cdcc",
+          "bytes": 5495,
+          "sha256": "db47903be9904ca98b35e0622c0e440baa2ac28a254ff676074bc7efb59ee3a1"
+        },
+        {
+          "path": "scripts/evaluate_search_pursuit.py",
+          "git_mode": "100644",
+          "git_object": "96c15f4ae82af997fe7416661541cd7616ed7224",
+          "bytes": 5512,
+          "sha256": "1e0f9d848f61b01b88593fbdcc497a542a81464b5e1bb041bcf16e944e281288"
+        },
+        {
+          "path": "scripts/evaluate_v5_v6_push_ablation.py",
+          "git_mode": "100644",
+          "git_object": "12439f7ce43f74d2a9f94ca8a7920c47daec5c87",
+          "bytes": 20224,
+          "sha256": "49467a0cbaf8eb0810e5f5e04e828d000fe814582567664a8e991171e08eee46"
+        },
+        {
+          "path": "scripts/evaluate_v6_student_teacher.py",
+          "git_mode": "100644",
+          "git_object": "69580843cc757ffe87425dc65cf79dcb86f45f0e",
+          "bytes": 42634,
+          "sha256": "d186b9c4029519046b325044331d3703cb9f53a083f697d7ba378005b0d35c4c"
+        },
+        {
+          "path": "scripts/export_go2_marking.py",
+          "git_mode": "100644",
+          "git_object": "6814ad734b98c81d1d8af443c467fd5b874c060b",
+          "bytes": 1558,
+          "sha256": "2f2488a5cbfc4b0fdb7a82abc2135a5db9a34b8ec948dee8ddaea631e4dd97f1"
+        },
+        {
+          "path": "scripts/plot_posture_transition_trace.py",
+          "git_mode": "100644",
+          "git_object": "1297fd896d9ef300a791d8c42cca3dfcd4c2b6b9",
+          "bytes": 2648,
+          "sha256": "8e3ea6b7c0e12b8604aeb1407f75648318111c0182c0b5a60f8cd10a4df1d9de"
+        },
+        {
+          "path": "scripts/policy_inspector.py",
+          "git_mode": "100644",
+          "git_object": "63d8dbf529430f9edcde5d640816d92dc7fa94ca",
+          "bytes": 562,
+          "sha256": "f38046f51943f947e46736492d6a5ccd658e0cdd44eb2b82210681a1309c3f68"
+        },
+        {
+          "path": "scripts/probe_marking_models.py",
+          "git_mode": "100644",
+          "git_object": "f048676f05a54d7e7b953f72024c808bb94ec753",
+          "bytes": 6083,
+          "sha256": "e2d04f631c2eda1ecb96be0212e150724de591c8ce783e5fc38fe2ea7d6a1663"
+        },
+        {
+          "path": "scripts/pull_policy_bundle_from_hf.py",
+          "git_mode": "100644",
+          "git_object": "03861b668e9f4406224a5cba8614fa478245e098",
+          "bytes": 1709,
+          "sha256": "1a1087982fc6f74dcd700f10694445ad78396fef22b4ef9190f031f21a23a7a8"
+        },
+        {
+          "path": "scripts/push_policy_bundle_to_hf.py",
+          "git_mode": "100644",
+          "git_object": "34966ab9c2c7ac754b10e9c3cd3e0d9ee22926ba",
+          "bytes": 1804,
+          "sha256": "61963dfd5c1920132b5a91617bf67997c7945acff34d6785835ea86f4b94c9d2"
+        },
+        {
+          "path": "scripts/render_physical_ball_deployment.py",
+          "git_mode": "100644",
+          "git_object": "a819013735f290aa7029487005430d90ec5ea026",
+          "bytes": 10699,
+          "sha256": "46dc1262edb7bda9068a040107c5a4a339c97c88186456ff1058d6271fbc3374"
+        },
+        {
+          "path": "scripts/render_posture_demo.py",
+          "git_mode": "100644",
+          "git_object": "1a14b6b61927ad0b2c57c11749ebe36a0aec4bdf",
+          "bytes": 3583,
+          "sha256": "7931d9cb61d0d9635d5ad5c2169d8dbea79014a1da6fc58b51413bbb3be0b74a"
+        },
+        {
+          "path": "scripts/render_posture_transition_demo.py",
+          "git_mode": "100644",
+          "git_object": "d578f9f3649fddf40018c15e7f6a121e875d06c5",
+          "bytes": 4128,
+          "sha256": "669c0064f9f72b327772a49ed945c77766beda1a693c62bde01d5bf2d4d1bc1e"
+        },
+        {
+          "path": "scripts/render_rollout.py",
+          "git_mode": "100644",
+          "git_object": "06444420805dad28ee987a294c4607d6214b2932",
+          "bytes": 2559,
+          "sha256": "99ea2aff8ade8f880410a0b0b62f3f913581e8142b4893b49f4c9f0f1dbbcda0"
+        },
+        {
+          "path": "scripts/smoke_test.sh",
+          "git_mode": "100755",
+          "git_object": "8e2b2f124183fc4b7acd18a0a7679bb3f230cf14",
+          "bytes": 1106,
+          "sha256": "92db9062f9b38aaf9810fa974880104e3bfba077c7cbee174977f0bdc4b2d87b"
+        },
+        {
+          "path": "scripts/teleop_posture.py",
+          "git_mode": "100644",
+          "git_object": "c8acb07f42d90db5dcf66e9cede8ba99fae0d511",
+          "bytes": 6599,
+          "sha256": "ba1b3084769c47f2f221d2fac6b79059e8531610f872d8246c8a5e186f370108"
+        },
+        {
+          "path": "scripts/trace_posture_transition.py",
+          "git_mode": "100644",
+          "git_object": "ba4f2e595faca7e408c81f4eab43c1e672d9a7ee",
+          "bytes": 7168,
+          "sha256": "cde9359e382342f1ab611e85320ec1069e866e170f8cee4f61008c8058ce8446"
+        },
+        {
+          "path": "scripts/train_go2_baseline.sh",
+          "git_mode": "100755",
+          "git_object": "2b5c5ccc1c4395fa4b6c525a3a4235d0e399f03e",
+          "bytes": 148,
+          "sha256": "ecb6706ae3b5d7173686dbe24698a9511b1b4f7abcd4c7f08405680a33cff3c3"
+        },
+        {
+          "path": "scripts/train_go2_posture.sh",
+          "git_mode": "100755",
+          "git_object": "fb9df2b288c572ec654ad13ebe38aaa8a6a23004",
+          "bytes": 167,
+          "sha256": "257f3bf97b24280c89b0857e18505461460df7852eb6a4858298d536b8c6a67b"
+        },
+        {
+          "path": "scripts/train_go2_rough_from_scratch.sh",
+          "git_mode": "100644",
+          "git_object": "c2ac4dc9ee5baca5cb1e73bf76213e19a06cd662",
+          "bytes": 161,
+          "sha256": "b803471657fa1020b59b6d9db718a2b9ae75bf39c832a59ff6a9f87c65ecb2b4"
+        },
+        {
+          "path": "scripts/train_go2_stand_from_scratch.sh",
+          "git_mode": "100755",
+          "git_object": "a6f8d534d7804eacebb38bfdb0195b5b9276237a",
+          "bytes": 161,
+          "sha256": "5bd50977edb95ca7723bd225e49c8c2a3dbbe81896c43c9b3dbaf37a7549501a"
+        },
+        {
+          "path": "scripts/train_go2_v6_distillation.py",
+          "git_mode": "100644",
+          "git_object": "c7fd7d6f19b2e00f4c5c94fac84e75b5b539e8f5",
+          "bytes": 4524,
+          "sha256": "236b823775c0ef8496b947975de61765e9dbd1c3479898472d412ea245cfbebb"
+        },
+        {
+          "path": "scripts/train_go2_v6_online_distillation.py",
+          "git_mode": "100644",
+          "git_object": "208225094635d90b9e872631f83980d706c5a649",
+          "bytes": 10715,
+          "sha256": "4b94751c1d9198322d7479560972bf9ced835fbb9a5bdb1ac40c5d4d66ea1124"
+        },
+        {
+          "path": "scripts/yaw_torque_calibration.py",
+          "git_mode": "100644",
+          "git_object": "083941c9bd9f155fb03aec5110b5f1f938c4aa95",
+          "bytes": 9789,
+          "sha256": "d4bba0c132643e35f51fd042d1afa0ccdf3ac33a08e370375b9f2afdd5d64f0b"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/__init__.py",
+          "git_mode": "100644",
+          "git_object": "1dff4d0a96243f7d0754c0810059645a837c4a9b",
+          "bytes": 177,
+          "sha256": "feea8c814553aec1745809f27f9f1847cad1ac78a4ef0f3bfa38b8487b6ed242"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/__init__.py",
+          "git_mode": "100644",
+          "git_object": "61016a597573e3c423c9ac11942e654561cdf2b2",
+          "bytes": 136,
+          "sha256": "897ea3b497853c39851164e007772ad32c3613d330c3693b7521daab8cc9a310"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/objects/elastic_ball.xml",
+          "git_mode": "100644",
+          "git_object": "ead85eddf67640d4ab933cb102177f2bbe4a689e",
+          "bytes": 344,
+          "sha256": "a2eecc600051b58f19299dbd54410e8e4da9b6d530e10ed44c1dde1362bf0b76"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/robots/__init__.py",
+          "git_mode": "100644",
+          "git_object": "9f96f077d6a4cfeb54164a11360b8b7427e2d808",
+          "bytes": 136,
+          "sha256": "ddfdbdb6e9662992b65cd66e4651d3398f2631ae56a8ef887609b404498bb02b"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/robots/unitree_go2/__init__.py",
+          "git_mode": "100644",
+          "git_object": "5e905849607db4de8d06f7908c960d611c4f171b",
+          "bytes": 78,
+          "sha256": "0496acf65486d7f84c3cdb1c2f3121fa461e1bec4aaf1153a5e72ca461448a97"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/robots/unitree_go2/go2_constants.py",
+          "git_mode": "100644",
+          "git_object": "186a660de6beddfb2ed2e25238806b40753dbe80",
+          "bytes": 3132,
+          "sha256": "931cf2a7c112735b386e3b8dda8c2d75640f389b9326546f6895f13ad0664bf8"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/robots/unitree_go2/xmls/assets/base_0.obj",
+          "git_mode": "100644",
+          "git_object": "f2e688236f56bd2738468a213ea61fd2f69baf0b",
+          "bytes": 1330465,
+          "sha256": "8cdc53719002a5ee737d867904e534a6d6fa930b616bdcc1b3131e577d4e46c0"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/robots/unitree_go2/xmls/assets/base_1.obj",
+          "git_mode": "100644",
+          "git_object": "e9a44eb668902b7f934f8328e4d33c6e38df8db9",
+          "bytes": 811791,
+          "sha256": "39d2f4724ff64dd5a0640c308fd98902a2946660a8d033ec8dbf368fd5af0dd6"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/robots/unitree_go2/xmls/assets/base_2.obj",
+          "git_mode": "100644",
+          "git_object": "bc661591f01c760072cb9f3fb6d80b2545bb1d53",
+          "bytes": 294090,
+          "sha256": "29cae463f95d678e4ede863c36c9b19b0d356b8340412add10670d70bdcc3095"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/robots/unitree_go2/xmls/assets/base_3.obj",
+          "git_mode": "100644",
+          "git_object": "5c98393efeb90c26bef36279e000d738dff8ff9d",
+          "bytes": 379093,
+          "sha256": "f51ba43bf300e68957a0c1aa83eaf3e4926f4ac7e64a0d6c33ae5d21fcbcf5f6"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/robots/unitree_go2/xmls/assets/base_4.obj",
+          "git_mode": "100644",
+          "git_object": "1f45bc4fa84604cd8e69124084805104b96be188",
+          "bytes": 7776234,
+          "sha256": "49ddec0129546e5dd2075d5beacf7f207baa2860aeff7626818e64d2efbf3821"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/robots/unitree_go2/xmls/assets/calf_0.obj",
+          "git_mode": "100644",
+          "git_object": "1d9be4c392ba62a96a07043096d96d0a981fb9e9",
+          "bytes": 877174,
+          "sha256": "4a818cd563c5b7e2a271504442d05fd777d38cbaa028d4a10ad29c9f87bb355e"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/robots/unitree_go2/xmls/assets/calf_1.obj",
+          "git_mode": "100644",
+          "git_object": "01197551ce8ad7d7118590f949897c72a57b0e11",
+          "bytes": 326865,
+          "sha256": "51950c3a153ae3208592df86ea11c9d6756f8f645ebca5caf6910c61aeb03817"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/robots/unitree_go2/xmls/assets/calf_mirror_0.obj",
+          "git_mode": "100644",
+          "git_object": "710bbe9ee5190e182e31730acb0e9ec6ed4c87db",
+          "bytes": 876538,
+          "sha256": "6dc0406207a1c08a5953fd5962aca1a270fd06593d30d100205e05c1b32d4af2"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/robots/unitree_go2/xmls/assets/calf_mirror_1.obj",
+          "git_mode": "100644",
+          "git_object": "6b27378a4e44d27bf974ec7ba311f5725c4dc2da",
+          "bytes": 327261,
+          "sha256": "f84f5af90b914633165beb3a5493ee499169144c5797dcf04c6eb5842f74b31a"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/robots/unitree_go2/xmls/assets/foot.obj",
+          "git_mode": "100644",
+          "git_object": "edc559eeb5b385e3df55573074e35ce1ef227a46",
+          "bytes": 1144729,
+          "sha256": "df9e78a7c0110d02557439010f2a5f11f0ec4fd907b32704145dbd6aa7affc0b"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/robots/unitree_go2/xmls/assets/hip_0.obj",
+          "git_mode": "100644",
+          "git_object": "551f12437a92cf72206aa56dca412c88220b6c4a",
+          "bytes": 2863864,
+          "sha256": "cc29932ab4d251ce3f72389ec4c1f757e44eee138b87e772b648c2bc76b506cd"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/robots/unitree_go2/xmls/assets/hip_1.obj",
+          "git_mode": "100644",
+          "git_object": "ed2bebfc4c2febfef45a1c67c40397964a6df6e4",
+          "bytes": 2767918,
+          "sha256": "3fd5bd9b2ef6abe622c0739d3c67eaa1679b19b47132951972c4892a779ea7cf"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/robots/unitree_go2/xmls/assets/thigh_0.obj",
+          "git_mode": "100644",
+          "git_object": "0b99756ffd7d3391abeff66fc510a1ae7c5a4c8b",
+          "bytes": 2841868,
+          "sha256": "bb3edfe6a7b04f4f4dff1ce7b05d426ddce941e276cc6372fb542055893c71ec"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/robots/unitree_go2/xmls/assets/thigh_1.obj",
+          "git_mode": "100644",
+          "git_object": "5005be1de988534d0f4b94ec51eaf1ff41ba7970",
+          "bytes": 1491320,
+          "sha256": "3a631822f9f7d2114b1b79dcdff5abf95103630abb7d91d1f3b8b18117132ed2"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/robots/unitree_go2/xmls/assets/thigh_mirror_0.obj",
+          "git_mode": "100644",
+          "git_object": "7c2fd2ce44ed9e4f1d550ca1847c7c9e58f91be1",
+          "bytes": 2817674,
+          "sha256": "07abaedce761f1dd48647384ac14ba1959276bc78d5a2a62051e8f1c6093933b"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/robots/unitree_go2/xmls/assets/thigh_mirror_1.obj",
+          "git_mode": "100644",
+          "git_object": "fb7e0b4963b9889fe6b1127bbca03844163b1bc7",
+          "bytes": 1482261,
+          "sha256": "db984a3e983eabbc9b38183427cca9ab0bb3bdb049f9eab030e06edda36579d6"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/assets/robots/unitree_go2/xmls/go2.xml",
+          "git_mode": "100644",
+          "git_object": "40d6b2ad49e056c3484ecc9c4f725a0cc2867761",
+          "bytes": 11233,
+          "sha256": "077fc7f70ce2ddcfdab814aa0800efa2c974db6c98594b2f7663f779509fb912"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/hybrid_supervisor.py",
+          "git_mode": "100644",
+          "git_object": "d1a148b7fe2ab527e99cca7815feacd12794105c",
+          "bytes": 3594,
+          "sha256": "9d7a19e1bb89544e5d00e0acb41b22226100aedc2171ec7eed04c25981d76d5c"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/marking/__init__.py",
+          "git_mode": "100644",
+          "git_object": "77417fc45ab93b181673a9c77a14d4e50cd9c74e",
+          "bytes": 279,
+          "sha256": "f8b12cb2e0fa4c039e9d095debf89cac33ac0b4e86987c5ccff29762095e9687"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/marking/abi.py",
+          "git_mode": "100644",
+          "git_object": "052303f7a0531419c47435782072638160c6abac",
+          "bytes": 2138,
+          "sha256": "ac1b6ea068ea4a418c3bfec163233288f054d9c6f04f376d5569e80b03bfb139"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/marking/evaluation.py",
+          "git_mode": "100644",
+          "git_object": "31f954e8b0e88bb6abc0af4673c12bbea03e4511",
+          "bytes": 16506,
+          "sha256": "10544427cb09a87b7d1de20af911d4daf527b3c43344b450abb8af35fb29e586"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/marking/export.py",
+          "git_mode": "100644",
+          "git_object": "859f5d73751d635598139fcc2e7f8340d3537f3c",
+          "bytes": 7798,
+          "sha256": "8b44471d4ddb6f1f09ad7656416f5e4b26f1bab6dd8342918cfb4a9c18745b3e"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/marking/reference.py",
+          "git_mode": "100644",
+          "git_object": "69637c0c4aca008c4af0c273078f7b3382e1921d",
+          "bytes": 9227,
+          "sha256": "cde517ee373f021c43dbed3a6173de49a9f7f87ec3a2f3d563ec1890fb7cc74b"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/marking/task.py",
+          "git_mode": "100644",
+          "git_object": "01f1489e4a59701f14e184faaec6b6aae7877fa7",
+          "bytes": 5408,
+          "sha256": "023377276881bd82807e38f2a5f9410b1fd98715736a22ea19ce2fdd8c01f80b"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/policy_bundle.py",
+          "git_mode": "100644",
+          "git_object": "ff361ad1ecd533e53ecedb8dc6e06f202c14ce75",
+          "bytes": 1340,
+          "sha256": "b2de2dfd71ec943b80b33757d466d0b9eec517f708968de63d547d2bfbb1365c"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/policy_inspector.py",
+          "git_mode": "100644",
+          "git_object": "e2a95bdc1c13fc52154e0999800141a1f0802580",
+          "bytes": 6641,
+          "sha256": "d05e459a72c79d1d8a7f80c1622284273c9cb451de991bcfffead60e41111fe3"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/task_families/__init__.py",
+          "git_mode": "100644",
+          "git_object": "d3755f9ee6cc3660f5f310d3fca4165eaf3e7aae",
+          "bytes": 63,
+          "sha256": "5b434041c454d6d8a9ee6034773a817779c15789336245e8d3b54d655b67d0e0"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/task_families/locomotion/__init__.py",
+          "git_mode": "100644",
+          "git_object": "5ad271975141cd9bdea59a845703a3328c1639f9",
+          "bytes": 93,
+          "sha256": "7786940429447468d425644fc4497b57e2ec2ea35296a651079c4364328f674e"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/task_families/locomotion/config/__init__.py",
+          "git_mode": "100644",
+          "git_object": "1c09501bca0cf4a60621bf7620f24c35cecd8e67",
+          "bytes": 53,
+          "sha256": "06fac6bb5ca71d5a905fc5bb2d3ca0c1efb470915b021c33ea277ac39e6d6256"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/task_families/locomotion/config/go2/__init__.py",
+          "git_mode": "100644",
+          "git_object": "dd83e74f07abd4826a33dd8e4cb3132e916776c0",
+          "bytes": 235,
+          "sha256": "de442a8356d9c63f1973b246a0fcaf6c3e423ec07987cb0a9585bcd308932b04"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/task_families/locomotion/config/go2/env_cfgs.py",
+          "git_mode": "100644",
+          "git_object": "b0f6c436197d5bbccdd62ab45f95475582cc851d",
+          "bytes": 5804,
+          "sha256": "982e8ffe41720298d42b8874768e656495a3be33a7c1d33941858a1dea741391"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/task_families/locomotion/config/go2/rl_cfg.py",
+          "git_mode": "100644",
+          "git_object": "bb57c93bf31b21b5949d3e089e2a40aa4e56d7a2",
+          "bytes": 1149,
+          "sha256": "8850b0544c50731a30d34995a887c79dca625411b3bf2f0317ab5eaf32f50bdc"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/task_families/locomotion/env_factory.py",
+          "git_mode": "100644",
+          "git_object": "29c9966cba4367c65a50b4f22ed67ef3875f412f",
+          "bytes": 11826,
+          "sha256": "04f530af4c1bf16b43e4fb5a14688ba527dd98d4e4258ac288bc0f6312e9b721"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/task_families/locomotion/mdp/__init__.py",
+          "git_mode": "100644",
+          "git_object": "1d3be5283eb41bc3b768522e4b401b69f46f4386",
+          "bytes": 258,
+          "sha256": "231f35d88929e89ae17dbf403b6d049dd9f1f8bba21bfaf74a087bb9435e7dfe"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/task_families/locomotion/mdp/curriculums.py",
+          "git_mode": "100644",
+          "git_object": "3de0a5f6ae2718c9aa6b47de7435836faa3fe687",
+          "bytes": 3324,
+          "sha256": "1577cd47b45d6812bee934c4edf89cfaec1b07e16e1acbc21de28049a8324f35"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/task_families/locomotion/mdp/observations.py",
+          "git_mode": "100644",
+          "git_object": "b63793b006bf40c6c55c78643d45b5faf940e2a7",
+          "bytes": 1941,
+          "sha256": "1207e5bdd8b780fcfdf140ee4dc1d0aa787d4df40e0038ccb6f049748e7355df"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/task_families/locomotion/mdp/rewards.py",
+          "git_mode": "100644",
+          "git_object": "ef78b63a6bd712f1c8b06f1214eb2c01e02eb7d3",
+          "bytes": 16105,
+          "sha256": "5deb9a9ef2bffba30a29c757cf7cb833280e6d18d3e69f430dfa519680ff0034"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/task_families/locomotion/mdp/terminations.py",
+          "git_mode": "100644",
+          "git_object": "509ea5ef64132e29597986a152c5c8e382742c96",
+          "bytes": 657,
+          "sha256": "24d0abf600372026327d32d10f133f9a7cba117de85604515d20eeb7884ba13d"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/task_families/locomotion/mdp/velocity_command.py",
+          "git_mode": "100644",
+          "git_object": "54cab439c564b3e0aa3eabaf91bc7c7fc995340d",
+          "bytes": 9876,
+          "sha256": "f9f55d5507e318494a690cb7929d4e4ae92419cea76425fbab0873914b279482"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/task_families/locomotion/rl/__init__.py",
+          "git_mode": "100644",
+          "git_object": "6e5e039d84e56d106c8883d73987d07aa23afa92",
+          "bytes": 76,
+          "sha256": "c0df1a85535f191511cf7ee3d45c6bf9236081e8a72903e0b52e0a017a07d6df"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/task_families/locomotion/rl/runner.py",
+          "git_mode": "100644",
+          "git_object": "75508485e2b8d6f7049ae8eb4a24c0c25f0e14fb",
+          "bytes": 1285,
+          "sha256": "af68c6ac2f0a14a007ac63e80445675aa5f5ab36f6f9d52c61f3aeea9bb62ffd"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/__init__.py",
+          "git_mode": "100644",
+          "git_object": "8f85023d9ee8add1efba62d467fbed810f0a0cb9",
+          "bytes": 155,
+          "sha256": "8d928fbd978526dc9395efb8afebea5ded89c0704408bf6c445cd2b8f0ef04d9"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/__init__.py",
+          "git_mode": "100644",
+          "git_object": "f22c204ee4ebd81dadc1b2449ce2fad6a8911f5c",
+          "bytes": 404,
+          "sha256": "a49799d5d686070d9ea6a88adb06602a98be4c58c0644d6c633308973345b741"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/ball_chase.py",
+          "git_mode": "100644",
+          "git_object": "e863c3242abfb1cfa54e744c298f72b699387739",
+          "bytes": 29719,
+          "sha256": "950c93640398b1c8e81cf6f6dbbe057e84b3b26bbae7597b9c928658b6d7f1e3"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/ball_chase_terms.py",
+          "git_mode": "100644",
+          "git_object": "c994152df603823e811950bd928e901d45412004",
+          "bytes": 33318,
+          "sha256": "46f91a5a4060b65e47f401197d9eafb76301abf97a6ff031e6e407005b90315f"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/front_camera_frustum.py",
+          "git_mode": "100644",
+          "git_object": "d901f231b11e15971545ffa50e5ca9e54e847460",
+          "bytes": 2507,
+          "sha256": "da5c0c8dc492e2be3d4b42be8c3609ddc78a73210628bac9eff2100c126d602c"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/frozen_posture_action.py",
+          "git_mode": "100644",
+          "git_object": "f0de74d62900666e5d8ec8c3860a3317c1327e01",
+          "bytes": 5438,
+          "sha256": "5df2df7722b38cf6a1d871a2d2a665252e39147e5e82eafa0a4edb09921e7ed4"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/marking.py",
+          "git_mode": "100644",
+          "git_object": "a198ab570f2858697b42be224e09da5d794a3403",
+          "bytes": 15985,
+          "sha256": "7ab7c810e2102fd4d65f1d58bb71f9f8f09b272598eb641b95cb5967d3d2eef7"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/posture_flat.py",
+          "git_mode": "100644",
+          "git_object": "26b158d4b119e23aebbc82f80ba8f8c5bd832c1f",
+          "bytes": 13293,
+          "sha256": "f5b2d3520ad7a611786a27806b5c8ff88945bea64b0766089c8cc30c09f5362e"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/posture_terms.py",
+          "git_mode": "100644",
+          "git_object": "d2bad06e7b5b0c258d536c3ab3c509cc0c6cfd56",
+          "bytes": 17843,
+          "sha256": "d9215d86905ad3ffa1c52dd3cd42deb108c91a7d54dc3f7083e1552c530b064a"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/rough_from_scratch.py",
+          "git_mode": "100644",
+          "git_object": "1e87c8fc600b8dfcb3312abb1e174db2fbeff91b",
+          "bytes": 19827,
+          "sha256": "83ee85384dc11414d6f12f37e452a6ddf3d1c92f1ff24921c9f1c717fc3826a8"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/stand_from_scratch.py",
+          "git_mode": "100644",
+          "git_object": "15ea23bbd0efafb668f4940d7e9192c91dd80927",
+          "bytes": 12387,
+          "sha256": "5a9d21bd734762312cb4075c8a68bfeaab30ddf29a95cefc4808faea5692c25b"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/v6_actor.py",
+          "git_mode": "100644",
+          "git_object": "eb349955938abfe2183a276c0bd152af61d4dd3b",
+          "bytes": 4390,
+          "sha256": "f4d24ed1c8b49f135ddf8857736a038a06af284e8a382abc11c05f7ed015d547"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/v6_adaptation.py",
+          "git_mode": "100644",
+          "git_object": "56b5412efce8730adbd2ed30d034baceb8104c13",
+          "bytes": 4778,
+          "sha256": "b4f6c6f617120b2856c0b5f9962b685f14231bbef949690b0202927ba651dd5f"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/v6_coverage_schedule.py",
+          "git_mode": "100644",
+          "git_object": "6aa11ff4cf34ac5437f337e36c7728a90193a062",
+          "bytes": 8394,
+          "sha256": "02d094be8f9d9d5527f16a3afe887fecc81f817af7fb650af5483b6298220953"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/v6_distillation.py",
+          "git_mode": "100644",
+          "git_object": "0d2ae97a2222064cb422596983522524a9c066a0",
+          "bytes": 7023,
+          "sha256": "b26773dd59290bc5c5cf2f3a8f6f1b0e2598f21f5b3e767d0c3ba05502e4ab43"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/v6_history.py",
+          "git_mode": "100644",
+          "git_object": "73c757beb1332427fda634d974377946a02980bb",
+          "bytes": 3634,
+          "sha256": "f9822291534dad0363b2ae49670e8c23ea7513774706e8114706f12ab4577117"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/v6_observations.py",
+          "git_mode": "100644",
+          "git_object": "7b5a16dafca20daf673a12839f44d2ad57454660",
+          "bytes": 2707,
+          "sha256": "a20238e8fe08254330efecebefac64442789e613dcde33599059edb77b2409d8"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/v6_online_distillation.py",
+          "git_mode": "100644",
+          "git_object": "c17253f7c5f336b2700bf84ced9ca3a0013339b8",
+          "bytes": 4543,
+          "sha256": "97f76f175a612eec65c31d194d295efda2882bcbd8c4c493d071cf21a38775b5"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/v6_realized_dr.py",
+          "git_mode": "100644",
+          "git_object": "40f784d4f8055120bb6acb7e44700a03ffd9742f",
+          "bytes": 7040,
+          "sha256": "8819c82120cc297f9aa62c5636814e39b13ca88ecb79ba64d85ca252a367922a"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/v6_rollout_collector.py",
+          "git_mode": "100644",
+          "git_object": "870a4d7a470461d7faa42b0f7263454a6762f455",
+          "bytes": 2521,
+          "sha256": "30acfe2b5d790c269df4bc5cefde6f099a728525e8b3d3bb5570708a8d63d7a2"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/v6_teacher.py",
+          "git_mode": "100644",
+          "git_object": "4368a81e34d1b3dfc9ff9fc6594c1388efdeb247",
+          "bytes": 2808,
+          "sha256": "614e76c74a494d4925b9f6d283e986f46b6e21e313186770fa1e07e5a589359d"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/go2/velocity_flat.py",
+          "git_mode": "100644",
+          "git_object": "75c75b525434bdcef8c6558763a91fa8eea91945",
+          "bytes": 1176,
+          "sha256": "4b5a30e3d951ea6fd4c90bb031cc80c97f59cddad50bd0400793d21cf2b4de3a"
+        },
+        {
+          "path": "src/go2_rl_skills_v1/tasks/registry.py",
+          "git_mode": "100644",
+          "git_object": "a1a60b6210ab72f996cd5e6f8d2f1534cb7d48a3",
+          "bytes": 868,
+          "sha256": "0f3853d589aef36ed544f2f68e1ed1f6aad9737895c975747a06151176d81ded"
+        },
+        {
+          "path": "tests/test_ball_chase_terms.py",
+          "git_mode": "100644",
+          "git_object": "666bcaa52595210f1b6bfd79b4a80ffef99ea3d5",
+          "bytes": 13516,
+          "sha256": "73c346ac996943154920700daad0ff77e41ebe19cc74cc12cbb613c86a8594bb"
+        },
+        {
+          "path": "tests/test_contact_recovery_diagnostics.py",
+          "git_mode": "100644",
+          "git_object": "e6f0e566209d97fb09c158d398143b25637c7327",
+          "bytes": 3311,
+          "sha256": "8c8394b82a9259f93415b78b986aabb3478fc8b5f0f0604da399143639812697"
+        },
+        {
+          "path": "tests/test_evaluate_posture_policy.py",
+          "git_mode": "100644",
+          "git_object": "4c8ab11d3a47326de78d64a6a2fde24758e417e3",
+          "bytes": 440,
+          "sha256": "5f4dfe042177c4ca4a606f1e2d03e22247d00b554078f71710b290ea98823398"
+        },
+        {
+          "path": "tests/test_evaluate_v5_v6_push_ablation.py",
+          "git_mode": "100644",
+          "git_object": "e2889c2f1db2384ffca7a8c0ec86ebf6bd42e127",
+          "bytes": 5065,
+          "sha256": "5391126b084692d3c079cbf020392c6c94752c04496e3eb008cd8e4d35703a3d"
+        },
+        {
+          "path": "tests/test_evaluate_v6_student_teacher.py",
+          "git_mode": "100644",
+          "git_object": "b8895a69c5f9dce9c9bd5fd6f79522c32c91420c",
+          "bytes": 13653,
+          "sha256": "d796e66e4e40ff6474cea194dff5dc8e37c65a9bf8133013cb741630f0abd035"
+        },
+        {
+          "path": "tests/test_front_camera_frustum.py",
+          "git_mode": "100644",
+          "git_object": "5643a29bffe51f09c45eb2254899195821832991",
+          "bytes": 2638,
+          "sha256": "b454b14e7891a6811dfd07ae5e121d1585a1952744f9083a3f19fa2587c23473"
+        },
+        {
+          "path": "tests/test_hf_policy_scripts.py",
+          "git_mode": "100644",
+          "git_object": "617a2d8ca11b94550e087a1d92db4e567ae9dea5",
+          "bytes": 384,
+          "sha256": "6cd2ec6512d3ec753f96cc6a0aeaef7e73b3fb542cf03a50e50493ff3ee6239b"
+        },
+        {
+          "path": "tests/test_hierarchical_runner.py",
+          "git_mode": "100644",
+          "git_object": "9136deb69bea91d22ac0ba1d3bce4e464b13da31",
+          "bytes": 668,
+          "sha256": "ea614f90ffb2b8ffd8d10eebec6e1d27d622d0aae1490784239473e17e6fc8c2"
+        },
+        {
+          "path": "tests/test_hybrid_supervisor.py",
+          "git_mode": "100644",
+          "git_object": "e102a2edd414ac351272116fb49c2aaf436d89b2",
+          "bytes": 1767,
+          "sha256": "571d537d9554b2bf98fbf7ebc46e851a898d9ca5fb988bc763cb89dfde25c5da"
+        },
+        {
+          "path": "tests/test_marking_abi.py",
+          "git_mode": "100644",
+          "git_object": "d55b15e30f62ac80b7c0b4fefc6b00f5b81b2bc8",
+          "bytes": 2048,
+          "sha256": "dad0e2e4db554b5baaf102279086ce5f55692018e4eb30c3034e84c0462e205f"
+        },
+        {
+          "path": "tests/test_marking_evaluation.py",
+          "git_mode": "100644",
+          "git_object": "3110edab0e2ec652fdabdaac877ff76dac00cd74",
+          "bytes": 1911,
+          "sha256": "de3435cf9d7c838c2cac1baebd507814682d2f3ca9fd858cdd51455cc185e91f"
+        },
+        {
+          "path": "tests/test_marking_export.py",
+          "git_mode": "100644",
+          "git_object": "962551c109f99d4f17890b460901d32e2ba5151c",
+          "bytes": 6358,
+          "sha256": "d28282d5004db3118bba7ff3768dcc982a141920495c543d6d581dbaadd46f09"
+        },
+        {
+          "path": "tests/test_marking_reference.py",
+          "git_mode": "100644",
+          "git_object": "9521690670583a4cef1ed8083e587d9e4edba842",
+          "bytes": 6099,
+          "sha256": "fcce1eb7151b7d4388709f9f4932b330be1389c51b493ff69442cdef76d9f8cc"
+        },
+        {
+          "path": "tests/test_marking_task.py",
+          "git_mode": "100644",
+          "git_object": "83f0a06f8652736beeed7ed76330515a79717565",
+          "bytes": 5124,
+          "sha256": "9ebb250bc79676b3316d2e43f8a11beb0c47077bf5ca2dcc0dccaf5242b6b2cb"
+        },
+        {
+          "path": "tests/test_marking_training_task.py",
+          "git_mode": "100644",
+          "git_object": "99bca01478618d45594ba11085afea56e2e8de41",
+          "bytes": 9442,
+          "sha256": "5a343c4fa25767c2d266a0b24724bdd242795944842bef01462186da438323a4"
+        },
+        {
+          "path": "tests/test_policy_bundle.py",
+          "git_mode": "100644",
+          "git_object": "40c5b832f160747d0ba97cf5087ec9ca1a8952cf",
+          "bytes": 915,
+          "sha256": "941c98bb8be20149c61f63a810f4468e2720f58fce9d22b3f5de205bc6070002"
+        },
+        {
+          "path": "tests/test_policy_inspector.py",
+          "git_mode": "100644",
+          "git_object": "fd16ffe3a0c5f6685c9605448cde0d9a34679be7",
+          "bytes": 899,
+          "sha256": "d7af015fd67c2004a5fede7fcd0b0582fc049da983da6a684d52c5a53259b3d7"
+        },
+        {
+          "path": "tests/test_posture_speed_v4.py",
+          "git_mode": "100644",
+          "git_object": "2a00e8efac59fbfb088b6a2e81be304da529db91",
+          "bytes": 2621,
+          "sha256": "a98decc6c02e9900c07a227e41028a22b5c340bc8ac4e5c8d36f2a64749d2c62"
+        },
+        {
+          "path": "tests/test_signed_velocity_yaw_grid.py",
+          "git_mode": "100644",
+          "git_object": "21e0d61fbc5ce3644cbd4d77f24a1a265f16a02e",
+          "bytes": 4201,
+          "sha256": "45b59f129f09aba4641fa447356de664100dfca0179725a423f789d799afe100"
+        },
+        {
+          "path": "tests/test_train_go2_v6_distillation.py",
+          "git_mode": "100644",
+          "git_object": "58d145331320466922027fd56f7967120c83d71e",
+          "bytes": 1941,
+          "sha256": "88d073aad86032c46e1b3ae2c146e9e542ff327a5b1c07d27e098bc7d1170de8"
+        },
+        {
+          "path": "tests/test_v6_actor.py",
+          "git_mode": "100644",
+          "git_object": "ee5e552b3aba1cab46c397409bbc7486ffc1661f",
+          "bytes": 967,
+          "sha256": "cbca836810f71c2b74b87fa443fd20f73b65953b24a40764795e8b5d93f9e0fb"
+        },
+        {
+          "path": "tests/test_v6_adaptation.py",
+          "git_mode": "100644",
+          "git_object": "d2ad7b8b51272e612649318cee14ca818f180c08",
+          "bytes": 2432,
+          "sha256": "c523d78ef04bf861a420cb002ca6e55750569de4fdc160b46b83836ab2c5bff1"
+        },
+        {
+          "path": "tests/test_v6_coverage_schedule.py",
+          "git_mode": "100644",
+          "git_object": "e9f29c5ef7732050be1c61552cda7985a7f8a453",
+          "bytes": 3723,
+          "sha256": "fe50a7b6a7135903998c02a65f176a9c1a15e84b47884a836b8cd1f69ca9237f"
+        },
+        {
+          "path": "tests/test_v6_distillation.py",
+          "git_mode": "100644",
+          "git_object": "ecd204f4e10ca0d750bc8436d270f0109acc7d76",
+          "bytes": 4773,
+          "sha256": "15598b915de462fa0e37139c00ae5583269f5463df082a82d30e8ca5ea5fe3c1"
+        },
+        {
+          "path": "tests/test_v6_history.py",
+          "git_mode": "100644",
+          "git_object": "d17ed4e77713d75f9d3c3a84dced5ab661b3dc29",
+          "bytes": 1687,
+          "sha256": "daa16ee55144b29dc01935ae36eed628482ef8368889bccf91d3ccc1e03efa1c"
+        },
+        {
+          "path": "tests/test_v6_observations.py",
+          "git_mode": "100644",
+          "git_object": "7ed403d28af37ff2fa29f367d90c49c4356a2d96",
+          "bytes": 1038,
+          "sha256": "8defc727ec4ed3bbbdfa4ba7f748a74acfd7e21bdb8aa66f6429951dc9c95b19"
+        },
+        {
+          "path": "tests/test_v6_online_distillation.py",
+          "git_mode": "100644",
+          "git_object": "71ea70c9fb03dfa2b54c5a2c4305d2ad2bd71386",
+          "bytes": 4799,
+          "sha256": "509ec4fc11070a48f5a5c0cfacf9ebb1c93bb09373500ba9c8019d9b6b4361ec"
+        },
+        {
+          "path": "tests/test_v6_realized_dr.py",
+          "git_mode": "100644",
+          "git_object": "a00ea67bd2d88478e1647932ed8db3184643c1f8",
+          "bytes": 5518,
+          "sha256": "c3bad15af34415a29e525263e80cc314c564bc495ddc8855ac0b186b3580490a"
+        },
+        {
+          "path": "tests/test_v6_rollout_collector.py",
+          "git_mode": "100644",
+          "git_object": "46ed168bf83a7e91ca42ebe7574a527726633657",
+          "bytes": 1954,
+          "sha256": "e464c598075049757764fd869ba44f9c54e57741528159b414816fec79feb7d1"
+        },
+        {
+          "path": "tests/test_v6_task_config.py",
+          "git_mode": "100644",
+          "git_object": "de0ef6946290755854ebf5e23401e53580fe9ff7",
+          "bytes": 2338,
+          "sha256": "3e027868049654f30f12ac2c6f3d362fa92df66ebd372cccdfc132d769bca3d9"
+        },
+        {
+          "path": "tests/test_v6_teacher.py",
+          "git_mode": "100644",
+          "git_object": "baffbcff4b20792306c1c5a9139bb409319b6128",
+          "bytes": 756,
+          "sha256": "e1d38c687c1a57684de14ab60740d28232f40b1b24790e700e876a61b1257885"
+        },
+        {
+          "path": "tests/test_yaw_torque_calibration.py",
+          "git_mode": "100644",
+          "git_object": "0e47fcb086e4830956f03df1a106dbc14f768527",
+          "bytes": 1565,
+          "sha256": "5dad840883830286083fce3a15e0d01a45f2ff17a0fa0ad59d6f8b11103a9c7a"
+        },
+        {
+          "path": "uv.lock",
+          "git_mode": "100644",
+          "git_object": "72a6f9d4bdb9ceee3c3c996eba78cb75b76371cd",
+          "bytes": 586804,
+          "sha256": "89f66334e37692b7fd1e8d76b39f251ed7fa7ed297387a1187a4a90be6828d5f"
+        },
+        {
+          "path": "wandb.env.example",
+          "git_mode": "100644",
+          "git_object": "fd7572ed209b2fc7dcd494097db05009cd43803b",
+          "bytes": 411,
+          "sha256": "666dd8868f26fbd5b3099d92003893ff40b9b9e8bd8522a3e4ddc8768cb37222"
+        }
+      ]
+    },
+    {
+      "path": "go2-marking-demo/worktrees/deployment",
+      "head": "bf3f22098882a7b97b8c779974bcc6cdafeb3200",
+      "branch": "tony/go2-marking-demo-20260910",
+      "status": "",
+      "upstream_pins": [
+        "4134cb5dc7ff1ba7f484deda48b5274b58694519 3rdparty/unitree_mujoco (remotes/origin/old-41-g4134cb5)",
+        " 65691c8a8bc53b98d3976dba4dbf9d5d20b2e7f5 3rdparty/unitree_sdk2_python (heads/master)"
+      ],
+      "selected_lock_entries": [
+        {
+          "name": "cyclonedds",
+          "version": "0.10.2",
+          "source": {
+            "registry": "https://pypi.org/simple"
+          }
+        },
+        {
+          "name": "mujoco",
+          "version": "3.12.0",
+          "source": {
+            "registry": "https://pypi.org/simple"
+          }
+        },
+        {
+          "name": "numpy",
+          "version": "2.4.6",
+          "source": {
+            "registry": "https://pypi.org/simple"
+          }
+        },
+        {
+          "name": "numpy",
+          "version": "2.5.2",
+          "source": {
+            "registry": "https://pypi.org/simple"
+          }
+        },
+        {
+          "name": "torch",
+          "version": "2.7.1",
+          "source": {
+            "registry": "https://pypi.org/simple"
+          }
+        },
+        {
+          "name": "torch",
+          "version": "2.7.1+cu128",
+          "source": {
+            "registry": "https://download.pytorch.org/whl/cu128"
+          }
+        }
+      ],
+      "tracked_entries": [
+        {
+          "path": ".agents/notes.md",
+          "git_mode": "100644",
+          "git_object": "f73887bf2e95916dcf632b430b44ed63451b9e37",
+          "bytes": 1675,
+          "sha256": "93c173501b2e321fde8e35aa8eee86da07b9a861e8c70853612e890825b27dcb"
+        },
+        {
+          "path": ".gitignore",
+          "git_mode": "100644",
+          "git_object": "b0fd967556ad87501addc2ad5885b1ee3b4b567d",
+          "bytes": 232,
+          "sha256": "7e2142d655126eef6a3ebd871010dfebaaee13bf732825ccc1e939bd751e753d"
+        },
+        {
+          "path": ".gitmodules",
+          "git_mode": "100644",
+          "git_object": "836d523d31285b2d607b0e7720f4ebc3e4c27849",
+          "bytes": 269,
+          "sha256": "dc2eb4b3fa28595cbb2d5e840662aedc3c7d2e401f96cd1864f0590ce8c152ab"
+        },
+        {
+          "path": ".python-version",
+          "git_mode": "100644",
+          "git_object": "e4fba2183587225f216eeada4c78dfab6b2e65f5",
+          "bytes": 5,
+          "sha256": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d"
+        },
+        {
+          "path": "3rdparty/unitree_mujoco",
+          "git_mode": "160000",
+          "git_object": "4134cb5dc7ff1ba7f484deda48b5274b58694519"
+        },
+        {
+          "path": "3rdparty/unitree_sdk2_python",
+          "git_mode": "160000",
+          "git_object": "65691c8a8bc53b98d3976dba4dbf9d5d20b2e7f5"
+        },
+        {
+          "path": "AGENTS.md",
+          "git_mode": "100644",
+          "git_object": "fc4b993c2393bcc87d3c812f5dd77e369bba13a1",
+          "bytes": 2949,
+          "sha256": "64d572749647cd98bd0b50238266247c6e9af8bddb8cbb1550fb13d045b7f7df"
+        },
+        {
+          "path": "README.md",
+          "git_mode": "100644",
+          "git_object": "ca009efe342aacf74acabb412e149d08c31776e9",
+          "bytes": 8687,
+          "sha256": "c3f7b11fdfb1228e2d1ff354fbd744ea4df39e64adda77d60ae90aa184cbfea3"
+        },
+        {
+          "path": "checkpoints/marking-v1/metadata.json",
+          "git_mode": "100644",
+          "git_object": "6310098b88f009687672ae9fcaa7aa28fa78f255",
+          "bytes": 2191,
+          "sha256": "ac1fd2e90d8e9e1eae1013ee0c877f38be069f8d3ce1d389ce05d6c96d741175"
+        },
+        {
+          "path": "checkpoints/marking-v1/model.ts",
+          "git_mode": "100644",
+          "git_object": "9d3e006928f0e2565bbbbbcac7eb36739cc330e7",
+          "bytes": 275511,
+          "sha256": "d3289252f9e5958fdc60b098f78dfdeed6b4e61dc836cee72a94695e5067b41f"
+        },
+        {
+          "path": "checkpoints/marking-v1/policy.yaml",
+          "git_mode": "100644",
+          "git_object": "8670e2cd81e8a4dfa49fa77c6899bacc63eba97a",
+          "bytes": 143,
+          "sha256": "c0ec1d472ded623d16f244140dcd244169a5fee1504b24e2f554a550ea477d64"
+        },
+        {
+          "path": "checkpoints/marking-v1/provenance.json",
+          "git_mode": "100644",
+          "git_object": "0e06909e3fd00607566f4057432ecdd110b65949",
+          "bytes": 867,
+          "sha256": "c7e405a17aa6d71b468c1612a3fdfef77c7c2004d5425420f7d18d024ea73fa9"
+        },
+        {
+          "path": "checkpoints/marking-v1/reference.npz",
+          "git_mode": "100644",
+          "git_object": "c128dc08f3103be8a71cc7c3b9db0f875082e015",
+          "bytes": 56602,
+          "sha256": "8d690c4796a5b006f44396eae67354a54afa4d940b7f319e834748956efbc5f0"
+        },
+        {
+          "path": "checkpoints/posture_control/model_12596.pt",
+          "git_mode": "100644",
+          "git_object": "f6d25d840b5a314607fabace65e632ecc46acdfc",
+          "bytes": 4779015,
+          "sha256": "e387a3f1888e32fa220a256a04fa6d2b327dba9397fff817a294ab7bea6565f4"
+        },
+        {
+          "path": "checkpoints/posture_control/model_12596.ts",
+          "git_mode": "100644",
+          "git_object": "665ba79a5789bf1f877bf78b1605e38d2b524d73",
+          "bytes": 784772,
+          "sha256": "01d42d5f6ec249a9bf09c92a1e38daaecc12f86f553cc7827c7c74cd9faf30bc"
+        },
+        {
+          "path": "checkpoints/posture_control/model_12596.ts.meta.json",
+          "git_mode": "100644",
+          "git_object": "86de7642dae8d85ddd1df058f097117aab741702",
+          "bytes": 638,
+          "sha256": "a8d9ef40df17d7f0269ec26898ac86513d9561219a68d335775034584ce5ff93"
+        },
+        {
+          "path": "configs/go2-posture-v5.yaml",
+          "git_mode": "100644",
+          "git_object": "e339a507b3e131b16752d4b57493e806812d6589",
+          "bytes": 127,
+          "sha256": "797f59a80f211b09744cf8064320be60fd1ae5c59a3c948c2a379a0b6b1ae7d0"
+        },
+        {
+          "path": "packages/dog_training_deploy/README.md",
+          "git_mode": "100644",
+          "git_object": "fa898875839d11ac485e2167eaec08be05c599df",
+          "bytes": 1029,
+          "sha256": "eb300f821f571528647f6cf6f080ee0d00a5a9e6a3a1246f56cca168d5f0e4bc"
+        },
+        {
+          "path": "packages/dog_training_deploy/pyproject.toml",
+          "git_mode": "100644",
+          "git_object": "fe9c00b260115d5fb99f8840591393d26426009a",
+          "bytes": 860,
+          "sha256": "8dfda5f0d3ad40519b804b4f2297280689f4cc725ec37d7dd40fe36f25cde383"
+        },
+        {
+          "path": "packages/dog_training_deploy/src/dog_training_deploy/__init__.py",
+          "git_mode": "100644",
+          "git_object": "eb9d535109d0ebe806208736c36f3a7fbf87b724",
+          "bytes": 69,
+          "sha256": "8eaa31a912a5b2a0bc84caeb167e5743b25587cfd22f20e6e2e7a67b11e7c66f"
+        },
+        {
+          "path": "packages/dog_training_deploy/src/dog_training_deploy/cli/__init__.py",
+          "git_mode": "100644",
+          "git_object": "06b40056080ee9682cadca119bdb2dc1c0987367",
+          "bytes": 58,
+          "sha256": "fa73f7a2c105017dc38ea0a720201fa259cbb96682de06210d5a656ec66df287"
+        },
+        {
+          "path": "packages/dog_training_deploy/src/dog_training_deploy/cli/keyboard_command.py",
+          "git_mode": "100644",
+          "git_object": "56a33889058baec7575eda66a47a5f19247696ad",
+          "bytes": 5391,
+          "sha256": "908224d1a4ae9306606c764994b8151b52db64844e7a7a612568a76a8a701626"
+        },
+        {
+          "path": "packages/dog_training_deploy/src/dog_training_deploy/cli/lowstate_monitor.py",
+          "git_mode": "100644",
+          "git_object": "af6e16ba357c088a49eade18986c44c482133f55",
+          "bytes": 6398,
+          "sha256": "897867bf541b3f021b5ec9c73ca486df94ce007a4cce7853b675afa07336ee89"
+        },
+        {
+          "path": "packages/dog_training_deploy/src/dog_training_deploy/cli/mujoco_sim.py",
+          "git_mode": "100644",
+          "git_object": "04750804ca0ebb4403887c5bf0a65ed22a9129ec",
+          "bytes": 4529,
+          "sha256": "ff5137b3a04e239d6869149447823a780b784ea9fea2af3dfdc31001923a60fb"
+        },
+        {
+          "path": "packages/dog_training_deploy/src/dog_training_deploy/cli/posture_controller.py",
+          "git_mode": "100644",
+          "git_object": "5ccefce4d7f68be977929ff11983c9f5d6c329d8",
+          "bytes": 15720,
+          "sha256": "2b58a2b0ac498a9e1f81d380cb3b13152cc7051fdaf34bcc8c1d594ec5955bd5"
+        },
+        {
+          "path": "packages/dog_training_deploy/src/dog_training_deploy/cli/posture_inference_dryrun.py",
+          "git_mode": "100644",
+          "git_object": "3eaddef5aefdebe98305cc1d098a56b72c4cc237",
+          "bytes": 4532,
+          "sha256": "a45305091521336dbecabb04b08f66baf98022d68827022c9d1a44760be380dc"
+        },
+        {
+          "path": "packages/dog_training_deploy/src/dog_training_deploy/config.py",
+          "git_mode": "100644",
+          "git_object": "824b230250913c814a1fa04859dedf71d8ff9f90",
+          "bytes": 1924,
+          "sha256": "0502a7ac84933344d6ee542c75a5999c4466fe4233bf49d59d54f5030233b18c"
+        },
+        {
+          "path": "packages/dog_training_deploy/src/dog_training_deploy/dds.py",
+          "git_mode": "100644",
+          "git_object": "53a00aeafd07296c38703ef1d7aceaf7b6b1d679",
+          "bytes": 2247,
+          "sha256": "ff4a77f03579b85c8e5ad79d62249ced1f0270056ae155cbba60cac73631e901"
+        },
+        {
+          "path": "packages/dog_training_deploy/src/dog_training_deploy/go2/__init__.py",
+          "git_mode": "100644",
+          "git_object": "4f1107cab9887160efb94ac6154062e06c5d3a13",
+          "bytes": 45,
+          "sha256": "15cdbb9e4d02fae28c597a07a117f614b3d9eabe15e72dc11feb1a343253976b"
+        },
+        {
+          "path": "packages/dog_training_deploy/src/dog_training_deploy/go2/animation_runtime.py",
+          "git_mode": "100644",
+          "git_object": "e4dee3140ff490bd0ee71bcddabd3c3e01e9ee29",
+          "bytes": 9991,
+          "sha256": "e2ad4a0fbbdca6309a3eef4e0db375fcd19893049ff92123882f231581a41e56"
+        },
+        {
+          "path": "packages/dog_training_deploy/src/dog_training_deploy/go2/animation_supervisor.py",
+          "git_mode": "100644",
+          "git_object": "03adc8a68afa7060a6905fe0814f8663ffe53493",
+          "bytes": 8126,
+          "sha256": "58780d9cef5cd72a060c253df41ac693365eb7d2cbcdc0940dee879611be8eff"
+        },
+        {
+          "path": "packages/dog_training_deploy/src/dog_training_deploy/go2/hardware.py",
+          "git_mode": "100644",
+          "git_object": "ee2d5ae6d387d89add4f4f262182cc1795895f02",
+          "bytes": 4390,
+          "sha256": "6377ecb61a023a90e59e79656d02de83d22d5a8640b4821fcca36358d6935917"
+        },
+        {
+          "path": "packages/dog_training_deploy/src/dog_training_deploy/go2/policy_config.py",
+          "git_mode": "100644",
+          "git_object": "07a9b0d160fe6142efc113ccca09fecdde6afabb",
+          "bytes": 1977,
+          "sha256": "b0e238578b5ea89f9d522b77668b6924991775934afcdc036d0958f729f8ee9d"
+        },
+        {
+          "path": "packages/dog_training_deploy/src/dog_training_deploy/go2/policy_registry.py",
+          "git_mode": "100644",
+          "git_object": "05a6139f24396775ec01c67ffcdac976ea945a8f",
+          "bytes": 1066,
+          "sha256": "598f72c3dcedc4c14d9a856aae63ad4f7325466eeb0b2a42100519b107c7d0fa"
+        },
+        {
+          "path": "packages/dog_training_deploy/src/dog_training_deploy/go2/posture_runtime.py",
+          "git_mode": "100644",
+          "git_object": "fe397ca8955df64ec3d7f18f7a6c3dc932d82667",
+          "bytes": 7981,
+          "sha256": "0802655954744bc1d9c077a0aae12c2ed0ba384c28ad8cdaca721c6ae5ed6b0a"
+        },
+        {
+          "path": "packages/dog_training_deploy/src/dog_training_deploy/go2/state_stream.py",
+          "git_mode": "100644",
+          "git_object": "bf1b1dd147bd1a3a432713c6907f6cef828a9d28",
+          "bytes": 2579,
+          "sha256": "71af64ea5df4096953d33296c214735d3a6d59ebe0a631797e1244003b9b718b"
+        },
+        {
+          "path": "packages/dog_training_deploy/src/dog_training_deploy/sim.py",
+          "git_mode": "100644",
+          "git_object": "e429237f40a65b94ff724be5b90320709487287a",
+          "bytes": 7647,
+          "sha256": "bbca494f7b9db4a5216959cf55ad6170d8d38504a18f142cf34fb1b93c9d1abd"
+        },
+        {
+          "path": "packages/dog_training_deploy/tests/test_dds.py",
+          "git_mode": "100644",
+          "git_object": "b95c91eac93e63e54fe3000f6c37790ed68fe64d",
+          "bytes": 287,
+          "sha256": "7425b16e9f26af44dc31ce528385875d4321237330542c5a86f2c08b471100d0"
+        },
+        {
+          "path": "packages/dog_training_deploy/tests/test_hf_policy_scripts.py",
+          "git_mode": "100644",
+          "git_object": "9f812c95e8f7555d860e635d4474034646082d1e",
+          "bytes": 384,
+          "sha256": "5577164989120005b49db05cd971029dd2fce1b95f2fd8cfcd7def0b3ffc7ce9"
+        },
+        {
+          "path": "packages/dog_training_deploy/tests/test_marking_runtime.py",
+          "git_mode": "100644",
+          "git_object": "278ec4ca3acfeef371c9bd6aba20b5edc60f794a",
+          "bytes": 5034,
+          "sha256": "cf9c1b4f9c5b4b7be4d9da8aeabe07b34e517f4e329b464014afb82f42332368"
+        },
+        {
+          "path": "packages/dog_training_deploy/tests/test_marking_stream.py",
+          "git_mode": "100644",
+          "git_object": "a92deefbf0876766b984b545e71256d008d10752",
+          "bytes": 5178,
+          "sha256": "f6b4c0e118e517c14478f34bc789fbc4657998675a4b496d6d628961782b3b6d"
+        },
+        {
+          "path": "packages/dog_training_deploy/tests/test_marking_supervisor.py",
+          "git_mode": "100644",
+          "git_object": "fed962928eee78467076f0886fe96e7a24b4c928",
+          "bytes": 5120,
+          "sha256": "d1aa77240c594ec34025455d0b85832ba501df1334a475cbabc53f6d26da36f2"
+        },
+        {
+          "path": "packages/dog_training_deploy/tests/test_policy_config.py",
+          "git_mode": "100644",
+          "git_object": "b54ecf6fd02c6b9d79eed7bc871014d106eef26a",
+          "bytes": 1086,
+          "sha256": "6a46ee3d8fbd204fd76a81ef9d194d32fd47df12d4cff185b67243d573be8b63"
+        },
+        {
+          "path": "packages/dog_training_deploy/tests/test_policy_config_resolution.py",
+          "git_mode": "100644",
+          "git_object": "3f01818fc8a00be599f282b2eafd1b210a74afbe",
+          "bytes": 849,
+          "sha256": "c14abceb272f7b99d832c0916fc23f96fe9fff8f4497474ed6e3425b658fc2aa"
+        },
+        {
+          "path": "packages/dog_training_deploy/tests/test_policy_registry.py",
+          "git_mode": "100644",
+          "git_object": "04f214b66b16ee8aa0f5dcd890ca289f90ab1ac8",
+          "bytes": 925,
+          "sha256": "76986adce7aa974cd25fd272bad0e9207f54631c5b4f532600be0877e008e608"
+        },
+        {
+          "path": "packages/dog_training_deploy/tests/test_v6_observation_builder.py",
+          "git_mode": "100644",
+          "git_object": "e2902a78b0e96c602a7a20116a79b164238ff784",
+          "bytes": 1053,
+          "sha256": "0cf322d1aa0e96c493a27abec9f71b8ac9c32e457b379c789d21f13caba4ed28"
+        },
+        {
+          "path": "pyproject.toml",
+          "git_mode": "100644",
+          "git_object": "30876467b4c8649be3b2ee12e85c151bcd163ca1",
+          "bytes": 1013,
+          "sha256": "acb9c218107cd7328744d2d7a48318cbb4ddd1f5767d80befec8665dcc30ddb0"
+        },
+        {
+          "path": "scripts/export_posture_torchscript.py",
+          "git_mode": "100644",
+          "git_object": "f881439e06344241df6c34b0154d4424cc7938cb",
+          "bytes": 5142,
+          "sha256": "2e7742d8a560ff03b38aad2d51ea7a1421a4f0fbbcbd9d5644034d773f0ece2e"
+        },
+        {
+          "path": "scripts/pull_policy_bundle_from_hf.py",
+          "git_mode": "100644",
+          "git_object": "03861b668e9f4406224a5cba8614fa478245e098",
+          "bytes": 1709,
+          "sha256": "1a1087982fc6f74dcd700f10694445ad78396fef22b4ef9190f031f21a23a7a8"
+        },
+        {
+          "path": "scripts/push_policy_bundle_to_hf.py",
+          "git_mode": "100644",
+          "git_object": "34966ab9c2c7ac754b10e9c3cd3e0d9ee22926ba",
+          "bytes": 1804,
+          "sha256": "61963dfd5c1920132b5a91617bf67997c7945acff34d6785835ea86f4b94c9d2"
+        },
+        {
+          "path": "scripts/setup_cyclonedds.sh",
+          "git_mode": "100755",
+          "git_object": "b48144fa9e3d2251541a0ab4e47f7a87adfb1331",
+          "bytes": 1293,
+          "sha256": "4403368b65b428845bdec663664f71d9edeb186236e1d254d15e32738bb15f87"
+        },
+        {
+          "path": "src/dog_training_workspace/__init__.py",
+          "git_mode": "100644",
+          "git_object": "fa293269acecd945eac8fe3e8aa42eda3129895e",
+          "bytes": 64,
+          "sha256": "9e6ef2d2f25ae263a654e37602255491ee8bdc2e5fd042db89998e901ba020be"
+        },
+        {
+          "path": "uv.lock",
+          "git_mode": "100644",
+          "git_object": "1217ce6433bcd8ed231768d33ed492f318b3ca1d",
+          "bytes": 84447,
+          "sha256": "fdb2639a90254ef73c01e2ee349c08b8eeb98fdfa853e98e3ebc7226b716c3ce"
+        }
+      ]
+    },
+    {
+      "path": "robot_animator",
+      "head": "431f74d9079d89beab21a592c748345afc0b74bb",
+      "branch": "tony/first_pass_attempt_1",
+      "status": "",
+      "upstream_pins": [],
+      "selected_lock_entries": [
+        {
+          "name": "mujoco",
+          "version": "3.13.0",
+          "source": {
+            "registry": "https://pypi.org/simple"
+          }
+        },
+        {
+          "name": "numpy",
+          "version": "2.5.3",
+          "source": {
+            "registry": "https://pypi.org/simple"
+          }
+        },
+        {
+          "name": "scipy",
+          "version": "1.18.1",
+          "source": {
+            "registry": "https://pypi.org/simple"
+          }
+        },
+        {
+          "name": "viser",
+          "version": "1.1.0",
+          "source": {
+            "registry": "https://pypi.org/simple"
+          }
+        }
+      ],
+      "tracked_entries": [
+        {
+          "path": ".gitignore",
+          "git_mode": "100644",
+          "git_object": "a03d161a37a184205d49c17aa1c0c12ca3230c24",
+          "bytes": 113,
+          "sha256": "65d883ea257e8a4581b216f8d7144f0fdbe134a7c5e38da67f3fc71e091726df"
+        },
+        {
+          "path": ".python-version",
+          "git_mode": "100644",
+          "git_object": "e4fba2183587225f216eeada4c78dfab6b2e65f5",
+          "bytes": 5,
+          "sha256": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d"
+        },
+        {
+          "path": "AGENTS.md",
+          "git_mode": "100644",
+          "git_object": "c5888a6eb673e85b5c0e6b5bc36c43344afac8f4",
+          "bytes": 5189,
+          "sha256": "33628b55f50115335eafae212081ef623e9f634d5cf1e2b3096d45aa49f683b2"
+        },
+        {
+          "path": "README.md",
+          "git_mode": "100644",
+          "git_object": "782143bc42150fee0b4691d48d50a2d3a50c6e6b",
+          "bytes": 1820,
+          "sha256": "50e6aba438f1112d16ef27b6b3c0b6abe7782234cf59db065cca0328f64d7d9a"
+        },
+        {
+          "path": "assets/mujoco_xml/unitree_go2/__init__.py",
+          "git_mode": "100644",
+          "git_object": "bc42258c71f01b83bac8b16ab62a8057bfdbb3f2",
+          "bytes": 29,
+          "sha256": "d52bb3e1a2f7acf191ee18c78b421c7a7e8da63379db8224e08900526b8653f5"
+        },
+        {
+          "path": "assets/mujoco_xml/unitree_go2/go2_constants.py",
+          "git_mode": "100644",
+          "git_object": "1f4fdc44eb6cbe2f3d223bae9d0a891317ad5075",
+          "bytes": 3026,
+          "sha256": "c1406f6e469b8b6bb24bb7f9b122612c74cec412a8b9b5d9cddf64e37fb19a0f"
+        },
+        {
+          "path": "assets/mujoco_xml/unitree_go2/xmls/assets/base_0.obj",
+          "git_mode": "100644",
+          "git_object": "f2e688236f56bd2738468a213ea61fd2f69baf0b",
+          "bytes": 1330465,
+          "sha256": "8cdc53719002a5ee737d867904e534a6d6fa930b616bdcc1b3131e577d4e46c0"
+        },
+        {
+          "path": "assets/mujoco_xml/unitree_go2/xmls/assets/base_1.obj",
+          "git_mode": "100644",
+          "git_object": "e9a44eb668902b7f934f8328e4d33c6e38df8db9",
+          "bytes": 811791,
+          "sha256": "39d2f4724ff64dd5a0640c308fd98902a2946660a8d033ec8dbf368fd5af0dd6"
+        },
+        {
+          "path": "assets/mujoco_xml/unitree_go2/xmls/assets/base_2.obj",
+          "git_mode": "100644",
+          "git_object": "bc661591f01c760072cb9f3fb6d80b2545bb1d53",
+          "bytes": 294090,
+          "sha256": "29cae463f95d678e4ede863c36c9b19b0d356b8340412add10670d70bdcc3095"
+        },
+        {
+          "path": "assets/mujoco_xml/unitree_go2/xmls/assets/base_3.obj",
+          "git_mode": "100644",
+          "git_object": "5c98393efeb90c26bef36279e000d738dff8ff9d",
+          "bytes": 379093,
+          "sha256": "f51ba43bf300e68957a0c1aa83eaf3e4926f4ac7e64a0d6c33ae5d21fcbcf5f6"
+        },
+        {
+          "path": "assets/mujoco_xml/unitree_go2/xmls/assets/base_4.obj",
+          "git_mode": "100644",
+          "git_object": "1f45bc4fa84604cd8e69124084805104b96be188",
+          "bytes": 7776234,
+          "sha256": "49ddec0129546e5dd2075d5beacf7f207baa2860aeff7626818e64d2efbf3821"
+        },
+        {
+          "path": "assets/mujoco_xml/unitree_go2/xmls/assets/calf_0.obj",
+          "git_mode": "100644",
+          "git_object": "1d9be4c392ba62a96a07043096d96d0a981fb9e9",
+          "bytes": 877174,
+          "sha256": "4a818cd563c5b7e2a271504442d05fd777d38cbaa028d4a10ad29c9f87bb355e"
+        },
+        {
+          "path": "assets/mujoco_xml/unitree_go2/xmls/assets/calf_1.obj",
+          "git_mode": "100644",
+          "git_object": "01197551ce8ad7d7118590f949897c72a57b0e11",
+          "bytes": 326865,
+          "sha256": "51950c3a153ae3208592df86ea11c9d6756f8f645ebca5caf6910c61aeb03817"
+        },
+        {
+          "path": "assets/mujoco_xml/unitree_go2/xmls/assets/calf_mirror_0.obj",
+          "git_mode": "100644",
+          "git_object": "710bbe9ee5190e182e31730acb0e9ec6ed4c87db",
+          "bytes": 876538,
+          "sha256": "6dc0406207a1c08a5953fd5962aca1a270fd06593d30d100205e05c1b32d4af2"
+        },
+        {
+          "path": "assets/mujoco_xml/unitree_go2/xmls/assets/calf_mirror_1.obj",
+          "git_mode": "100644",
+          "git_object": "6b27378a4e44d27bf974ec7ba311f5725c4dc2da",
+          "bytes": 327261,
+          "sha256": "f84f5af90b914633165beb3a5493ee499169144c5797dcf04c6eb5842f74b31a"
+        },
+        {
+          "path": "assets/mujoco_xml/unitree_go2/xmls/assets/foot.obj",
+          "git_mode": "100644",
+          "git_object": "edc559eeb5b385e3df55573074e35ce1ef227a46",
+          "bytes": 1144729,
+          "sha256": "df9e78a7c0110d02557439010f2a5f11f0ec4fd907b32704145dbd6aa7affc0b"
+        },
+        {
+          "path": "assets/mujoco_xml/unitree_go2/xmls/assets/hip_0.obj",
+          "git_mode": "100644",
+          "git_object": "551f12437a92cf72206aa56dca412c88220b6c4a",
+          "bytes": 2863864,
+          "sha256": "cc29932ab4d251ce3f72389ec4c1f757e44eee138b87e772b648c2bc76b506cd"
+        },
+        {
+          "path": "assets/mujoco_xml/unitree_go2/xmls/assets/hip_1.obj",
+          "git_mode": "100644",
+          "git_object": "ed2bebfc4c2febfef45a1c67c40397964a6df6e4",
+          "bytes": 2767918,
+          "sha256": "3fd5bd9b2ef6abe622c0739d3c67eaa1679b19b47132951972c4892a779ea7cf"
+        },
+        {
+          "path": "assets/mujoco_xml/unitree_go2/xmls/assets/thigh_0.obj",
+          "git_mode": "100644",
+          "git_object": "0b99756ffd7d3391abeff66fc510a1ae7c5a4c8b",
+          "bytes": 2841868,
+          "sha256": "bb3edfe6a7b04f4f4dff1ce7b05d426ddce941e276cc6372fb542055893c71ec"
+        },
+        {
+          "path": "assets/mujoco_xml/unitree_go2/xmls/assets/thigh_1.obj",
+          "git_mode": "100644",
+          "git_object": "5005be1de988534d0f4b94ec51eaf1ff41ba7970",
+          "bytes": 1491320,
+          "sha256": "3a631822f9f7d2114b1b79dcdff5abf95103630abb7d91d1f3b8b18117132ed2"
+        },
+        {
+          "path": "assets/mujoco_xml/unitree_go2/xmls/assets/thigh_mirror_0.obj",
+          "git_mode": "100644",
+          "git_object": "7c2fd2ce44ed9e4f1d550ca1847c7c9e58f91be1",
+          "bytes": 2817674,
+          "sha256": "07abaedce761f1dd48647384ac14ba1959276bc78d5a2a62051e8f1c6093933b"
+        },
+        {
+          "path": "assets/mujoco_xml/unitree_go2/xmls/assets/thigh_mirror_1.obj",
+          "git_mode": "100644",
+          "git_object": "fb7e0b4963b9889fe6b1127bbca03844163b1bc7",
+          "bytes": 1482261,
+          "sha256": "db984a3e983eabbc9b38183427cca9ab0bb3bdb049f9eab030e06edda36579d6"
+        },
+        {
+          "path": "assets/mujoco_xml/unitree_go2/xmls/go2.xml",
+          "git_mode": "100644",
+          "git_object": "40d6b2ad49e056c3484ecc9c4f725a0cc2867761",
+          "bytes": 11233,
+          "sha256": "077fc7f70ce2ddcfdab814aa0800efa2c974db6c98594b2f7663f779509fb912"
+        },
+        {
+          "path": "docs/README.md",
+          "git_mode": "100644",
+          "git_object": "abf3c5ff1cd83b97a81a1e5ee0cf7a734173da30",
+          "bytes": 3063,
+          "sha256": "f739687dfbd02ec7862ec1adbfefefaa7f8a729c90c0f49172e68889f6b2b431"
+        },
+        {
+          "path": "docs/adr/001-motion-source.md",
+          "git_mode": "100644",
+          "git_object": "1f0a920bdf35c1bd6eb84e4396a8c548cce18a11",
+          "bytes": 1025,
+          "sha256": "d1090aec0296fe240918c7989c45dead79d56179bad504d7e65b39dcc95c0608"
+        },
+        {
+          "path": "docs/adr/002-contacts.md",
+          "git_mode": "100644",
+          "git_object": "1c8cd1135afb7cf52d2a2bdd7dd4e4bfbec59629",
+          "bytes": 1153,
+          "sha256": "c3632243222769d0cca4229b791c4848584487f60f5c60fae18e05e37d4c385f"
+        },
+        {
+          "path": "docs/adr/003-ui-and-stack.md",
+          "git_mode": "100644",
+          "git_object": "3a8d468e84a3dec8cdaac31b795b517d70ccc50f",
+          "bytes": 3342,
+          "sha256": "1925e288c60322edaba693c5f9b14e2d309d3abdcec0ec4a4d1ea8f7e0708b84"
+        },
+        {
+          "path": "docs/adr/004-quick-iteration.md",
+          "git_mode": "100644",
+          "git_object": "d96b11919b2e4855104e5e6c29b3735808aa8932",
+          "bytes": 2431,
+          "sha256": "44395455548fb41601a0af9e7e6a4140b9d1ed988930038c50914b34d728e589"
+        },
+        {
+          "path": "docs/adr/README.md",
+          "git_mode": "100644",
+          "git_object": "678a0a3a27972954320740fc8c6158f941b223b5",
+          "bytes": 782,
+          "sha256": "ed397e8498858cfacaff7c590dfdee6ab8c68204ba52857be6113243858a7c08"
+        },
+        {
+          "path": "docs/agents/delegation.md",
+          "git_mode": "100644",
+          "git_object": "bd5f3a0b4858f53a4e1d2f5fad4dc12df78aa31a",
+          "bytes": 5442,
+          "sha256": "f25fcf475c41d2937e6adbe4b9ca8a549cef23a7629361fef6b7ff82e914ec11"
+        },
+        {
+          "path": "docs/agents/tasks.md",
+          "git_mode": "100644",
+          "git_object": "4940ef515696de839b129ca2abaa783c033152ac",
+          "bytes": 31609,
+          "sha256": "1a630f7b01dec029ed164de01457cdd08780a80569ee2f5a6478d966fd81f80a"
+        },
+        {
+          "path": "docs/architecture.md",
+          "git_mode": "100644",
+          "git_object": "0e0b20b8b8ef7751e25a2da6f91b96d88df63fbe",
+          "bytes": 5476,
+          "sha256": "a5d077840b825b93a4d6a7385d3f4c189e09206775bbe58df4097781376baa2b"
+        },
+        {
+          "path": "docs/archive/20260910-mvp-validation/README.md",
+          "git_mode": "100644",
+          "git_object": "ba43a9ceccff139b94488c8a60243d6bca8f0267",
+          "bytes": 1491,
+          "sha256": "9ca8f432153a16063dd59bbc05edfaef1de57decf3691b1f4e4b7d235557e99c"
+        },
+        {
+          "path": "docs/archive/20260910-mvp-validation/cleanup-validation.md",
+          "git_mode": "100644",
+          "git_object": "7784fb90c9e0b5d92e820b45c224c656662f19b6",
+          "bytes": 2735,
+          "sha256": "25dc20d7ec4e0b2eaee636be9d264ca7d469c26c18d9e32e59111b8b08628ba7"
+        },
+        {
+          "path": "docs/archive/20260910-mvp-validation/t0-validation.md",
+          "git_mode": "100644",
+          "git_object": "7d8f059975cdb8f882f0857088787e508b8de92a",
+          "bytes": 5138,
+          "sha256": "f3618952da1bfbbe91500bb34a1c44b3ddae5a3d14a855d2e8e2637d164feb22"
+        },
+        {
+          "path": "docs/archive/20260910-mvp-validation/t1-validation.md",
+          "git_mode": "100644",
+          "git_object": "1187da1a8034d856aa2f57f071d0d3dffdef25fb",
+          "bytes": 1598,
+          "sha256": "6ef56b9d229cbe3988352afc7760e712fff0cb559d00d4f84f3dc5d0f3765b38"
+        },
+        {
+          "path": "docs/archive/20260910-mvp-validation/t2-validation.md",
+          "git_mode": "100644",
+          "git_object": "52bcd358a98df5d7d1405a383cd2f69a49b09176",
+          "bytes": 2068,
+          "sha256": "cbe7e5797ca54e84eca4489f2efeba03490202e1cc93ac1ba68cefbf10216a7c"
+        },
+        {
+          "path": "docs/archive/20260910-mvp-validation/t3-validation.md",
+          "git_mode": "100644",
+          "git_object": "81ac882ef1a407413d9813fb31439de5e93e6cd8",
+          "bytes": 1135,
+          "sha256": "b8e12de248b08bc61eb104397bb163f80aae8b2b1fc69b75e3237e8ff62781e9"
+        },
+        {
+          "path": "docs/archive/20260910-mvp-validation/t4-validation.md",
+          "git_mode": "100644",
+          "git_object": "62c26e4d65a1520d71be34989c9fd8b9d5c83459",
+          "bytes": 1576,
+          "sha256": "d3981c8ba98270504a62dca7e055524ba02cb5691b5a6323b093ad002bc5df1e"
+        },
+        {
+          "path": "docs/archive/20260910-mvp-validation/t5-validation.md",
+          "git_mode": "100644",
+          "git_object": "00b4d0ac4a97c2af14f4c5f9c22e68dae5e1c6b1",
+          "bytes": 665,
+          "sha256": "152902d472fab8a7a87487fef65ce34fee5556ba754f487f41a8f2b6c13051a1"
+        },
+        {
+          "path": "docs/archive/20260910-mvp-validation/t6-validation.md",
+          "git_mode": "100644",
+          "git_object": "7e0d67cb729cf8deda089214a27b18c90e848ec8",
+          "bytes": 4886,
+          "sha256": "47c8b125af7cd398afbd20361136dd12f086acf73f1c7975a5946cd35be5986f"
+        },
+        {
+          "path": "docs/archive/20260910-mvp-validation/t7-validation.md",
+          "git_mode": "100644",
+          "git_object": "e9d75b8294d7557e650f8bd76382d0bd48fc3a02",
+          "bytes": 3947,
+          "sha256": "16ac31449e5da39925c8cc9671466818de1fac444e4ce1d94e9c6a28e920c5df"
+        },
+        {
+          "path": "docs/archive/20260910-mvp-validation/t8-validation.md",
+          "git_mode": "100644",
+          "git_object": "c8be2a596a4edc62d16f263431b76b93cc22c90f",
+          "bytes": 2677,
+          "sha256": "27490c8a91189e3fcdc6577a457808be3d48e076ead55814ac94557e52068957"
+        },
+        {
+          "path": "docs/backlog.md",
+          "git_mode": "100644",
+          "git_object": "77b57e274a8068fb032fbdc130f732fb1ed0df76",
+          "bytes": 3484,
+          "sha256": "ee122ede47c969f92fe665bbf8d914b9c04a937916932ef328f1235b7f240efb"
+        },
+        {
+          "path": "docs/contracts.md",
+          "git_mode": "100644",
+          "git_object": "d395462de197e8f5e8dd91d9012acc190ac8e8e0",
+          "bytes": 14045,
+          "sha256": "31866ef10448217cd9917574082a89c374a18d0817f3e653c34f86b32e5caef5"
+        },
+        {
+          "path": "docs/intent/20260909-Original_User_Intent.md",
+          "git_mode": "100644",
+          "git_object": "97bf32ab33d351337a12ed0b222d9a9ef442cfa2",
+          "bytes": 6219,
+          "sha256": "8d0ec9787de88db19b9b3b889dcb6155b528f453a37e7ba9e2be9cb885aa403f"
+        },
+        {
+          "path": "docs/intent/20260909-Procedural_Animation_Chat.pdf",
+          "git_mode": "100644",
+          "git_object": "4a4f03a52b0a8507831295cb7d1576a1da6e1df1",
+          "bytes": 220722,
+          "sha256": "f44010b4e5878d46ab7fd2a0c089ff8d3e1ac15eec2a0da3c0d7286c63b84c1c"
+        },
+        {
+          "path": "docs/intent/20260909-User_Interviews.md",
+          "git_mode": "100644",
+          "git_object": "c65a24c3881cee304b310457e0cec8624ede2a74",
+          "bytes": 7447,
+          "sha256": "d61010fd81eb1dd2005e23961433c676e6ca5197a73df3d3610695d3daaaff5c"
+        },
+        {
+          "path": "docs/specs/mvp.md",
+          "git_mode": "100644",
+          "git_object": "33a92a53d9dfafb7d9fb0b753fd5c2668ec898d4",
+          "bytes": 13114,
+          "sha256": "4384e6b22dbece12a9025634902c2657e94281f8ed07f2e06d0b61fa612ab399"
+        },
+        {
+          "path": "docs/user/README.md",
+          "git_mode": "100644",
+          "git_object": "5e3cdd9f2f782842cd6606c898c8f4a7b554834f",
+          "bytes": 6261,
+          "sha256": "81a1d26edf87ec5cca20083b7f73ed1687e0f36f9f468365e14d5391e8af57e4"
+        },
+        {
+          "path": "docs/user/external-data-handoff.md",
+          "git_mode": "100644",
+          "git_object": "7a3eeb1b9bd8d92a55cfca69d0980492adb6f76d",
+          "bytes": 6797,
+          "sha256": "9e25c4495d22d3f9888b626e1b11ff30a4bf951ee42c3d9fe65ee2c53129fb98"
+        },
+        {
+          "path": "docs/user/formats.md",
+          "git_mode": "100644",
+          "git_object": "cd57a27f2c562ab0a9de295c111309c607b5dd97",
+          "bytes": 2312,
+          "sha256": "5559b9a877c079c0898c202c836ae35cd49f7c715754c06f46e845ec6faa075f"
+        },
+        {
+          "path": "examples/territory_marking.json",
+          "git_mode": "100644",
+          "git_object": "039e76a3381eda4ce6926ad77143cdce174dcdb4",
+          "bytes": 4459,
+          "sha256": "5cd74da67c04f9caa086103e5c913831f2b2ebfb6bb9f561997252663cba40e5"
+        },
+        {
+          "path": "experiments/README.md",
+          "git_mode": "100644",
+          "git_object": "f96c158d8255ca477b72dc6e48e4168c7fce7389",
+          "bytes": 752,
+          "sha256": "f86306a766872797295ac2d186ad0c29f4ac8b9e91c8a77ff1c5ee2b6b6011ce"
+        },
+        {
+          "path": "pyproject.toml",
+          "git_mode": "100644",
+          "git_object": "6ee0100afb7809bd263a438d235137023219847a",
+          "bytes": 554,
+          "sha256": "4e85deae092183030f8bdb069c2ae93799cde330f7b2690b3be20e33fdaf761a"
+        },
+        {
+          "path": "src/robot_animator/__init__.py",
+          "git_mode": "100644",
+          "git_object": "d16956a9b99ddb6c7e52f0192a28186bc6e43821",
+          "bytes": 650,
+          "sha256": "0ba0cd5241f6b1e6c61489d974aef5c82a73e648bbfd19231046627d43d32318"
+        },
+        {
+          "path": "src/robot_animator/app.py",
+          "git_mode": "100644",
+          "git_object": "96cc9b21ae6a613191c51a00491e8dd8c359c439",
+          "bytes": 21822,
+          "sha256": "843749f108208b1c0f31bdef6ab966a4b9556c51484470dd750bc443441617e2"
+        },
+        {
+          "path": "src/robot_animator/headless.py",
+          "git_mode": "100644",
+          "git_object": "72710f7e12c9d087998e202cd35a9d2d77bd7250",
+          "bytes": 2477,
+          "sha256": "ebbfa813c7333dc804a8b218cbdaed3ce433e941960a757f0d2f86a3bda5d05f"
+        },
+        {
+          "path": "src/robot_animator/ik.py",
+          "git_mode": "100644",
+          "git_object": "de8055751b3a31eccb452f141cac6d702fb2bef3",
+          "bytes": 11463,
+          "sha256": "26983aef148a23cce108162e38ed988d6501dfc71abc30cc32ef6321cc9e329d"
+        },
+        {
+          "path": "src/robot_animator/motion.py",
+          "git_mode": "100644",
+          "git_object": "6b8fc53ad9b1ed4e6208535c6f4a61d6e6473abd",
+          "bytes": 13339,
+          "sha256": "d8630637c4c1e20bbb81149870eb49b387dd639767b5a176d72d63d2cbea6a37"
+        },
+        {
+          "path": "src/robot_animator/robot.py",
+          "git_mode": "100644",
+          "git_object": "8ecfba9ae518215b80427ab2c20039d93b853f64",
+          "bytes": 6576,
+          "sha256": "c887210f42ef681810061103f8193d0c9b286773a5ffee62fbb1744155b20d08"
+        },
+        {
+          "path": "src/robot_animator/scene.py",
+          "git_mode": "100644",
+          "git_object": "ff873f829ccccbc28f8a2868621b46b0bbe6248f",
+          "bytes": 6112,
+          "sha256": "e0dccc8d1f8d41d5f6ce512e8178d8311a321c6f14cf3202670c7fac4a716a95"
+        },
+        {
+          "path": "src/robot_animator/serialization.py",
+          "git_mode": "100644",
+          "git_object": "46db59e6ae105376c2e3f9377fac229e5ecbf76b",
+          "bytes": 10576,
+          "sha256": "d64c44e1867398a94933f6e7a50aba76396cdde7ae77962696f703aa8510d03c"
+        },
+        {
+          "path": "src/robot_animator/session.py",
+          "git_mode": "100644",
+          "git_object": "f24fd1f9138fdcb8952312c65e0df690b86434f1",
+          "bytes": 22181,
+          "sha256": "1f2882a10c8660c1220ec071d480e036b9294741a5e7e5d361301244114ac43d"
+        },
+        {
+          "path": "src/robot_animator/settings.py",
+          "git_mode": "100644",
+          "git_object": "20cbcab658ece20d3903c396f8f725e82b7a4835",
+          "bytes": 790,
+          "sha256": "f7ca6fbbf0f15ececefcc3db9be968915e24d241b22ce24333c5aab08c86ca7c"
+        },
+        {
+          "path": "src/robot_animator/trajectory.py",
+          "git_mode": "100644",
+          "git_object": "a594b20eb15fc257196a9fbb4fd80b90f4ab71af",
+          "bytes": 8418,
+          "sha256": "a7863f3c99f5eddd5102194dbaf3216c1bc18730595750452e6fab36340b1d20"
+        },
+        {
+          "path": "src/robot_animator/ui.py",
+          "git_mode": "100644",
+          "git_object": "a53ddb6af214bba9fcbdb564f025dc99832e72ac",
+          "bytes": 24665,
+          "sha256": "5b84b20facb4c0e3e5a41cbe8096b8f03b7cb8400dd8c98e087544a727046688"
+        },
+        {
+          "path": "tests/__init__.py",
+          "git_mode": "100644",
+          "git_object": "72aea6c86a7387d7dce1828c6b5dabb493fb7f60",
+          "bytes": 55,
+          "sha256": "7e95be94958d498c6c212f8ce6d3065f1e7825516080d05597594b3de30c9619"
+        },
+        {
+          "path": "tests/fixtures.py",
+          "git_mode": "100644",
+          "git_object": "6ed705aa181a29b1d00ab8242dda33f4645e3167",
+          "bytes": 2201,
+          "sha256": "871f8d0ace3aca2eb9fbc992fa9dc8baf0d34a6b91627a0e1c10531b32af8d2a"
+        },
+        {
+          "path": "tests/test_app.py",
+          "git_mode": "100644",
+          "git_object": "98563381bb5df44d881c65eaa269d15ab7932606",
+          "bytes": 8742,
+          "sha256": "e01676684bd5ec4cc00dedff1d43ddabff39d60f959ace2deb16462c3a6dc75f"
+        },
+        {
+          "path": "tests/test_cleanup.py",
+          "git_mode": "100644",
+          "git_object": "773418d0f7eb42993f77e2c2d42ee7b6e8efa699",
+          "bytes": 5694,
+          "sha256": "950f72cc07451a3a8b2178fcfdab822042efb15c20888b9dfdf61d4bd7039afc"
+        },
+        {
+          "path": "tests/test_demo.py",
+          "git_mode": "100644",
+          "git_object": "a575148d81457e6c541fdc842a8c49bdc323cee9",
+          "bytes": 3450,
+          "sha256": "e9d04d485b66dcda51c3bf835610ad19385d269c7ac6b657d660134c8669237b"
+        },
+        {
+          "path": "tests/test_motion.py",
+          "git_mode": "100644",
+          "git_object": "c2a29bb4f2116bc76c03830e17c28ea67ca99812",
+          "bytes": 6091,
+          "sha256": "0a2b3a7279da9259ff22c3b5e8776c5a6084bc836f05854903d29ec658809c63"
+        },
+        {
+          "path": "tests/test_robot_ik.py",
+          "git_mode": "100644",
+          "git_object": "84fc0cbb3e5afbdda0b6f984da0717b590300d87",
+          "bytes": 7876,
+          "sha256": "2ca686b43968a9cc555fe0c7db8b358eecf16235dbf4b19e8c7d6160436841aa"
+        },
+        {
+          "path": "tests/test_serialization.py",
+          "git_mode": "100644",
+          "git_object": "06c8b509fb1383ff035dcee4b51625c89fe050e9",
+          "bytes": 9495,
+          "sha256": "32b3d9689c42c4944b890af6eaf4ecd47922546dedefe1ded06fa9b9c9cbfaf5"
+        },
+        {
+          "path": "tests/test_session.py",
+          "git_mode": "100644",
+          "git_object": "e0f7edf3529c7e067f3f50a2645e019ec173deba",
+          "bytes": 9054,
+          "sha256": "0c593a7279bd81587504568f05df8f0a97100c93adcb416181037cc622b11819"
+        },
+        {
+          "path": "tests/test_trajectory.py",
+          "git_mode": "100644",
+          "git_object": "365858e3a1a1297e3773f41acdc3e79605fcdd06",
+          "bytes": 12814,
+          "sha256": "4d39fde250bbe8ca0f0cb98449bdb75739522d0f1ad1f1cfe3213242bb2686d6"
+        },
+        {
+          "path": "uv.lock",
+          "git_mode": "100644",
+          "git_object": "e88a2e1d16ba4b6cd9275855a682403f42375b6b",
+          "bytes": 178638,
+          "sha256": "d84f75ab440cd8d3577b28d3cefaf7c7c2649e7725c4f94d535e83df8558f098"
+        }
+      ]
+    }
+  ],
+  "coordination_documents": [
+    {
+      "path": "go2-marking-demo/README.md",
+      "sha256": "3ce385c68ef78292cfa2a094ffa2a36fb11219743f6b9cb727ff3f0b78ef7e97"
+    },
+    {
+      "path": "go2-marking-demo/AGENTS.md",
+      "sha256": "8e583aa88e0f6960ad9729aaa02dae5d5a4dcd09eeeb4fef2d44a4b46a569b70"
+    },
+    {
+      "path": "go2-marking-demo/docs/agents/implementation-handoff.md",
+      "sha256": "808b90c7376e41beda51b82b69edcdf7b76692df146276fc9a13a568bf2015f2"
+    },
+    {
+      "path": "go2-marking-demo/docs/agents/pretraining-validation.md",
+      "sha256": "10b5ffae3b089c6308971ab09613cda56e5a8ac3a2b751ca7df887f33350c286"
+    },
+    {
+      "path": "go2-marking-demo/docs/agents/t0-probe.md",
+      "sha256": "de33da02d7f8fab06c7e9679a903f95854579adf594eb6bc44950be7190b67d8"
+    },
+    {
+      "path": "go2-marking-demo/docs/agents/tasks.md",
+      "sha256": "db640b12aacf8e0090e663cf8ef8ca92047517e1e86bfae86884d7e188abdab5"
+    },
+    {
+      "path": "go2-marking-demo/docs/contracts.md",
+      "sha256": "3c052c1bb56595141270b2b705563acbf0fc947d872a089c7147361bd809c297"
+    },
+    {
+      "path": "go2-marking-demo/docs/intent/20260910-interview.md",
+      "sha256": "08a2d2bd99bb8076b9e617b3aafc105448ab7373242a44ff8f08ec8ee2d0cca3"
+    },
+    {
+      "path": "go2-marking-demo/docs/specs/demo.md",
+      "sha256": "bdd5209c4abd1b2c3ee408a7b6963b71f905c92470bfd2788082455f490e76fe"
+    }
+  ],
+  "comparisons": {
+    "hf_pull_scripts_identical": true,
+    "hf_push_scripts_identical": true,
+    "robot_asset_files": [
+      {
+        "path": "__init__.py",
+        "identical": false
+      },
+      {
+        "path": "go2_constants.py",
+        "identical": false
+      },
+      {
+        "path": "xmls/assets/base_0.obj",
+        "identical": true
+      },
+      {
+        "path": "xmls/assets/base_1.obj",
+        "identical": true
+      },
+      {
+        "path": "xmls/assets/base_2.obj",
+        "identical": true
+      },
+      {
+        "path": "xmls/assets/base_3.obj",
+        "identical": true
+      },
+      {
+        "path": "xmls/assets/base_4.obj",
+        "identical": true
+      },
+      {
+        "path": "xmls/assets/calf_0.obj",
+        "identical": true
+      },
+      {
+        "path": "xmls/assets/calf_1.obj",
+        "identical": true
+      },
+      {
+        "path": "xmls/assets/calf_mirror_0.obj",
+        "identical": true
+      },
+      {
+        "path": "xmls/assets/calf_mirror_1.obj",
+        "identical": true
+      },
+      {
+        "path": "xmls/assets/foot.obj",
+        "identical": true
+      },
+      {
+        "path": "xmls/assets/hip_0.obj",
+        "identical": true
+      },
+      {
+        "path": "xmls/assets/hip_1.obj",
+        "identical": true
+      },
+      {
+        "path": "xmls/assets/thigh_0.obj",
+        "identical": true
+      },
+      {
+        "path": "xmls/assets/thigh_1.obj",
+        "identical": true
+      },
+      {
+        "path": "xmls/assets/thigh_mirror_0.obj",
+        "identical": true
+      },
+      {
+        "path": "xmls/assets/thigh_mirror_1.obj",
+        "identical": true
+      },
+      {
+        "path": "xmls/go2.xml",
+        "identical": true
+      }
+    ]
+  }
+}

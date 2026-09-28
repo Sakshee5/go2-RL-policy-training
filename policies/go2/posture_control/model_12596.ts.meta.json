@@ -1,0 +1,31 @@
+{
+  "format": "torchscript",
+  "source_checkpoint": "/home/afortunato/projects/dog_training/checkpoints/posture_control/model_12596.pt",
+  "obs_dim": 50,
+  "action_dim": 12,
+  "hidden_dims": [
+    512,
+    256,
+    128
+  ],
+  "activation": "elu",
+  "obs_normalization": true,
+  "normalizer_eps": 0.01,
+  "default_joint_pos": [
+    -0.1,
+    0.9,
+    -1.8,
+    0.1,
+    0.9,
+    -1.8,
+    -0.1,
+    0.9,
+    -1.8,
+    0.1,
+    0.9,
+    -1.8
+  ],
+  "action_scale": 0.25,
+  "source_iter": 12596,
+  "rationale": "TorchScript keeps deploy on the existing PyTorch stack with no onnxruntime dependency. Revisit ONNX for C++/Unitree hardware."
+}

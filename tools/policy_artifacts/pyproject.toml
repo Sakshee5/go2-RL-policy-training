@@ -1,0 +1,8 @@
+[project]
+name = "go2-policy-artifact-tools"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["huggingface-hub==1.31.0"]
+
+[tool.uv]
+package = false

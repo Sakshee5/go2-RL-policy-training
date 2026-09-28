@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+export UV_CACHE_DIR="${UV_CACHE_DIR:-$ROOT/outputs/uv-cache}"
+component="${1:-all}"
+case "$component" in train|deploy|animate|artifacts|all) ;; *) echo 'Usage: scripts/bootstrap.sh {train|deploy|animate|artifacts|all}' >&2; exit 2;; esac
+if [[ "$component" == train || "$component" == all ]]; then
+  git submodule update --init --recursive third_party/mjlab
+  extra="${GO2_TRAIN_EXTRA:-cpu}"
+  [[ "$extra" == cpu || "$extra" == cu128 ]] || { echo 'GO2_TRAIN_EXTRA must be cpu or cu128' >&2; exit 2; }
+  if [[ "$extra" == cu128 ]]; then export UV_PROJECT_ENVIRONMENT="$ROOT/simulation/go2/mjlab/.venv-cu128"; fi
+  uv sync --locked --project simulation/go2/mjlab --extra "$extra" --python 3.12
+  unset UV_PROJECT_ENVIRONMENT
+fi
+if [[ "$component" == deploy || "$component" == all ]]; then
+  git submodule update --init --recursive third_party/unitree_sdk2_python third_party/unitree_mujoco
+  "$ROOT/scripts/setup_cyclonedds.sh"
+  export CYCLONEDDS_HOME="$ROOT/third_party/cyclonedds/install"
+  uv sync --locked --project robots/go2/runtime --python 3.12
+fi
+if [[ "$component" == animate || "$component" == all ]]; then
+  uv sync --locked --project tools/robot_animator --python 3.12
+fi
+if [[ "$component" == artifacts || "$component" == all ]]; then
+  uv sync --locked --project tools/policy_artifacts --python 3.12
+fi
