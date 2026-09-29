@@ -1,6 +1,6 @@
 # Installed-environment pipeline checks
 
-After setting up all three environments, run from the repository root:
+After setting up the training and deployment environments, run from the repository root:
 
 ```sh
 python3 -m unittest discover -s tests/integration -v
@@ -23,13 +23,10 @@ Coverage:
   phase, previous action, clipping, and reset.
 - Load and infer with both shipped policy bundles on CPU, with synthetic input and
   no DDS initialization or SDK imports.
-- Resolve shared motion data and load the packaged Go2 XML and its meshes through
-  MuJoCo in all three environments, independently of the working directory.
 
-These are offline interface and packaging smoke checks, not behavioral or hardware
+These are offline policy interface checks, not behavioral or hardware
 validation. They do not train, contact services, publish commands, or prove that a
-policy will remain stable in simulation or on a robot. Asset checks cover the
-installed environments; wheel archive contents require a separate wheel build.
+policy will remain stable in simulation or on a robot.
 
 ## Explicit DDS loopback
 

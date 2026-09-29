@@ -1,6 +1,4 @@
-# External Go2 motion-data handoff
-
-Contract snapshot: 2026-09-10, format version 1.
+# Motion format v1
 
 This note accompanies a Go2 editable JSON clip and/or its generated NumPy
 `.npz` file. It is sufficient to consume the data without this repository. All
@@ -116,3 +114,9 @@ to your simulator explicitly. If resampling or deriving velocities for training,
 use actual timestamps and quaternion-aware rotations; do not linearly blend contact
 flags or extend a key-only pin into an interval. Keep the original NPZ as the
 reference when evaluating any resampling approximation.
+
+## Serialization API
+
+`robot_types.serialization.load_clip(path, robot)` validates JSON against the supplied robot names and limits. `save_clip(clip, path, robot)` validates and writes source values without normalizing or solving; unknown JSON fields are ignored on load.
+
+`export_npz(trajectory, path)` validates and writes the supplied dense trajectory without regeneration. It checks array dimensions, finite values, timestamps, quaternion normalization, names, metadata, plane values, and canonical Go2 joint bounds. It does not save transient editor targets, IK scope, or solver state.

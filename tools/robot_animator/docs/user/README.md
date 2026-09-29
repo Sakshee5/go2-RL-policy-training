@@ -4,7 +4,7 @@ This local Linux prototype authors sparse Go2 poses and generates kinematic refe
 
 ## Start
 
-From the repository root:
+From `tools/robot_animator/`:
 
 ```sh
 uv sync --locked --python 3.12
@@ -60,8 +60,6 @@ mkdir -p outputs
 uv run robot-animator-export examples/territory_marking.json outputs/territory_marking.npz
 ```
 
-JSON stores poses, grounded intent, per-key pin anchors, timing, transitions, and the fixed floor. NPZ stores dense achieved poses and ground/pin diagnostics; see [file formats](formats.md). Generated personal files may go in ignored `outputs/`.
+JSON stores poses, grounded intent, per-key pin anchors, timing, transitions, and the fixed floor. NPZ stores dense achieved poses and ground/pin diagnostics; see [motion format](../../../../docs/contracts/motion-v1.md). Generated personal files may go in ignored `outputs/`.
 
-Personal authored animations live in ignored `artifacts/`; the included demo stays in `examples/`. Send the [external data handoff](external-data-handoff.md) alongside JSON/NPZ files for downstream training or playback agents.
-
-Validation used software WebGL, which can be slow; a Linux browser may use hardware acceleration. Viser text inputs have visible labels but omit accessible textbox names in this version. Generation remains synchronous when explicitly requested.
+Personal authored animations live in ignored `artifacts/`; the included demo stays in `examples/`. Send the [motion format](../../../../docs/contracts/motion-v1.md) alongside JSON/NPZ files for downstream training or playback agents.

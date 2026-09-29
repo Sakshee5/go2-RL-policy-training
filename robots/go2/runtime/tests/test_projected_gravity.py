@@ -18,6 +18,7 @@ from dog_training_deploy.go2.posture_runtime import projected_gravity_from_imu
 ])
 def test_projected_gravity_matches_transposed_rotation_matrix(axis, angle):
     # Standard active rotation matrices, independently of the quaternion helper.
+    """Check known physical rotations independently; a gravity sign or quaternion convention error corrupts every policy observation."""
     cosine, sine = math.cos(angle), math.sin(angle)
     if axis == (1, 0, 0):
         rotation = torch.tensor([[1, 0, 0], [0, cosine, -sine], [0, sine, cosine]])

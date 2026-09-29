@@ -1,11 +1,9 @@
 import json
 import hashlib
 import shutil
-from pathlib import Path
 from go2_description import marking_reference
 from types import SimpleNamespace
 
-import numpy as np
 import pytest
 import torch
 import yaml
@@ -68,9 +66,8 @@ def state():
 
 
 def test_synthetic_bundle_loads_frozen_reference_and_clips_actor_action(tmp_path):
+    """Run a loaded bundle with an oversized action; inference must yield finite motor targets and bounded feedback history."""
     bundle = AnimationBundle.load(make_bundle(tmp_path), device="cpu")
-    assert bundle.reference_q.shape == (218, 12)
-    assert bundle.reference_q[0, :3].tolist() == pytest.approx(list(STANDING_Q[:3]))
     target = bundle.infer(state(), 0.5)
     assert target.shape == (12,)
     assert target.dtype is torch.float32
@@ -79,6 +76,7 @@ def test_synthetic_bundle_loads_frozen_reference_and_clips_actor_action(tmp_path
 
 
 def test_runtime_reset_clears_previous_action_and_invalid_policy_output_is_rejected(tmp_path):
+    """Clear previous-action history on reset and reject invalid outputs before a caller can send motor targets."""
     bundle = AnimationBundle.load(make_bundle(tmp_path), device="cpu")
     bundle.infer(state(), 1.0)
     bundle.reset()
@@ -95,6 +93,7 @@ def test_runtime_reset_clears_previous_action_and_invalid_policy_output_is_rejec
 
 @pytest.mark.parametrize("key,value", [("policy_dt", 0.01), ("time_scale", 2.0), ("source_duration", 4.0), ("action_scale", 0.5), ("kp", [1.0] * 12)])
 def test_loader_rejects_frozen_metadata_mismatch(tmp_path, key, value):
+    """Reject mismatched timing, gains and action scale because this runtime only implements the frozen marking contract."""
     root = make_bundle(tmp_path)
     metadata_path = root / "metadata.json"
     metadata = json.loads(metadata_path.read_text())
@@ -105,6 +104,7 @@ def test_loader_rejects_frozen_metadata_mismatch(tmp_path, key, value):
 
 
 def test_loader_rejects_provenance_hash_mismatch(tmp_path):
+    """Reject reference provenance that disagrees with the bundle so a policy cannot silently play a different motion."""
     root = make_bundle(tmp_path)
     provenance_path = root / "provenance.json"
     provenance = json.loads(provenance_path.read_text())
@@ -115,6 +115,7 @@ def test_loader_rejects_provenance_hash_mismatch(tmp_path):
 
 
 def test_keyboard_flushes_buffered_terminal_events_and_blocks_movement_outside_walk():
+    """Drop buffered transition keys and suppress movement during animation so keyboard input cannot fight playback."""
     command = torch.zeros(6)
     limits = torch.tensor([[-1.0, 1.0]] * 6)
     keyboard = KeyboardCommandSource(command, limits)

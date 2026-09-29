@@ -57,6 +57,7 @@ class SerializationContractTests(unittest.TestCase):
         )
 
     def test_json_roundtrip_preserves_source_values_and_does_not_mutate_clip(self) -> None:
+        """Round-trip editable motion values without mutation so saving cannot change the source document."""
         clip = self.source_clip()
         before = copy.deepcopy(clip)
         with tempfile.TemporaryDirectory() as directory:
@@ -83,6 +84,7 @@ class SerializationContractTests(unittest.TestCase):
             np.testing.assert_array_equal(actual.pose.joint_positions, expected.pose.joint_positions)
 
     def test_json_rejects_unsupported_or_malformed_values(self) -> None:
+        """Reject incompatible or malformed source files before invalid poses reach editing or playback."""
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "clip.json"
             save_clip(self.source_clip(), path, self.robot)
@@ -112,6 +114,7 @@ class SerializationContractTests(unittest.TestCase):
                         load_clip(path, self.robot)
 
     def test_npz_contains_explicit_named_arrays_and_exact_values_with_failed_samples(self) -> None:
+        """Export named numeric motion and failure diagnostics so downstream readers need no pickle or hidden state."""
         trajectory = self.dense()
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "dense.npz"
@@ -135,6 +138,7 @@ class SerializationContractTests(unittest.TestCase):
                 self.assertEqual(float(data["ground_plane_offset"]), 0.0)
 
     def test_npz_rejects_malformed_dense_records(self) -> None:
+        """Reject malformed dense motion before writing unusable or out-of-bounds playback data."""
         valid = self.dense()
         cases = {
             "timestamps_shape": dict(timestamps=np.array((0.0, 1.0))),

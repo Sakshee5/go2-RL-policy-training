@@ -26,6 +26,7 @@ class TerritoryMarkingDemoTests(unittest.TestCase):
         cls.robot = load_go2()
 
     def test_demo_is_a_reproducible_headless_territory_marking_reference(self) -> None:
+        """Export the shipped marking example through the CLI so colleagues can reproduce a bounded, contact-valid motion."""
         clip = load_clip(DEMO, self.robot)
         self.assertEqual(len(clip.keyframes), 5)
         times = np.asarray([key.time for key in clip.keyframes], dtype=float)

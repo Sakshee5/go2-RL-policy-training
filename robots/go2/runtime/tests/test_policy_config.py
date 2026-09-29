@@ -6,6 +6,7 @@ from dog_training_deploy.go2.policy_config import load_policy_config
 
 
 def test_policy_config_resolves_a_bundle_local_model_and_known_adapters(tmp_path: Path):
+    """Resolve models relative to their bundle so launching from another working directory loads the intended actor."""
     bundle = tmp_path / "go2-v5"
     bundle.mkdir()
     model = bundle / "model.ts"
@@ -25,6 +26,7 @@ def test_policy_config_resolves_a_bundle_local_model_and_known_adapters(tmp_path
 
 
 def test_policy_config_rejects_unknown_observation_adapter(tmp_path: Path):
+    """Reject unknown adapter identifiers instead of running a model against an unsupported observation contract."""
     config = tmp_path / "policy.yaml"
     config.write_text(
         "model: model.ts\n"

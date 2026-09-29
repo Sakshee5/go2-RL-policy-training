@@ -1,7 +1,7 @@
 # Go2 description
 
-`go2-description` exposes the `go2_description` Python package. It owns one packaged copy of the raw Go2 XML/meshes and the common joint/foot identity and motor mapping. Training and animator consume the same raw assets; each simulator retains its own configuration overlays.
+`go2-description` exposes `go2_description`: packaged raw Go2 XML/meshes, joint/foot identity, and motor mapping. Training and animator share these assets; simulator-specific overlays remain with their consumers. The Unitree deployment simulator retains its model variant pending [physics reconciliation](../../../docs/cleanup-backlog.md).
 
-See [asset provenance](../../../docs/migration/go2-asset-provenance.md). The deployed Unitree simulator's model remains an explicit dependency variant pending [physics baseline reconciliation](../../../docs/cleanup-backlog.md). Shared geometry alone does not guarantee equivalent dynamics.
+Assets originate from [Unitree RL MJLab](https://github.com/unitreerobotics/unitree_rl_mjlab), commit `a3cc612e9a3b13f365608121331e331d9f9dcc48`, path `src/assets/robots/unitree_go2/`, originally copied on 2026-03-24. Preserve upstream notices and consult the upstream asset licensing terms when redistributing; matching asset bytes do not establish additional redistribution rights.
 
-Applications install this package through local uv path dependencies. Checkout reference-data discovery uses the repository marker or `GO2_REPO_ROOT`; geometry remains packaged with the distribution.
+Applications install this package through local uv path dependencies. Geometry is packaged with the distribution; checkout reference-data discovery uses `.go2-monorepo` or `GO2_REPO_ROOT`.

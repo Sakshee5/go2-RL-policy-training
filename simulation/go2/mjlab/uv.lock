@@ -747,7 +747,7 @@ source = { editable = "." }
 dependencies = [
     { name = "go2-description" },
     { name = "mjlab" },
-    { name = "robot-contracts" },
+    { name = "robot-types" },
     { name = "wandb" },
 ]
 
@@ -770,7 +770,7 @@ dev = [
 requires-dist = [
     { name = "go2-description", editable = "../../../robots/go2/description" },
     { name = "mjlab", editable = "../../../third_party/mjlab" },
-    { name = "robot-contracts", editable = "../../../common/contracts" },
+    { name = "robot-types", editable = "../../../common/types" },
     { name = "torch", marker = "sys_platform == 'darwin' and extra == 'cpu'", specifier = "==2.7.1" },
     { name = "torch", marker = "sys_platform == 'darwin' and extra == 'cu128'", specifier = "==2.7.1" },
     { name = "torch", marker = "sys_platform != 'darwin' and extra == 'cpu'", specifier = "==2.7.1", index = "https://download.pytorch.org/whl/cpu", conflict = { package = "go2-rl-skills-v1", extra = "cpu" } },
@@ -2849,9 +2849,9 @@ wheels = [
 ]
 
 [[package]]
-name = "robot-contracts"
+name = "robot-types"
 version = "0.1.0"
-source = { editable = "../../../common/contracts" }
+source = { editable = "../../../common/types" }
 dependencies = [
     { name = "go2-description" },
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12' or (extra == 'extra-16-go2-rl-skills-v1-cpu' and extra == 'extra-16-go2-rl-skills-v1-cu128')" },

@@ -2,7 +2,7 @@
 
 An integrated checkout for Go2 motion authoring, simulation and training, policy export, evaluation, and deployment. First-party code is maintained here; pinned upstream dependencies live in `third_party/`.
 
-This first pass keeps the existing Python imports, policy contracts, and simulator behavior while consolidating shared motion serialization, policy configuration, and robot assets. It includes baseline locomotion, stand-from-scratch, posture/V5, the marking demo, and the animator. V6, ball, and rough-terrain experiments remain in the original repositories.
+Includes baseline locomotion, stand-from-scratch, posture/V5, marking, and the animator. Shared packages provide motion serialization, policy configuration, and robot assets.
 
 ## Start here
 
@@ -29,10 +29,10 @@ Deployment needs the pinned native CycloneDDS installation as well as Python dep
 
 | Location | Responsibility |
 | --- | --- |
-| `common/contracts/` | Shared motion, reference, serialization, and policy configuration contracts |
+| `common/types/` | Shared motion, reference, serialization, and policy configuration contracts |
 | `robots/go2/description/` | Shared raw Go2 XML, meshes, and joint identity |
 | `simulation/go2/mjlab/` | MJLab environments, tasks, training integrations, and tests |
-| `training/recipes/go2/` | Policy exporters and marking pretraining checks |
+| `training/recipes/go2/` | Policy exporters |
 | `evaluation/go2/` | Evaluation, rendering, and teleoperation scripts |
 | `tools/robot_animator/` | Pose authoring, trajectory generation, JSON/NPZ export |
 | `tools/policy_artifacts/` | One copy of the policy bundle download/upload utilities |
@@ -43,10 +43,6 @@ Deployment needs the pinned native CycloneDDS installation as well as Python dep
 | `policies/go2/` | Selected posture and marking model artifacts |
 | `third_party/` | Pinned source dependencies |
 
-Directory names describe ownership; they do not prescribe Python module names. The existing imports `go2_rl_skills_v1`, `dog_training_deploy`, and `robot_animator` remain valid. Shared distributions expose `robot_contracts` and `go2_description`.
+Directory names describe ownership; they do not prescribe Python module names. The existing imports `go2_rl_skills_v1`, `dog_training_deploy`, and `robot_animator` remain valid. Shared distributions expose `robot_types` and `go2_description`.
 
-Read [architecture](docs/architecture.md), [decisions](docs/decisions.md), and the [cleanup backlog](docs/cleanup-backlog.md) before extending the layout. The [initial proposal](docs/monorepo-proposal.md) and [source inventory](docs/source-inventory.json) describe the inspection baseline; the decisions document supersedes their original recommendations about retaining all experiments. Archived marking evidence documents earlier source-worktree runs, not fresh validation of this checkout.
-
-The [first-pass validation report](docs/validation/first-pass.md) records the checks run on this checkout and suggested review steps. One inherited bug was corrected: quaternion-to-gravity conversion in deployment. Simulation and numerical checks pass; the changed observation calculation needs hardware revalidation before treating this as the previously tested robot baseline.
-
-Training and deployment still have different physics configurations. The marking runtime also accepts the specific supported marking bundle, not arbitrary animator exports. Both are explicit follow-up work; see the backlog. This migration does not establish new hardware validation.
+See [architecture](docs/architecture.md) for package boundaries, [integration checks](tests/integration/README.md) for pipeline testing, and the [cleanup backlog](docs/cleanup-backlog.md) for open design work.

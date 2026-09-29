@@ -24,7 +24,7 @@ from .settings import Settings
 
 
 class PoseEditor:
-    """Pose controls over one :class:`EditorSession`, reusable by T7.
+    """Pose controls over one :class:`EditorSession`.
 
     ``on_session_change`` is called exactly once after a UI operation which
     changes session state.  It is intentionally not called while merely
@@ -162,7 +162,7 @@ class PoseEditor:
         self._notify_session_change()
 
     def begin_edit_sample(self, index: int | None = None) -> None:
-        """Start an explicit edit from a cached sample; used by T7 scrubbing."""
+        """Start an explicit edit from a cached playback sample."""
         self.session.begin_edit_sample(index)
         self._reset_transient()
         self._restore_working_pins()
@@ -368,7 +368,7 @@ class PoseEditor:
 
     def render_pose(self, pose: Pose, *, discrepancy_reference: Pose | None = None,
                     pinned: np.ndarray | None = None) -> None:
-        """Render a supplied preview/cache pose; T7 may supply its source reference."""
+        """Render a supplied preview/cache pose and optional source reference."""
         with self.lock:
             discrepancy = ""
             if discrepancy_reference is not None:
@@ -400,7 +400,7 @@ class PoseEditor:
         return None
 
     def refresh(self) -> None:
-        """Synchronize controls and scene after session or T7 state changes."""
+        """Synchronize controls and scene after session or timeline changes."""
         with self.lock:
             pose = self._active_pose()
             grounded = self._display_grounded()

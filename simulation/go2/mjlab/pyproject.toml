@@ -8,7 +8,7 @@ authors = [
 ]
 requires-python = ">=3.11"
 dependencies = [
-    "robot-contracts",
+    "robot-types",
     "go2-description",
     "mjlab",
     # MJLab v1.6.0's RSL-RL writer still uses the pre-0.29 W&B settings API.
@@ -58,7 +58,7 @@ torch = [
 ]
 warp-lang = { index = "nvidia", marker = "sys_platform != 'darwin'" }
 mjlab = { path = "../../../third_party/mjlab", editable = true }
-robot-contracts = { path = "../../../common/contracts", editable = true }
+robot-types = { path = "../../../common/types", editable = true }
 go2-description = { path = "../../../robots/go2/description", editable = true }
 
 [tool.uv]

@@ -13,7 +13,7 @@ CANONICAL_JOINT_NAMES = (
 )
 CANONICAL_FOOT_NAMES = ("FL", "FR", "RL", "RR")
 
-# Fixed from assets/mujoco_xml/unitree_go2/xmls/go2.xml, in the order above.
+# Independent Go2 joint bounds, in the order above.
 JOINT_LIMITS = np.array(
     (
         (-1.0472, 1.0472), (-1.5708, 3.4907), (-2.7227, -0.83776),

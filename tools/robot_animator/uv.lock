@@ -572,7 +572,7 @@ dependencies = [
     { name = "go2-description" },
     { name = "mujoco" },
     { name = "numpy" },
-    { name = "robot-contracts" },
+    { name = "robot-types" },
     { name = "scipy" },
     { name = "viser" },
 ]
@@ -582,15 +582,15 @@ requires-dist = [
     { name = "go2-description", editable = "../../robots/go2/description" },
     { name = "mujoco", specifier = ">=3.13.0" },
     { name = "numpy", specifier = ">=2.5.3" },
-    { name = "robot-contracts", editable = "../../common/contracts" },
+    { name = "robot-types", editable = "../../common/types" },
     { name = "scipy", specifier = ">=1.18.1" },
     { name = "viser", specifier = ">=1.1.0" },
 ]
 
 [[package]]
-name = "robot-contracts"
+name = "robot-types"
 version = "0.1.0"
-source = { editable = "../../common/contracts" }
+source = { editable = "../../common/types" }
 dependencies = [
     { name = "go2-description" },
     { name = "numpy" },

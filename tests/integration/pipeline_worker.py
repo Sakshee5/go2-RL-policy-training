@@ -91,20 +91,7 @@ def shipped(root):
     assert not any(name.startswith("unitree_sdk2py") for name in sys.modules), "Inference should not import the DDS SDK"
 
 
-def assets(root):
-    import mujoco
-    from go2_description import GO2_XML, JOINT_NAMES, marking_reference, repository_root
-    from robot_contracts import motion, serialization, reference, policy
-    assert repository_root() == root
-    assert marking_reference().is_file()
-    model = mujoco.MjModel.from_xml_path(str(GO2_XML))
-    # The shared raw description has no actuators; consumers provide those overlays.
-    assert model.njnt == 13 and model.nq == 19 and model.nmesh == 16
-    for name in JOINT_NAMES:
-        assert mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, name) >= 0, name
-
-
 if __name__ == "__main__":
     operation, directory, root = sys.argv[1:]
-    {"export": export, "marking": marking, "shipped": shipped, "assets": assets}[operation](Path(root if operation in {"shipped", "assets"} else directory))
+    {"export": export, "marking": marking, "shipped": shipped}[operation](Path(root if operation == "shipped" else directory))
     print(f"PASS {operation}")

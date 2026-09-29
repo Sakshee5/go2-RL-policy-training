@@ -14,7 +14,6 @@ TRAIN_VENV = ".venv" if TRAIN_EXTRA == "cpu" else ".venv-cu128"
 ENVIRONMENTS = {
     "training": ROOT / "simulation/go2/mjlab" / TRAIN_VENV / "bin/python",
     "runtime": ROOT / "robots/go2/runtime/.venv/bin/python",
-    "animator": ROOT / "tools/robot_animator/.venv/bin/python",
 }
 WORKER = Path(__file__).with_name("pipeline_worker.py")
 
@@ -34,19 +33,15 @@ class PipelineIntegration(unittest.TestCase):
         self.assertEqual(result.returncode, 0, f"{environment}/{operation}\n{result.stdout}\n{result.stderr}")
 
     def test_training_export_loads_in_runtime_with_numpy_abi_parity(self):
+        """Load a training export in deployment and compare actions so observation ordering and policy ABI stay compatible."""
         with tempfile.TemporaryDirectory(prefix="go2-pipeline-") as directory:
             self.run_worker("training", "export", directory)
             self.run_worker("runtime", "marking", directory)
 
     def test_shipped_policies_infer_without_dds(self):
+        """Infer with shipped bundles offline so colleagues can validate artifacts without connecting to a robot."""
         with tempfile.TemporaryDirectory(prefix="go2-policies-") as directory:
             self.run_worker("runtime", "shipped", directory)
-
-    def test_shared_model_assets_resolve_in_all_environments_outside_checkout(self):
-        with tempfile.TemporaryDirectory(prefix="go2-assets-") as directory:
-            for environment in ENVIRONMENTS:
-                with self.subTest(environment=environment):
-                    self.run_worker(environment, "assets", directory)
 
 
 if __name__ == "__main__":

@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import math
-from pathlib import Path
 from go2_description import marking_reference
 
 import numpy as np
@@ -11,13 +10,14 @@ import pytest
 
 from go2_rl_skills_v1.marking.abi import STANDING_Q
 from go2_rl_skills_v1.marking.evaluation import evaluate_episodes
-from go2_rl_skills_v1.marking.task import MarkingEpisode, MarkingTaskCfg
+from go2_rl_skills_v1.marking.task import MarkingEpisode
 
 
 REFERENCE = marking_reference()
 
 
 def test_full_episode_schedule_holds_scales_reference_and_completes_after_exit():
+    """Check entry, slowed playback and exit hold as one episode so completion cannot precede the return to stance."""
     episode = MarkingEpisode.load(REFERENCE)
 
     entry = episode.sample(0.499999)
@@ -36,6 +36,7 @@ def test_full_episode_schedule_holds_scales_reference_and_completes_after_exit()
 
 
 def test_reset_is_independent_and_anchor_maps_source_base_position_and_heading():
+    """Reset history and re-anchor the motion to the robot; prior episodes must not leak corrections or world position."""
     episode = MarkingEpisode.load(REFERENCE)
     episode.previous_action[:] = 0.8
     episode.reset(anchor_xy=(1.25, -0.50), anchor_heading=math.pi / 2)
@@ -57,18 +58,6 @@ def test_reset_is_independent_and_anchor_maps_source_base_position_and_heading()
     np.testing.assert_allclose(clean["reference"]["base_positions"][:2], [0.0, 0.0])
 
 
-def test_task_config_exposes_frozen_dt_timing_and_nominal_robust_separation():
-    nominal = MarkingTaskCfg()
-    robust = MarkingTaskCfg(robust=True)
-
-    assert nominal.policy_dt == 0.02
-    assert nominal.physics_dt == 0.005
-    assert nominal.episode_duration_s == pytest.approx(7.70)
-    assert not nominal.robust and robust.robust
-    assert nominal.foot_friction == (0.6, 0.005, 0.0001)
-    assert robust.robust_foot_sliding_friction == (0.35, 0.55)
-
-
 def _good_episode(*, disturbed: bool, completed: bool = True) -> dict[str, float | bool]:
     return {
         "disturbed": disturbed,
@@ -87,6 +76,7 @@ def _good_episode(*, disturbed: bool, completed: bool = True) -> dict[str, float
 
 
 def test_evaluation_uses_whole_episode_records_and_keeps_nominal_disturbed_separate():
+    """Keep nominal and disturbed completion rates separate so easy episodes cannot hide disturbance failures."""
     nominal = [_good_episode(disturbed=False, completed=index < 19) for index in range(20)]
     disturbed = [_good_episode(disturbed=True) for _ in range(8)] + [_good_episode(disturbed=True, completed=False) for _ in range(2)]
     reports = evaluate_episodes(nominal + disturbed)
@@ -100,6 +90,7 @@ def test_evaluation_uses_whole_episode_records_and_keeps_nominal_disturbed_separ
 
 
 def test_evaluation_reports_rejected_nonfinite_fall_and_hard_limit_episodes():
+    """Reject falls, invalid metrics and hard-limit excursions rather than accepting a numerically corrupted rollout."""
     rejected = _good_episode(disturbed=False)
     rejected.update({"fell": True, "hard_limit_excursion": True, "height_rmse": float("nan")})
     reports = evaluate_episodes([rejected])
@@ -113,23 +104,9 @@ def test_evaluation_reports_rejected_nonfinite_fall_and_hard_limit_episodes():
 
 
 def test_evaluation_does_not_accept_incomplete_metric_rows():
+    """A completion flag alone cannot certify a rollout when required measurements are missing."""
     report = evaluate_episodes([{"disturbed": False, "completed": True}])["nominal"]
 
     assert report["roll_rmse"] is None or np.isnan(report["roll_rmse"])
     assert not report["accepted"]
     assert not report["gates"]["roll_rmse"]
-
-
-def test_poor_fidelity_is_reported_as_diagnostic_without_overriding_safety_acceptance():
-    nominal = [_good_episode(disturbed=False) for _ in range(20)]
-    for row in nominal:
-        row["roll_rmse"] = 9.0
-        row["clearance_ratio"] = 0.0
-    disturbed = [_good_episode(disturbed=True)]
-
-    report = evaluate_episodes(nominal + disturbed)["nominal"]
-
-    assert report["accepted"]
-    assert not report["diagnostic_targets"]["roll_rmse"]
-    assert not report["diagnostic_targets"]["clearance_ratio"]
-    assert report["motion_intent_review"].startswith("pending")

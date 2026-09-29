@@ -55,7 +55,7 @@ dependencies = [
     { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "pygame" },
     { name = "pyyaml" },
-    { name = "robot-contracts" },
+    { name = "robot-types" },
     { name = "torch", version = "2.7.1", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'darwin'" },
     { name = "torch", version = "2.7.1+cu128", source = { registry = "https://download.pytorch.org/whl/cu128" }, marker = "sys_platform != 'darwin'" },
     { name = "unitree-sdk2py" },
@@ -73,7 +73,7 @@ requires-dist = [
     { name = "numpy" },
     { name = "pygame" },
     { name = "pyyaml" },
-    { name = "robot-contracts", editable = "../../../common/contracts" },
+    { name = "robot-types", editable = "../../../common/types" },
     { name = "torch", marker = "sys_platform != 'darwin'", index = "https://download.pytorch.org/whl/cu128" },
     { name = "torch", marker = "sys_platform == 'darwin'" },
     { name = "unitree-sdk2py", editable = "../../../third_party/unitree_sdk2_python" },
@@ -590,9 +590,9 @@ wheels = [
 ]
 
 [[package]]
-name = "robot-contracts"
+name = "robot-types"
 version = "0.1.0"
-source = { editable = "../../../common/contracts" }
+source = { editable = "../../../common/types" }
 dependencies = [
     { name = "go2-description" },
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },

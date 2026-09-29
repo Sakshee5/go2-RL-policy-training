@@ -67,8 +67,8 @@ class DenseTrajectory:
     """Generated samples and per-sample contact diagnostics.
 
     ``grounded`` is intended contact, while ``contact_satisfied`` reports the
-    achieved height result.  This is an ordinary data record; T3 validates it
-    before writing an NPZ file.
+    achieved height result. Serialization validates the record before writing
+    an NPZ file.
     """
 
     timestamps: ArrayLike

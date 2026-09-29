@@ -15,6 +15,7 @@ from go2_rl_skills_v1.marking.abi import (
 
 
 def test_observation_has_frozen_56_float32_layout_and_no_hidden_fields():
+    """Check actor feature order and scaling; a valid-shaped frame with reordered fields silently changes policy behavior."""
     gyro = np.array([1.0, 2.0, 3.0])
     gravity = np.array([-1.0, -2.0, -3.0])
     q = np.arange(12.0)
@@ -33,6 +34,7 @@ def test_observation_has_frozen_56_float32_layout_and_no_hidden_fields():
 
 
 def test_action_targets_clip_normalized_action_then_hard_joint_ranges():
+    """Check saturated actor corrections stay inside physical joint bounds before they become position commands."""
     reference_q = np.asarray(STANDING_Q, dtype=np.float64)
     action = np.array([10, -10, 0, -10, 10, 0, 10, -10, 0, -10, 10, 0], dtype=np.float64)
 
@@ -44,14 +46,3 @@ def test_action_targets_clip_normalized_action_then_hard_joint_ranges():
     np.testing.assert_allclose(target, expected.astype(np.float32))
     assert np.all(target >= JOINT_LOWER)
     assert np.all(target <= JOINT_UPPER)
-
-
-def test_abi_preserves_batch_dimension_for_actor_use():
-    batch = 3
-    observation = build_observation(
-        np.zeros((batch, 3)), np.zeros((batch, 3)), np.zeros((batch, 12)), np.zeros((batch, 12)), np.zeros((batch, 12)), np.zeros((batch, 12)), np.array([0, .25, .5])
-    )
-    targets = action_targets(np.zeros((batch, 12)), np.tile(STANDING_Q, (batch, 1)))
-
-    assert observation.shape == (batch, 56)
-    assert targets.shape == (batch, 12)

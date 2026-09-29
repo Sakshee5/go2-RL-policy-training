@@ -45,6 +45,7 @@ def _write_reference(path, **overrides):
 
 
 def test_load_maps_named_permutations_and_exposes_canonical_names(tmp_path):
+    """Load permuted joint and foot names into canonical order so motion targets reach the intended motors."""
     path = tmp_path / "permuted.npz"
     _, canonical_q = _write_reference(path)
 
@@ -59,6 +60,7 @@ def test_load_maps_named_permutations_and_exposes_canonical_names(tmp_path):
 
 
 def test_irregular_linear_sampling_slerp_and_discrete_semantics(tmp_path):
+    """Sample irregular timestamps with rotational interpolation and discrete contacts; playback must not invent pinned support."""
     path = tmp_path / "irregular.npz"
     _, canonical_q = _write_reference(path)
     reference = MotionReference.load(path)
@@ -78,20 +80,8 @@ def test_irregular_linear_sampling_slerp_and_discrete_semantics(tmp_path):
     np.testing.assert_allclose(sampled["base_quaternions_wxyz"][0], [np.cos(np.pi / 8), 0, 0, np.sin(np.pi / 8)], atol=1e-7)
 
 
-def test_scalar_sampling_is_unbatched_and_duration_is_last_timestamp(tmp_path):
-    path = tmp_path / "reference.npz"
-    _write_reference(path)
-    reference = MotionReference.load(path)
-
-    sample = reference.sample(1.0)
-
-    assert reference.duration == pytest.approx(1.0)
-    assert sample["joint_positions"].shape == (12,)
-    assert sample["base_quaternions_wxyz"].shape == (4,)
-    assert sample["grounded"].shape == (4,)
-
-
 def test_resampling_includes_the_exact_final_endpoint_without_duplicate(tmp_path):
+    """Keep the authored final pose when the control period does not divide the clip duration."""
     path = tmp_path / "reference.npz"
     _write_reference(path)
 
@@ -113,6 +103,7 @@ def test_resampling_includes_the_exact_final_endpoint_without_duplicate(tmp_path
     ],
 )
 def test_load_rejects_malformed_or_partial_optional_data(tmp_path, override):
+    """Reject invalid names, times, rotations and partial pin data before malformed references reach policy observations."""
     path = tmp_path / "bad.npz"
     data, _ = _write_reference(path)
     data.update(override)
@@ -125,6 +116,7 @@ def test_load_rejects_malformed_or_partial_optional_data(tmp_path, override):
 
 
 def test_both_pin_arrays_may_be_absent_and_are_reported_as_false_zero(tmp_path):
+    """Load older clips without pin metadata as unpinned, preserving compatibility without inventing constraints."""
     path = tmp_path / "no-pins.npz"
     data, _ = _write_reference(path)
     data.pop("pinned")

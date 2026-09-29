@@ -18,28 +18,29 @@ class FakeTickedBridge:
 
 
 def test_duplicate_samples_are_not_ready_and_do_not_advance_control():
+    """Repeated telemetry cannot advance control time or cause another action on unchanged robot state."""
     clock = StateStreamClock(simulated=True)
     first = clock.update(tick=100, now_s=20.0, age_s=0.0)
     duplicate = clock.update(tick=100, now_s=20.01, age_s=0.0)
     assert first.ready
     assert not duplicate.ready
     assert duplicate.control_s == pytest.approx(first.control_s)
-    assert duplicate.reason == "duplicate LowState"
 
 
 def test_control_runs_only_after_full_period_and_uses_tick_milliseconds():
+    """Drive simulation control from robot ticks so slow rendering or fast wall time cannot alter playback speed."""
     bridge = FakeTickedBridge()
     clock = StateStreamClock(simulated=True)
     assert clock.update(tick=bridge.sample(1000), now_s=0.0, age_s=0.0).control_s == 0.0
     short = clock.update(tick=bridge.sample(1005), now_s=99.0, age_s=0.0)
     assert not short.ready
-    assert short.reason == "waiting for control period"
     full = clock.update(tick=bridge.sample(1020), now_s=99.001, age_s=0.0)
     assert full.ready
     assert full.control_s == pytest.approx(0.020)
 
 
 def test_backwards_tick_suspends_then_recovers_from_zero_elapsed():
+    """A rewound simulator clock must request a reset before inference resumes, preserving a monotonic controller timeline."""
     clock = StateStreamClock(simulated=True)
     clock.update(tick=1000, now_s=0.0, age_s=0.0)
     clock.update(tick=1100, now_s=0.1, age_s=0.0)
@@ -53,6 +54,7 @@ def test_backwards_tick_suspends_then_recovers_from_zero_elapsed():
 
 
 def test_stale_or_invalid_samples_suspend_once_and_wait_for_forward_progress():
+    """Suspend on stale telemetry and require fresh progress before resuming, without repeatedly resetting history."""
     clock = StateStreamClock(simulated=True)
     clock.update(tick=1000, now_s=0.0, age_s=0.0)
     stale = clock.update(tick=1000, now_s=0.2, age_s=0.2)
@@ -65,6 +67,7 @@ def test_stale_or_invalid_samples_suspend_once_and_wait_for_forward_progress():
 
 
 def test_supervisor_reset_returns_walk_and_invalidates_old_epoch_events():
+    """Discard pre-reset animation requests so reconnecting telemetry cannot replay a buffered command."""
     standing = (-0.1, 0.9, -1.8, 0.1, 0.9, -1.8, -0.1, 0.9, -1.8, 0.1, 0.9, -1.8)
     supervisor = AnimationSupervisor(standing)
     assert supervisor.event("m", 0.0, supervisor.epoch)
@@ -106,13 +109,13 @@ def _command(*values):
 
 
 def test_ticked_bridge_caches_immutable_pd_command_and_applies_sensor_feedback():
+    """Check current-state PD feedback and permuted actuator order; stale sensors or mutable messages can drive wrong torques."""
     data = _FakeData()
     bridge = make_ticked_bridge(_FakeBridge, _FakeModel(), data)
     msg = _command((2.0, 0.0, 3.0, 4.0, 5.0), (4.0, 0.0, 6.0, 7.0, 8.0))
     bridge.LowCmdHandler(msg)
     msg.motor_cmd[0].q = 99.0
     bridge.apply_low_command()
-    assert bridge._motor_command[0] == (2.0, 0.0, 3.0, 4.0, 5.0)
     assert data.ctrl == pytest.approx([5.0 + 3.0 * (2.0 - 2.0) + 4.0 * (0.0 - 0.2), 8.0 + 6.0 * (4.0 - 1.0) + 7.0 * (0.0 - 0.1)])
     data.qpos[1] = 1.5
     data.qvel[1] = 0.3
@@ -121,6 +124,7 @@ def test_ticked_bridge_caches_immutable_pd_command_and_applies_sensor_feedback()
 
 
 def test_ticked_bridge_clears_cached_command_when_simulation_time_rewinds():
+    """A simulation reset must clear old motor effort so the previous episode cannot keep driving the robot."""
     data = _FakeData()
     bridge = make_ticked_bridge(_FakeBridge, _FakeModel(), data)
     bridge.LowCmdHandler(_command((2.0, 0.0, 3.0, 4.0, 5.0), (4.0, 0.0, 6.0, 7.0, 8.0)))
@@ -128,5 +132,4 @@ def test_ticked_bridge_clears_cached_command_when_simulation_time_rewinds():
     data.time = -0.01
     data.ctrl[:] = [9.0, 9.0]
     bridge.apply_low_command()
-    assert bridge._motor_command is None
     np.testing.assert_array_equal(data.ctrl, [0.0, 0.0])

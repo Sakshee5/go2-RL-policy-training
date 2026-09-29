@@ -1,6 +1,6 @@
 # Go2 training with MJLab
 
-This package owns the migrated Go2 MJLab tasks and training integration. Its Python import remains `go2_rl_skills_v1` and its MJLab task discovery entry point remains registered.
+This package owns the Go2 MJLab tasks and training integration. Its Python import remains `go2_rl_skills_v1` and its MJLab task discovery entry point remains registered.
 
 From the monorepo root:
 
@@ -22,8 +22,8 @@ CUDA (`cu128`, `.venv-cu128`) is the default installation. The root training lau
 | `Go2RLSkills-Go2-Marking-v1` | Nominal marking reference tracking |
 | `Go2RLSkills-Go2-Marking-v1-Robust` | Robust marking variant |
 
-V4 configuration helpers remain because V5 uses them; V4 is not a public registered task. V6, ball, and rough-terrain experiments remain in the old repositories.
+V4 configuration helpers remain because V5 uses them; V4 is not a public registered task.
 
-Export and pretraining utilities live in [training recipes](../../../training/recipes/go2); rendering and evaluation scripts live in [evaluation](../../../evaluation/go2). Run them as `./scripts/go2 train python <script> --help` from the monorepo root to see their preserved arguments. Frozen marking input is under `data/motions/go2/marking`, and selected model bundles are under `policies/go2`.
+Export utilities live in [training recipes](../../../training/recipes/go2); rendering and evaluation scripts live in [evaluation](../../../evaluation/go2). Run them as `./scripts/go2 train python <script> --help` from the monorepo root to see their preserved arguments. Frozen marking input is under `data/motions/go2/marking`, and selected model bundles are under `policies/go2`.
 
-Shared serialization/configuration comes from `robot_contracts`; shared raw Go2 geometry comes from `go2_description`. Training contact and actuator overlays remain here. The [physics reconciliation backlog](../../../docs/cleanup-backlog.md) explains the remaining deployment differences.
+Shared serialization/configuration comes from `robot_types`; shared raw Go2 geometry comes from `go2_description`. Training contact and actuator overlays remain here. The [physics reconciliation backlog](../../../docs/cleanup-backlog.md) explains the remaining deployment differences.

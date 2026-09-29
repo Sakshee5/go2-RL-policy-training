@@ -40,6 +40,7 @@ class TickedBridge:
 
 
 def test_b_ramps_all_six_to_zero_and_returns_to_walk():
+    """Check the stop ramp completes and returns command ownership to walking without an abrupt transition."""
     s = AnimationSupervisor(STANDING)
     assert s.event("b", 0.0, s.epoch)
     assert s.step(0.0, None).command_scale == pytest.approx(1.0)
@@ -50,6 +51,7 @@ def test_b_ramps_all_six_to_zero_and_returns_to_walk():
 
 
 def test_mark_requires_settle_dwell_and_stale_ticks_do_not_accumulate():
+    """Require sustained fresh settled state before playback; repeated telemetry must not satisfy the dwell gate."""
     s = AnimationSupervisor(STANDING)
     assert s.event("m", 1.0, s.epoch)
     assert s.step(1.5, health(1)).state is AnimationState.SETTLE
@@ -63,6 +65,7 @@ def test_mark_requires_settle_dwell_and_stale_ticks_do_not_accumulate():
 
 @pytest.mark.parametrize("state_time", [0.1, 0.5])
 def test_z_cancels_during_ramp_and_settle(state_time):
+    """Honor cancellation before playback in both preparatory states so the operator can abandon a queued motion."""
     s = AnimationSupervisor(STANDING)
     assert s.event("m", 0.0, s.epoch)
     if state_time == 0.5:
@@ -74,6 +77,7 @@ def test_z_cancels_during_ramp_and_settle(state_time):
 
 
 def test_settle_timeout_and_all_invalid_gate_inputs_abort():
+    """Give up waiting for a settled robot after the timeout instead of leaving an animation request armed indefinitely."""
     s = AnimationSupervisor(STANDING)
     assert s.event("m", 0.0, s.epoch)
     assert s.step(0.5, health(1, age_s=0.2)).state is AnimationState.SETTLE
@@ -82,6 +86,7 @@ def test_settle_timeout_and_all_invalid_gate_inputs_abort():
 
 
 def test_events_are_only_eligible_in_current_epoch_and_repeats_need_silence():
+    """Ignore buffered and repeated transition keys so terminal autorepeat cannot queue unintended motions."""
     s = AnimationSupervisor(STANDING)
     assert s.event("b", 0.0, s.epoch)
     old_epoch = s.epoch
@@ -95,6 +100,7 @@ def test_events_are_only_eligible_in_current_epoch_and_repeats_need_silence():
 
 
 def test_completion_return_blend_and_reentry_reset_are_explicit():
+    """Blend back to walking and reset its history after playback so stale pre-animation observations cannot drive the return."""
     s = AnimationSupervisor(STANDING)
     assert s.event("m", 0.0, s.epoch)
     assert s.step(0.5, health(1)).state is AnimationState.SETTLE
@@ -118,12 +124,14 @@ def test_completion_return_blend_and_reentry_reset_are_explicit():
     ],
 )
 def test_settle_rejects_stale_nonfinite_and_unhealthy_state(bad):
+    """Keep playback gated when telemetry is malformed or the robot is still moving; these samples cannot prove readiness."""
     s = AnimationSupervisor(STANDING)
     assert s.event("m", 0.0, s.epoch)
     assert s.step(0.5, health(1, **bad)).state is AnimationState.SETTLE
 
 
 def test_settle_requires_monotonic_ticks_and_combined_tilt_limit():
+    """Reject stale state and excessive combined tilt even when individual roll and pitch appear acceptable."""
     bridge = TickedBridge()
     s = AnimationSupervisor(STANDING)
     assert s.event("m", 0.0, s.epoch)

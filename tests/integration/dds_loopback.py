@@ -1,7 +1,7 @@
 """Explicit headless DDS integration check; never connects to robot hardware.
 
-Adapted from the marking prototype's interactive-dds-check.py. Run with the
-installed runtime interpreter; see README.md for invocation and prerequisites.
+Verify complete marking playback and stream recovery through the real controller
+so simulated command delivery failures cannot pass as successful policy inference.
 """
 from __future__ import annotations
 

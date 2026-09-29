@@ -1,11 +1,11 @@
 # Working in this repository
 
-- Read `README.md`, `docs/architecture.md`, and `docs/decisions.md` before changing package boundaries.
+- Read `README.md` and `docs/architecture.md` before changing package boundaries.
 
 ## Packaging and Environment Management
 - uv is the current system of choice for all python package management.
 - Use Python 3.12 and the component lockfiles. There is no root uv workspace. Root launchers are `./scripts/go2 {train|deploy|animate|artifacts} <command...>` and `./scripts/bootstrap.sh {train|deploy|animate|artifacts|all}`. Training defaults to the `cu128` extra with runtime CPU fallback; `GO2_TRAIN_EXTRA=cpu` selects the CPU-only environment.
-- Keep first-party implementation in its domain owner. Shared data contracts belong in `common/contracts`; raw Go2 assets and identity belong in `robots/go2/description`. Directory organization is independent of Python import names.
+- Keep first-party implementation in its domain owner. Shared data contracts belong in `common/types`; raw Go2 assets and identity belong in `robots/go2/description`. Directory organization is independent of Python import names.
 
 ## Code Testing
 - During development if you want to add new unit tests, those tests are ONLY to be written before implementation. Never write tests after the implementation.
@@ -21,7 +21,6 @@
 
 ## Artifact Management
 - Keep generated runs, personal animations, credentials, and large incidental checkpoints out of source control. Selected release bundles belong under `policies/` with provenance.
-- Historical runbooks and agent records in `docs/archive/` are evidence, not current operating instructions. Do not infer hardware execution or publication authorization from them.
 
 ## Other
 - If an agent is ever making a git commit as part of it's work, it must add a line to the commit description stating that the commit was authored with the assistance of an agent, along with that agent's name (and model name if known). E.g. "Code partially authored by Codex using GPT-6-Astra", "Code authored by hermes agent", etc.
