@@ -51,6 +51,23 @@ Then run the controller against hardware, without starting the local simulator:
 
 After receiving state, the controller prompts for takeover confirmation and releases sport mode. Keep focus in its terminal for the same teleoperation keys. `Ctrl+C` exits and sends damping commands after takeover (`kp=0`, default `kd=2`).
 
+The posture controller accepts independent proportional and derivative gains for each motor. Add any combination of `--kp-{fl,fr,rl,rr}-{hip,thigh,calf}` and `--kd-{fl,fr,rl,rr}-{hip,thigh,calf}` with a nonnegative finite value. Omitted options retain the defaults below; these apply while walking and during marking playback. `--damp-kd` remains the separate gain used for all actuators when exiting hardware control.
+
+| Joint | kp option (default) | kd option (default) |
+| --- | --- | --- |
+| FL hip | `--kp-fl-hip` (20) | `--kd-fl-hip` (1) |
+| FL thigh | `--kp-fl-thigh` (20) | `--kd-fl-thigh` (1) |
+| FL calf | `--kp-fl-calf` (40) | `--kd-fl-calf` (2) |
+| FR hip | `--kp-fr-hip` (20) | `--kd-fr-hip` (1) |
+| FR thigh | `--kp-fr-thigh` (20) | `--kd-fr-thigh` (1) |
+| FR calf | `--kp-fr-calf` (40) | `--kd-fr-calf` (2) |
+| RL hip | `--kp-rl-hip` (20) | `--kd-rl-hip` (1) |
+| RL thigh | `--kp-rl-thigh` (20) | `--kd-rl-thigh` (1) |
+| RL calf | `--kp-rl-calf` (40) | `--kd-rl-calf` (2) |
+| RR hip | `--kp-rr-hip` (20) | `--kd-rr-hip` (1) |
+| RR thigh | `--kp-rr-thigh` (20) | `--kd-rr-thigh` (1) |
+| RR calf | `--kp-rr-calf` (40) | `--kd-rr-calf` (2) |
+
 ## Commands and development
 
 | CLI | Purpose |

@@ -40,6 +40,20 @@ from dog_training_deploy.go2.posture_runtime import (
     resolve_device,
 )
 
+_POLICY_JOINT_NAMES = (
+    "fl_hip", "fl_thigh", "fl_calf",
+    "fr_hip", "fr_thigh", "fr_calf",
+    "rl_hip", "rl_thigh", "rl_calf",
+    "rr_hip", "rr_thigh", "rr_calf",
+)
+
+
+def _nonnegative_finite_gain(value: str) -> float:
+    gain = float(value)
+    if not math.isfinite(gain) or gain < 0:
+        raise argparse.ArgumentTypeError("gain must be finite and >= 0")
+    return gain
+
 
 class LatestLowState:
     def __init__(self) -> None:
@@ -59,7 +73,7 @@ class LatestLowState:
             return self._msg, self._updates, self._received_at
 
 
-def parse_args() -> argparse.Namespace:
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--policy-config", type=Path, help="Path to a three-field policy.yaml bundle config.")
     parser.add_argument("--checkpoint", type=Path, help="Legacy direct V5 TorchScript path.")
@@ -105,7 +119,17 @@ def parse_args() -> argparse.Namespace:
         default=HARDWARE_DAMP_KD,
         help="Velocity damping gain applied to every actuator on hardware exit.",
     )
-    return parser.parse_args()
+    for policy_joint_idx, joint_name in enumerate(_POLICY_JOINT_NAMES):
+        for gain_name, defaults in (("kp", GO2_STIFFNESS), ("kd", GO2_DAMPING)):
+            parser.add_argument(
+                f"--{gain_name}-{joint_name.replace('_', '-')}",
+                dest=f"{gain_name}_{joint_name}",
+                type=_nonnegative_finite_gain,
+                default=defaults[policy_joint_idx],
+                metavar="GAIN",
+                help=f"{gain_name} gain for the {joint_name.replace('_', ' ')} motor.",
+            )
+    return parser.parse_args(argv)
 
 
 def main() -> int:
@@ -148,6 +172,8 @@ def main() -> int:
     walking_command = command.clone()
     walking_targets: torch.Tensor | None = None
     last_animation_targets: torch.Tensor | None = None
+    stiffness = tuple(getattr(args, f"kp_{joint}") for joint in _POLICY_JOINT_NAMES)
+    damping = tuple(getattr(args, f"kd_{joint}") for joint in _POLICY_JOINT_NAMES)
     stream = StateStreamClock(simulated=not args.hardware, period_s=args.control_dt)
     crc = CRC()
     low_cmd = make_low_cmd()
@@ -283,8 +309,8 @@ def main() -> int:
                 for policy_joint_idx, motor_idx in enumerate(GO2_JOINT_IDS_MAP):
                     low_cmd.motor_cmd[motor_idx].q = float(joint_targets[0, policy_joint_idx])
                     low_cmd.motor_cmd[motor_idx].dq = 0.0
-                    low_cmd.motor_cmd[motor_idx].kp = GO2_STIFFNESS[policy_joint_idx]
-                    low_cmd.motor_cmd[motor_idx].kd = GO2_DAMPING[policy_joint_idx]
+                    low_cmd.motor_cmd[motor_idx].kp = stiffness[policy_joint_idx]
+                    low_cmd.motor_cmd[motor_idx].kd = damping[policy_joint_idx]
                     low_cmd.motor_cmd[motor_idx].tau = 0.0
                 low_cmd.crc = crc.Crc(low_cmd)
                 publisher.Write(low_cmd)
