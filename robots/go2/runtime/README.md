@@ -1,6 +1,6 @@
 # Go2 runtime and local DDS simulation
 
-This package retains the `dog_training_deploy` import and existing deployment CLIs. It owns state handling, posture inference/control, keyboard teleoperation, marking supervision, and the Unitree MuJoCo bridge.
+This package retains the `dog_training_deploy` import and existing deployment CLIs. It owns state handling, posture inference/control, keyboard and Joy-Con teleoperation, marking supervision, and the Unitree MuJoCo bridge.
 
 From the monorepo root:
 
@@ -25,7 +25,9 @@ Then start the simulator in another terminal:
 ./scripts/go2 deploy dog-training-mujoco-sim
 ```
 
-Keep keyboard focus in the controller terminal for teleoperation. Commands are incremental: each keypress changes the stored target, and releasing a key does not zero it. `W/S` changes forward velocity, `A/D` lateral velocity, `Q/E` yaw, `I/K` pitch, `J/L` roll, and `O/H` height. `X` stops velocity/yaw; `Z` zeros all commands and cancels marking before playback begins. `B` ramps all commands to zero; `M` requests marking, including ramp-to-zero and settling. Marking requests are accepted while walking; movement inputs during the transition/playback are discarded. Omit `--animation-bundle` for posture-only control.
+Keep keyboard focus in the controller terminal for keyboard teleoperation. Commands are incremental: each keypress changes the stored target, and releasing a key does not zero it. `W/S` changes forward velocity, `A/D` lateral velocity, `Q/E` yaw, `I/K` pitch, `J/L` roll, and `O/H` height. `X` stops velocity/yaw; `Z` zeros all commands and cancels marking before playback begins. `B` ramps all commands to zero; `M` requests marking, including ramp-to-zero and settling. Marking requests are accepted while walking; movement inputs during the transition/playback are discarded. Omit `--animation-bundle` for posture-only control.
+
+For a locally paired right Joy-Con, use `--teleop joycon` instead. The left stick controls forward/back and lateral motion proportionally; the physical `Y` button requests marking and `X` stops until the stick is centered. Joy-Con mode commands translation only. The controller requires a device identified as `Joy-Con (R)` before hardware takeover, and neutralizes movement on disconnect until reconnection and recentering. Pygame reads the controller on the same host that runs the posture controller; this does not use the Go2 remote DDS topic. Pair the Joy-Con and verify the detected axes and printed X/Y button labels on the intended laptop first. Bluetooth availability, pairing, and input-device permissions on the robot host remain deployment prerequisites and must be checked there before onboard operation.
 
 To observe inference without publishing commands, use the dry-run CLI while the simulator provides a DDS state stream:
 
@@ -49,7 +51,7 @@ Then run the controller against hardware, without starting the local simulator:
 ./scripts/go2 deploy dog-training-posture-controller --hardware --interface eth0 --policy-config robots/go2/configs/posture-v5.yaml --animation-bundle policies/go2/marking-v1 --teleop
 ```
 
-After receiving state, the controller prompts for takeover confirmation and releases sport mode. Keep focus in its terminal for the same teleoperation keys. `Ctrl+C` exits and sends damping commands after takeover (`kp=0`, default `kd=2`).
+After receiving state, the controller prompts for takeover confirmation and releases sport mode. For keyboard mode, keep focus in its terminal. To use the Joy-Con, pair and verify it locally on the robot host before the run, then add `--teleop joycon`. `Ctrl+C` exits and sends damping commands after takeover (`kp=0`, default `kd=2`).
 
 The posture controller accepts independent proportional and derivative gains for each motor. Add any combination of `--kp-{fl,fr,rl,rr}-{hip,thigh,calf}` and `--kd-{fl,fr,rl,rr}-{hip,thigh,calf}` with a nonnegative finite value. Omitted options retain the defaults below; these apply while walking and during marking playback. `--damp-kd` remains the separate gain used for all actuators when exiting hardware control.
 

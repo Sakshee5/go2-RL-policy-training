@@ -56,3 +56,14 @@ def test_pd_gain_cli_rejects_negative_or_non_finite_values(flag, value):
     with pytest.raises(SystemExit):
         parse_args([flag, value])
 
+
+def test_teleop_cli_preserves_bare_keyboard_and_fixed_command_modes():
+    assert parse_args([]).teleop is None
+    assert parse_args(["--teleop"]).teleop == "keyboard"
+    assert parse_args(["--teleop", "joycon"]).teleop == "joycon"
+
+
+def test_teleop_cli_rejects_unknown_mode():
+    with pytest.raises(SystemExit):
+        parse_args(["--teleop", "gamepad"])
+
