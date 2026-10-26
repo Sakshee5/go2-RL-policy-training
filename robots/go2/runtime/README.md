@@ -2,6 +2,12 @@
 
 This package retains the `dog_training_deploy` import and existing deployment CLIs. It owns state handling, posture inference/control, keyboard and Joy-Con teleoperation, marking supervision, and the Unitree MuJoCo bridge.
 
+On Ubuntu/Debian, install the native build prerequisites once per machine:
+
+```sh
+sudo apt install build-essential pkg-config libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev libfreetype6-dev libportmidi-dev
+```
+
 From the monorepo root:
 
 ```sh
@@ -10,6 +16,20 @@ From the monorepo root:
 ```
 
 Bootstrap runs `scripts/setup_cyclonedds.sh`, which builds the pinned CycloneDDS 0.10.2 used by the hardware workflow. Bootstrap and launchers use that installation. A Linux GUI is required for interactive simulation and keyboard teleoperation.
+
+The runtime uv configuration builds pygame from source against system SDL. This avoids the bundled SDL 2.28.4 wheel's fallback joystick detection, which can miss a right Joy-Con even when Linux receives its stick and button events. Bootstrap checks the SDL build prerequisites before setting up deployment. Other Linux distributions need equivalent development packages and a system SDL build with udev support.
+
+If this deployment venv already contains pygame from a prebuilt wheel, rebuild it once:
+
+```sh
+uv sync --locked --project robots/go2/runtime --python 3.12 --reinstall-package pygame
+```
+
+The deployment venv is `robots/go2/runtime/.venv`; `./scripts/go2 deploy ...` selects it automatically. After pairing the Joy-Con, verify pygame detection without starting the robot controller:
+
+```sh
+./scripts/go2 deploy python -c 'import pygame; pygame.joystick.init(); print("SDL:", pygame.get_sdl_version()); print([pygame.joystick.Joystick(i).get_name() for i in range(pygame.joystick.get_count())])'
+```
 
 ## Local simulation
 
@@ -27,7 +47,7 @@ Then start the simulator in another terminal:
 
 Keep keyboard focus in the controller terminal for keyboard teleoperation. Commands are incremental: each keypress changes the stored target, and releasing a key does not zero it. `W/S` changes forward velocity, `A/D` lateral velocity, `Q/E` yaw, `I/K` pitch, `J/L` roll, and `O/H` height. `X` stops velocity/yaw; `Z` zeros all commands and cancels marking before playback begins. `B` ramps all commands to zero; `M` requests marking, including ramp-to-zero and settling. Marking requests are accepted while walking; movement inputs during the transition/playback are discarded. Omit `--animation-bundle` for posture-only control.
 
-For a locally paired right Joy-Con, use `--teleop joycon` instead. The left stick controls forward/back and lateral motion proportionally; the physical `Y` button requests marking and `X` stops until the stick is centered. Joy-Con mode commands translation only. The controller requires a device identified as `Joy-Con (R)` before hardware takeover, and neutralizes movement on disconnect until reconnection and recentering. Pygame reads the controller on the same host that runs the posture controller; this does not use the Go2 remote DDS topic. Pair the Joy-Con and verify the detected axes and printed X/Y button labels on the intended laptop first. Bluetooth availability, pairing, and input-device permissions on the robot host remain deployment prerequisites and must be checked there before onboard operation.
+For a locally paired right Joy-Con, use `--teleop joycon` instead. The stick controls forward/back and turning (Q/E) proportionally; hold the R bumper for strafing (A/D); the physical `Y` button requests marking and `X` stops until the stick is centered. The controller requires a device identified as `Joy-Con (R)` before hardware takeover, and neutralizes movement on disconnect until reconnection and recentering. Pygame reads the controller on the same host that runs the posture controller; this does not use the Go2 remote DDS topic. Pair the Joy-Con and verify the detected axes and printed X/Y/R button labels on the intended laptop first. Bluetooth availability, pairing, and input-device permissions on the robot host remain deployment prerequisites and must be checked there before onboard operation.
 
 To observe inference without publishing commands, use the dry-run CLI while the simulator provides a DDS state stream:
 

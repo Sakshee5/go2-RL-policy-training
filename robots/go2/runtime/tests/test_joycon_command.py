@@ -49,22 +49,26 @@ def source(axes=(0.0, 0.0), buttons=None):
     return result, pg
 
 
-def test_axes_map_vertical_forward_and_horizontal_lateral_with_limits():
-    cmd, pg = source(axes=(-1.0, -1.0))
+@pytest.mark.parametrize("buttons, dimension, limit", [({}, 2, 3.), ({5: 1}, 1, 2.)])
+def test_axes_map_forward_and_turn_or_r_bumper_strafe_with_limits(buttons, dimension, limit):
+    cmd, pg = source(axes=(-1.0, -1.0), buttons=buttons)
     assert cmd.poll() == []
-    assert torch.allclose(cmd.snapshot(), torch.tensor([1., 2., 0., 0., 0., 0.]))
+    expected = torch.zeros(6)
+    expected[0], expected[dimension] = 1., limit
+    assert torch.allclose(cmd.snapshot(), expected)
     pg.joy.axes = (1.0, 1.0)
     cmd.poll()
-    assert torch.allclose(cmd.snapshot(), torch.tensor([-1., -2., 0., 0., 0., 0.]))
+    assert torch.allclose(cmd.snapshot(), -expected)
 
 
-def test_dead_zone_and_proportional_scale():
-    cmd, pg = source(axes=(0.04, 0.04))
+@pytest.mark.parametrize("buttons, expected", [({}, [-0.5, 0., 1.5]), ({5: 1}, [-0.5, 1., 0.])])
+def test_dead_zone_and_proportional_scale(buttons, expected):
+    cmd, pg = source(axes=(0.04, 0.04), buttons=buttons)
     cmd.poll()
-    assert cmd.snapshot()[:2].abs().sum() == 0
+    assert cmd.snapshot().abs().sum() == 0
     pg.joy.axes = (-0.5, 0.5)
     cmd.poll()
-    assert torch.allclose(cmd.snapshot()[:2], torch.tensor([-0.5, 1.0]))
+    assert torch.allclose(cmd.snapshot()[:3], torch.tensor(expected))
 
 
 def test_y_press_emits_mark_once_until_release():

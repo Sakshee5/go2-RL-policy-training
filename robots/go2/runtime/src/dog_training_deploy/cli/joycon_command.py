@@ -11,6 +11,7 @@ from dog_training_deploy.go2.posture_runtime import clamp_command
 RIGHT_NAME = "Joy-Con (R)"
 X_BUTTON = 2
 Y_BUTTON = 3
+R_BUTTON = 5
 DEAD_ZONE = 0.08
 
 
@@ -45,7 +46,7 @@ class JoyConCommandSource:
         if not self._find_device():
             raise RuntimeError("No right Joy-Con (R) found; connect it before controller takeover.")
         self._pygame.event.get()
-        print("Right Joy-Con: left stick forward/back and lateral; Y marks; X stops until centered.")
+        print("Right Joy-Con: stick forward/back and turn; hold R to strafe; Y marks; X stops until centered.")
 
     def _find_device(self) -> bool:
         try:
@@ -105,6 +106,7 @@ class JoyConCommandSource:
         try:
             horizontal = float(self._joy.get_axis(0))
             vertical = float(self._joy.get_axis(1))
+            horizontal_dim = 1 if self._joy.get_button(R_BUTTON) else 2
         except Exception:
             self._joy = None
             self._await_center = True
@@ -128,6 +130,6 @@ class JoyConCommandSource:
             vy = -horizontal if abs(horizontal) > DEAD_ZONE else 0.0
             target = torch.zeros_like(self._command)
             target[0] = vx * max(abs(float(self._limits[0, 0])), abs(float(self._limits[0, 1])))
-            target[1] = vy * max(abs(float(self._limits[1, 0])), abs(float(self._limits[1, 1])))
+            target[horizontal_dim] = vy * max(abs(float(self._limits[horizontal_dim, 0])), abs(float(self._limits[horizontal_dim, 1])))
             self._command.copy_(clamp_command(target, self._limits))
         return self.drain_events()
