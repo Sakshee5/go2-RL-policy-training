@@ -1,6 +1,6 @@
 # Go2 runtime and local DDS simulation
 
-This package retains the `dog_training_deploy` import and existing deployment CLIs. It owns state handling, posture inference/control, keyboard and Joy-Con teleoperation, marking supervision, and the Unitree MuJoCo bridge.
+This package exposes the `dog_training_deploy` import and deployment CLIs. It owns state handling, locomotion inference/control, keyboard and Joy-Con teleoperation, marking supervision, and the Unitree MuJoCo bridge.
 
 On Ubuntu/Debian, install the native build prerequisites once per machine:
 
@@ -12,7 +12,7 @@ From the monorepo root:
 
 ```sh
 ./scripts/bootstrap.sh deploy
-./scripts/go2 deploy dog-training-posture-controller --help
+./scripts/go2 deploy dog-training-locomotion-controller --help
 ```
 
 Bootstrap runs `scripts/setup_cyclonedds.sh`, which builds the pinned CycloneDDS 0.10.2 used by the hardware workflow. Bootstrap and launchers use that installation. A Linux GUI is required for interactive simulation and keyboard teleoperation.
@@ -33,10 +33,14 @@ The deployment venv is `robots/go2/runtime/.venv`; `./scripts/go2 deploy ...` se
 
 ## Local simulation
 
+`--gait PATH` selects a YAML file containing exactly `model`, `observation_adapter`, and `action_adapter`. Model paths resolve relative to that YAML. The controller defaults to `robots/go2/configs/trot-v3.yaml`; inference dry-run requires an explicit `--gait` or `--checkpoint`. Both commands accept a direct compatible TorchScript `--checkpoint` as an alternative to `--gait`.
+
+The trot bundle uses the 50-input `go2_locomotion_v1` observation adapter and `go2_joint_position_v1` action adapter. Adapter versions describe the interface independently of the training stage.
+
 Start the controller **first** in one terminal; it waits for simulator state:
 
 ```sh
-./scripts/go2 deploy dog-training-posture-controller --policy-config robots/go2/configs/posture-v5.yaml --animation-bundle policies/go2/marking-v1 --teleop
+./scripts/go2 deploy dog-training-locomotion-controller --gait robots/go2/configs/trot-v3.yaml --animation-bundle policies/go2/marking-v1 --teleop
 ```
 
 Then start the simulator in another terminal:
@@ -45,14 +49,14 @@ Then start the simulator in another terminal:
 ./scripts/go2 deploy dog-training-mujoco-sim
 ```
 
-Keep keyboard focus in the controller terminal for keyboard teleoperation. Commands are incremental: each keypress changes the stored target, and releasing a key does not zero it. `W/S` changes forward velocity, `A/D` lateral velocity, `Q/E` yaw, `I/K` pitch, `J/L` roll, and `O/H` height. `X` stops velocity/yaw; `Z` zeros all commands and cancels marking before playback begins. `B` ramps all commands to zero; `M` requests marking, including ramp-to-zero and settling. Marking requests are accepted while walking; movement inputs during the transition/playback are discarded. Omit `--animation-bundle` for posture-only control.
+Keep keyboard focus in the controller terminal for keyboard teleoperation. Commands are incremental: each keypress changes the stored target, and releasing a key does not zero it. `W/S` changes forward velocity, `A/D` lateral velocity, `Q/E` yaw, `I/K` pitch, `J/L` roll, and `O/H` height. `X` stops velocity/yaw; `Z` zeros all commands and cancels marking before playback begins. `B` ramps all commands to zero; `M` requests marking, including ramp-to-zero and settling. Marking requests are accepted while walking; movement inputs during the transition/playback are discarded. Omit `--animation-bundle` for locomotion-only control.
 
-For a locally paired right Joy-Con, use `--teleop joycon` instead. The stick controls forward/back and turning (Q/E) proportionally; hold the R bumper for strafing (A/D); the physical `Y` button requests marking and `X` stops until the stick is centered. The controller requires a device identified as `Joy-Con (R)` before hardware takeover, and neutralizes movement on disconnect until reconnection and recentering. Pygame reads the controller on the same host that runs the posture controller; this does not use the Go2 remote DDS topic. Pair the Joy-Con and verify the detected axes and printed X/Y/R button labels on the intended laptop first. Bluetooth availability, pairing, and input-device permissions on the robot host remain deployment prerequisites and must be checked there before onboard operation.
+For a locally paired right Joy-Con, use `--teleop joycon` instead. The stick controls forward/back and turning (Q/E) proportionally; hold the R bumper for strafing (A/D); the physical `Y` button requests marking and `X` stops until the stick is centered. The controller requires a device identified as `Joy-Con (R)` before hardware takeover, and neutralizes movement on disconnect until reconnection and recentering. Pygame reads the controller on the same host that runs the locomotion controller; this does not use the Go2 remote DDS topic. Pair the Joy-Con and verify the detected axes and printed X/Y/R button labels on the intended laptop first. Bluetooth availability, pairing, and input-device permissions on the robot host remain deployment prerequisites and must be checked there before onboard operation.
 
 To observe inference without publishing commands, use the dry-run CLI while the simulator provides a DDS state stream:
 
 ```sh
-./scripts/go2 deploy dog-training-posture-inference-dryrun --policy-config robots/go2/configs/posture-v5.yaml
+./scripts/go2 deploy dog-training-locomotion-inference-dryrun --gait robots/go2/configs/trot-v3.yaml
 ```
 
 The marking loader accepts the supported bundle; arbitrary animator clips require [generic playback work](../../../docs/cleanup-backlog.md).
@@ -68,12 +72,12 @@ Replace `eth0` with the interface connected to the robot. First inspect the stat
 Then run the controller against hardware, without starting the local simulator:
 
 ```sh
-./scripts/go2 deploy dog-training-posture-controller --hardware --interface eth0 --policy-config robots/go2/configs/posture-v5.yaml --animation-bundle policies/go2/marking-v1 --teleop
+./scripts/go2 deploy dog-training-locomotion-controller --hardware --interface eth0 --gait robots/go2/configs/trot-v3.yaml --animation-bundle policies/go2/marking-v1 --teleop
 ```
 
 After receiving state, the controller prompts for takeover confirmation and releases sport mode. For keyboard mode, keep focus in its terminal. To use the Joy-Con, pair and verify it locally on the robot host before the run, then add `--teleop joycon`. `Ctrl+C` exits and sends damping commands after takeover (`kp=0`, default `kd=2`).
 
-The posture controller accepts independent proportional and derivative gains for each motor. Add any combination of `--kp-{fl,fr,rl,rr}-{hip,thigh,calf}` and `--kd-{fl,fr,rl,rr}-{hip,thigh,calf}` with a nonnegative finite value. Omitted options retain the defaults below; these apply while walking and during marking playback. `--damp-kd` remains the separate gain used for all actuators when exiting hardware control.
+The locomotion controller accepts independent proportional and derivative gains for each motor. Add any combination of `--kp-{fl,fr,rl,rr}-{hip,thigh,calf}` and `--kd-{fl,fr,rl,rr}-{hip,thigh,calf}` with a nonnegative finite value. Omitted options retain the defaults below; these apply while walking and during marking playback. `--damp-kd` remains the separate gain used for all actuators when exiting hardware control.
 
 | Joint | kp option (default) | kd option (default) |
 | --- | --- | --- |
@@ -96,8 +100,8 @@ The posture controller accepts independent proportional and derivative gains for
 | --- | --- |
 | `dog-training-mujoco-sim` | Local Unitree MuJoCo and DDS bridge |
 | `dog-training-lowstate-monitor` | Joint and IMU state summaries |
-| `dog-training-posture-inference-dryrun` | Subscribe to state and compute actions without publishing |
-| `dog-training-posture-controller` | Closed-loop posture control and optional marking supervision |
+| `dog-training-locomotion-inference-dryrun` | Subscribe to state and compute actions without publishing |
+| `dog-training-locomotion-controller` | Closed-loop locomotion control and optional marking supervision |
 
 Run package checks with `./scripts/go2 deploy python -m pytest robots/go2/runtime/tests`. Robot configuration and model artifacts are owned by sibling/root directories rather than embedded in the Python source.
 

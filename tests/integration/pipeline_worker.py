@@ -71,13 +71,13 @@ def marking(directory):
 def shipped(root):
     import torch
     from dog_training_deploy.go2.animation_runtime import AnimationBundle
-    from dog_training_deploy.go2.posture_runtime import load_posture_policy, PostureObservationBuilder, extract_action_tensor, process_raw_action
+    from dog_training_deploy.go2.locomotion_runtime import load_locomotion_policy, LocomotionObservationBuilder, extract_action_tensor, process_raw_action
     marking_bundle = AnimationBundle.load(root / "policies/go2/marking-v1", device="cpu")
     for elapsed in [0.0, 1.0, 4.0, 8.0]:
         target = marking_bundle.infer(synthetic_state(), elapsed)
         assert target.shape == (12,) and torch.isfinite(target).all()
-    bundle = load_posture_policy(root / "policies/go2/posture_control/model_12596.ts", device="cpu")
-    builder = PostureObservationBuilder(default_joint_pos=bundle.default_joint_pos, device="cpu")
+    bundle = load_locomotion_policy(root / "policies/go2/trot/model_12596.ts", device="cpu")
+    builder = LocomotionObservationBuilder(default_joint_pos=bundle.default_joint_pos, device="cpu")
     with torch.inference_mode():
         for _ in range(3):
             obs = builder.build(synthetic_state(), torch.zeros(6))

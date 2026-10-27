@@ -2,8 +2,8 @@ import math
 
 import pytest
 
-from dog_training_deploy.cli.posture_controller import parse_args
-from dog_training_deploy.go2.posture_runtime import GO2_DAMPING, GO2_STIFFNESS
+from dog_training_deploy.cli.locomotion_controller import parse_args
+from dog_training_deploy.go2.locomotion_runtime import GO2_DAMPING, GO2_STIFFNESS
 
 
 JOINTS = (
@@ -15,7 +15,7 @@ JOINTS = (
 
 
 def test_pd_gain_cli_defaults_preserve_existing_per_joint_values():
-    """Omitted gain flags preserve the posture controller's existing policy-joint gains."""
+    """Omitted gain flags preserve the locomotion controller's existing policy-joint gains."""
     args = parse_args([])
 
     assert tuple(getattr(args, f"kp_{joint}") for joint in JOINTS) == GO2_STIFFNESS

@@ -7,8 +7,8 @@ from collections.abc import Callable
 import torch
 
 from .policy_config import PolicyConfig
-from .posture_runtime import (
-    PostureObservationBuilder,
+from .locomotion_runtime import (
+    LocomotionObservationBuilder,
     process_raw_action,
 )
 
@@ -19,9 +19,9 @@ def make_policy_adapters(
     default_joint_pos: torch.Tensor,
     action_scale: torch.Tensor,
     device: str,
-) -> tuple[PostureObservationBuilder, Callable[[torch.Tensor], torch.Tensor]]:
+) -> tuple[LocomotionObservationBuilder, Callable[[torch.Tensor], torch.Tensor]]:
     builder_cls = {
-        "go2_posture_v5": PostureObservationBuilder,
+        "go2_locomotion_v1": LocomotionObservationBuilder,
     }[config.observation_adapter]
     builder = builder_cls(default_joint_pos=default_joint_pos, device=device)
 

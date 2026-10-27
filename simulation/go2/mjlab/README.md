@@ -15,14 +15,19 @@ CUDA (`cu128`, `.venv-cu128`) is the default installation. The root training lau
 
 | Task ID | Purpose |
 | --- | --- |
-| `Go2RLSkills-Go2-Flat-v1` | Baseline flat locomotion |
+| `Go2RLSkills-Go2-Locomotion-Trot-Baseline-v1` | Separate 47-input trot baseline |
 | `Go2RLSkills-Go2-Stand-FromScratch-v1` | Stand training example |
-| `Go2RLSkills-Go2-Posture-Flat` | Posture/locomotion |
-| `Go2RLSkills-Go2-Posture-Speed-v5` | V5 posture/locomotion |
+| `Go2RLSkills-Go2-Locomotion-Trot-v1` | Trot with velocity, pitch, roll, and height commands |
+| `Go2RLSkills-Go2-Locomotion-Trot-v2` | Speed curriculum up to 2 m/s |
+| `Go2RLSkills-Go2-Locomotion-Trot-v3` | Speed curriculum with pitch, roll, and height authority |
 | `Go2RLSkills-Go2-Marking-v1` | Nominal marking reference tracking |
 | `Go2RLSkills-Go2-Marking-v1-Robust` | Robust marking variant |
 
-V4 configuration helpers remain because V5 uses them; V4 is not a public registered task.
+The intended training sequence is **V1 → V2 → V3**. All three stages use 50 actor inputs and the experiment directory `logs/rsl_rl/go2_locomotion_trot`, with checkpoints every 100 iterations. V2 and V3 use curriculum start-step offsets of 158,400 and 230,400. The separate 47-input baseline cannot directly resume into this sequence.
+
+The selected training checkpoint is `policies/go2/trot/model_12596.pt`; its deployment model is `model_12596.ts` in the same directory. Use `evaluation/go2/teleop_locomotion.py` or `evaluation/go2/render_locomotion_demo.py` for evaluation, and `training/recipes/go2/export_trot_torchscript.py` for export.
+
+All three stages share the V1 play configuration. Stage-specific play settings, deployment command limits, and physics reconciliation remain separate work before pace training.
 
 Export utilities live in [training recipes](../../../training/recipes/go2); rendering and evaluation scripts live in [evaluation](../../../evaluation/go2). Run them as `./scripts/go2 train python <script> --help` from the monorepo root to see their preserved arguments. Frozen marking input is under `data/motions/go2/marking`, and selected model bundles are under `policies/go2`.
 

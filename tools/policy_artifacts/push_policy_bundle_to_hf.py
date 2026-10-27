@@ -25,7 +25,7 @@ def token(token_file: Path | None) -> str | None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("bundle", type=Path, help="Directory containing model.ts, policy.yaml, and checkpoint.pt.")
-    parser.add_argument("--experiment", required=True, help="Experiment family, e.g. go2-posture-v5.")
+    parser.add_argument("--experiment", required=True, help="Experiment family, e.g. go2-trot-v3.")
     parser.add_argument("--release", help="Release name; defaults to the bundle directory name.")
     parser.add_argument("--bucket", default=DEFAULT_BUCKET)
     parser.add_argument("--token-file", type=Path, help="Optional HF_TOKEN env file; defaults to the existing HF login.")

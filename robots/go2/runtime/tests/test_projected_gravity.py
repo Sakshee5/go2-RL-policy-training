@@ -4,7 +4,7 @@ import math
 import pytest
 import torch
 
-from dog_training_deploy.go2.posture_runtime import projected_gravity_from_imu
+from dog_training_deploy.go2.locomotion_runtime import projected_gravity_from_imu
 
 
 @pytest.mark.parametrize("axis,angle", [

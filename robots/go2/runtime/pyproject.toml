@@ -17,8 +17,8 @@ dependencies = [
 
 [project.scripts]
 dog-training-lowstate-monitor = "dog_training_deploy.cli.lowstate_monitor:main"
-dog-training-posture-inference-dryrun = "dog_training_deploy.cli.posture_inference_dryrun:main"
-dog-training-posture-controller = "dog_training_deploy.cli.posture_controller:main"
+dog-training-locomotion-inference-dryrun = "dog_training_deploy.cli.locomotion_inference_dryrun:main"
+dog-training-locomotion-controller = "dog_training_deploy.cli.locomotion_controller:main"
 dog-training-mujoco-sim = "dog_training_deploy.cli.mujoco_sim:main"
 
 [build-system]

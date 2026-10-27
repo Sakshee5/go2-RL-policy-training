@@ -13,21 +13,21 @@ from go2_rl_skills_v1.task_families.locomotion.config.go2.rl_cfg import (
 )
 from go2_rl_skills_v1.task_families.locomotion.rl import VelocityOnPolicyRunner
 
-from .posture_terms import (
+from .locomotion_terms import (
     VelocityPostureCommandCfg,
     phase_from_velocity_command,
     track_body_posture,
     velocity_posture_commands,
 )
 
-POSTURE_TASK_ID = "Go2RLSkills-Go2-Posture-Flat"
-POSTURE_SPEED_V4_TASK_ID = "Go2RLSkills-Go2-Posture-Speed-v4"
-POSTURE_SPEED_V5_TASK_ID = "Go2RLSkills-Go2-Posture-Speed-v5"
-POSTURE_SPEED_V4_START_STEP = 158_400
-POSTURE_SPEED_V5_START_STEP = 230_400
+TROT_V1_TASK_ID = "Go2RLSkills-Go2-Locomotion-Trot-v1"
+TROT_V2_TASK_ID = "Go2RLSkills-Go2-Locomotion-Trot-v2"
+TROT_V3_TASK_ID = "Go2RLSkills-Go2-Locomotion-Trot-v3"
+TROT_V2_START_STEP = 158_400
+TROT_V3_START_STEP = 230_400
 
 
-def _configure_posture_task(
+def _configure_trot_task(
     cfg,
     *,
     command_ranges: VelocityPostureCommandCfg.Ranges,
@@ -66,9 +66,9 @@ def _configure_posture_task(
     return cfg
 
 
-def posture_env_cfg():
+def trot_v1_env_cfg():
     cfg = unitree_go2_flat_env_cfg()
-    return _configure_posture_task(
+    return _configure_trot_task(
         cfg,
         command_ranges=VelocityPostureCommandCfg.Ranges(
             lin_vel_x=(-0.75, 1.25),
@@ -82,10 +82,10 @@ def posture_env_cfg():
 
 
 
-def posture_speed_v4_env_cfg():
-    """Versioned speed curriculum for the posture controller, resumed from v3."""
+def trot_v2_env_cfg():
+    """Second trot stage: expand the speed envelope with a preserved counter offset."""
     cfg = unitree_go2_flat_env_cfg()
-    _configure_posture_task(
+    _configure_trot_task(
         cfg,
         command_ranges=VelocityPostureCommandCfg.Ranges(
             lin_vel_x=(-0.75, 1.0),
@@ -100,7 +100,7 @@ def posture_speed_v4_env_cfg():
     )
     cfg.commands["twist"].resampling_time_range = (1.0, 3.0)
     # The base velocity curriculum uses absolute counters and would jump straight
-    # to its late 2 m/s stage when this run restores the v3 checkpoint counter.
+    # to its late 2 m/s stage when restoring a checkpoint with a high counter.
     cfg.curriculum.pop("command_vel", None)
     # `track_posture` is the command-relative pitch/roll/height objective.
     # A level-only orientation penalty would oppose nonzero posture commands.
@@ -110,7 +110,7 @@ def posture_speed_v4_env_cfg():
         func=velocity_posture_commands,
         params={
             "command_name": "twist",
-            "start_step": POSTURE_SPEED_V4_START_STEP,
+            "start_step": TROT_V2_START_STEP,
             "stages": [
                 {
                     "step": 0,
@@ -139,9 +139,9 @@ def posture_speed_v4_env_cfg():
     return cfg
 
 
-def posture_speed_v5_env_cfg():
-    """Keep useful posture authority while continuing the v4 two-metre gait."""
-    cfg = posture_speed_v4_env_cfg()
+def trot_v3_env_cfg():
+    """Third trot stage: retain posture authority while extending V2 to 2 m/s."""
+    cfg = trot_v2_env_cfg()
     cfg.commands["twist"].ranges = VelocityPostureCommandCfg.Ranges(
         lin_vel_x=(-0.75, 1.5),
         lin_vel_y=(-0.4, 0.4),
@@ -152,7 +152,7 @@ def posture_speed_v5_env_cfg():
     )
     cfg.curriculum["speed_envelope"].params = {
         "command_name": "twist",
-        "start_step": POSTURE_SPEED_V5_START_STEP,
+        "start_step": TROT_V3_START_STEP,
         "stages": [
             {
                 "step": 0,
@@ -185,8 +185,8 @@ def posture_speed_v5_env_cfg():
 
 
 
-def posture_play_env_cfg():
-    cfg = posture_env_cfg()
+def trot_play_env_cfg():
+    cfg = trot_v1_env_cfg()
     cfg.scene.num_envs = 1
     cfg.episode_length_s = int(1e9)
     cfg.observations["actor"].enable_corruption = False
@@ -195,30 +195,23 @@ def posture_play_env_cfg():
     return cfg
 
 
-def posture_rl_cfg(experiment_name: str = "go2_rl_skills_posture"):
+def trot_rl_cfg():
     cfg = unitree_go2_ppo_runner_cfg()
-    cfg.experiment_name = experiment_name
+    cfg.experiment_name = "go2_locomotion_trot"
     cfg.max_iterations = 3000
     cfg.save_interval = 100
     return cfg
 
 
 
-def posture_speed_v4_rl_cfg():
-    # Keep the v3 log root so MJLab can warm-start from the preserved v3 run.
-    cfg = posture_rl_cfg(experiment_name="go2_rl_skills_posture_v3")
-    cfg.max_iterations = 3000
-    return cfg
-
-
-
 def register_tasks() -> None:
     for task_id, env_cfg, rl_cfg in (
-        (POSTURE_TASK_ID, posture_env_cfg(), posture_rl_cfg()),
-        (POSTURE_SPEED_V5_TASK_ID, posture_speed_v5_env_cfg(), posture_speed_v4_rl_cfg()),
+        (TROT_V1_TASK_ID, trot_v1_env_cfg(), trot_rl_cfg()),
+        (TROT_V2_TASK_ID, trot_v2_env_cfg(), trot_rl_cfg()),
+        (TROT_V3_TASK_ID, trot_v3_env_cfg(), trot_rl_cfg()),
     ):
         if task_id in list_tasks():
             continue
         register_mjlab_task(task_id=task_id, env_cfg=env_cfg,
-                           play_env_cfg=posture_play_env_cfg(), rl_cfg=rl_cfg,
+                           play_env_cfg=trot_play_env_cfg(), rl_cfg=rl_cfg,
                            runner_cls=VelocityOnPolicyRunner)

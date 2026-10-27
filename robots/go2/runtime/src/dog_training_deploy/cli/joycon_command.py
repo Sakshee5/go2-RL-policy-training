@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 import torch
 
-from dog_training_deploy.go2.posture_runtime import clamp_command
+from dog_training_deploy.go2.locomotion_runtime import clamp_command
 
 RIGHT_NAME = "Joy-Con (R)"
 X_BUTTON = 2
@@ -23,7 +23,7 @@ class JoyConEvent:
 
 
 class JoyConCommandSource:
-    """Poll the right Joy-Con and expose posture commands and mark events."""
+    """Poll the right Joy-Con and expose velocity and posture commands and mark events."""
 
     def __init__(self, command: torch.Tensor, command_limits: torch.Tensor, *, pygame_module=None) -> None:
         if pygame_module is None:

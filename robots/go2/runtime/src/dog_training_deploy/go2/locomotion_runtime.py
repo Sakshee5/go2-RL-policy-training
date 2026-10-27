@@ -13,7 +13,7 @@ ACTION_DIM = 12
 OBS_DIM = 50
 LOWCMD_MOTOR_DIM = 20
 PHASE_PERIOD_S = 0.6
-POSTURE_COMMAND_LIMITS = (
+LOCOMOTION_COMMAND_LIMITS = (
     (-0.75, 1.25),
     (-0.40, 0.40),
     (-0.75, 0.75),
@@ -48,7 +48,7 @@ DEFAULT_ACTION_SCALE = 0.25
 
 
 @dataclass(frozen=True)
-class LoadedPosturePolicy:
+class LoadedLocomotionPolicy:
     checkpoint: Path
     device: str
     default_joint_pos: torch.Tensor
@@ -78,8 +78,8 @@ def _load_meta(checkpoint: Path) -> dict:
     return json.loads(meta_path.read_text())
 
 
-def load_posture_policy(checkpoint: Path, device: str | None = None) -> LoadedPosturePolicy:
-    """Load a TorchScript posture actor exported by scripts/export_posture_torchscript.py."""
+def load_locomotion_policy(checkpoint: Path, device: str | None = None) -> LoadedLocomotionPolicy:
+    """Load a TorchScript trot actor exported by training/recipes/go2/export_trot_torchscript.py."""
 
     if not checkpoint.is_file():
         raise FileNotFoundError(f"Checkpoint not found: {checkpoint}")
@@ -107,13 +107,13 @@ def load_posture_policy(checkpoint: Path, device: str | None = None) -> LoadedPo
         device=selected_device,
     )
 
-    return LoadedPosturePolicy(
+    return LoadedLocomotionPolicy(
         checkpoint=checkpoint,
         device=selected_device,
         default_joint_pos=default_joint_pos,
         action_scale=action_scale,
         command_limits=torch.tensor(
-            POSTURE_COMMAND_LIMITS, dtype=torch.float32, device=selected_device
+            LOCOMOTION_COMMAND_LIMITS, dtype=torch.float32, device=selected_device
         ),
         policy=policy,
     )
@@ -157,8 +157,8 @@ def projected_gravity_from_imu(quat_wxyz: torch.Tensor) -> torch.Tensor:
     return _quat_rotate_inverse(quat_wxyz, gravity_w)
 
 
-class PostureObservationBuilder:
-    """Build the posture-policy actor observation from Unitree low-level state."""
+class LocomotionObservationBuilder:
+    """Build the locomotion-policy actor observation from Unitree low-level state."""
 
     def __init__(
         self,

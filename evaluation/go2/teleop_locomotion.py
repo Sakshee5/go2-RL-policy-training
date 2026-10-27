@@ -19,8 +19,8 @@ from typing import Final
 
 import torch
 
-from go2_rl_skills_v1.tasks.go2.posture_flat import POSTURE_TASK_ID
-from go2_rl_skills_v1.tasks.go2.posture_terms import VelocityPostureCommand
+from go2_rl_skills_v1.tasks.go2.locomotion_trot import TROT_V1_TASK_ID
+from go2_rl_skills_v1.tasks.go2.locomotion_terms import VelocityPostureCommand
 from mjlab.envs import ManagerBasedRlEnv
 from mjlab.rl import MjlabOnPolicyRunner, RslRlVecEnvWrapper
 from mjlab.tasks.registry import load_env_cfg, load_rl_cfg, load_runner_cls
@@ -156,14 +156,14 @@ def main() -> int:
 
     configure_torch_backends()
     device = "cuda:0" if torch.cuda.is_available() else "cpu"
-    env_cfg = load_env_cfg(POSTURE_TASK_ID, play=True)
+    env_cfg = load_env_cfg(TROT_V1_TASK_ID, play=True)
     env_cfg.scene.num_envs = 1
-    agent_cfg = load_rl_cfg(POSTURE_TASK_ID)
+    agent_cfg = load_rl_cfg(TROT_V1_TASK_ID)
     render_mode = None
     raw_env = ManagerBasedRlEnv(cfg=env_cfg, device=device, render_mode=render_mode)
     env = RslRlVecEnvWrapper(raw_env, clip_actions=agent_cfg.clip_actions)
 
-    runner_cls = load_runner_cls(POSTURE_TASK_ID) or MjlabOnPolicyRunner
+    runner_cls = load_runner_cls(TROT_V1_TASK_ID) or MjlabOnPolicyRunner
     runner = runner_cls(env, asdict(agent_cfg), device=device)
     runner.load(str(checkpoint), load_cfg={"actor": True}, strict=True, map_location=device)
     command_term = env.unwrapped.command_manager.get_term("twist")

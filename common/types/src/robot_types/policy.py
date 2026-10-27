@@ -7,7 +7,7 @@ from pathlib import Path
 
 import yaml
 
-OBSERVATION_ADAPTERS = frozenset(("go2_posture_v5",))
+OBSERVATION_ADAPTERS = frozenset(("go2_locomotion_v1",))
 ACTION_ADAPTERS = frozenset(("go2_joint_position_v1",))
 _REQUIRED_KEYS = frozenset(("model", "observation_adapter", "action_adapter"))
 
@@ -37,14 +37,14 @@ def load_policy_config(path: str | Path) -> PolicyConfig:
 
 
 def resolve_policy_config(
-    *, policy_config: str | Path | None, checkpoint: str | Path | None
+    *, gait: str | Path | None, checkpoint: str | Path | None
 ) -> PolicyConfig:
-    """Load a bundle config, or retain the direct-checkpoint V5 research shortcut."""
+    """Load a gait YAML, or use a compatible 50-input TorchScript checkpoint."""
 
-    if policy_config is not None:
+    if gait is not None:
         if checkpoint is not None:
-            raise ValueError("Pass either --policy-config or --checkpoint, not both")
-        return load_policy_config(policy_config)
+            raise ValueError("Pass either --gait or --checkpoint, not both")
+        return load_policy_config(gait)
     if checkpoint is None:
-        raise ValueError("Pass --policy-config or --checkpoint")
-    return PolicyConfig(Path(checkpoint), "go2_posture_v5", "go2_joint_position_v1")
+        raise ValueError("Pass --gait or --checkpoint")
+    return PolicyConfig(Path(checkpoint), "go2_locomotion_v1", "go2_joint_position_v1")

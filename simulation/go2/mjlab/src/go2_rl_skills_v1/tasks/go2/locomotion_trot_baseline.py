@@ -10,7 +10,7 @@ from go2_rl_skills_v1.task_families.locomotion.config.go2.rl_cfg import (
 )
 from go2_rl_skills_v1.task_families.locomotion.rl import VelocityOnPolicyRunner
 
-BASELINE_TASK_ID = "Go2RLSkills-Go2-Flat-v1"
+BASELINE_TASK_ID = "Go2RLSkills-Go2-Locomotion-Trot-Baseline-v1"
 
 
 def baseline_env_cfg():

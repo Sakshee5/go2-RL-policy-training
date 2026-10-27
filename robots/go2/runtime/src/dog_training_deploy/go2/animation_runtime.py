@@ -12,7 +12,7 @@ import numpy as np
 import torch
 import yaml
 
-from .posture_runtime import ACTION_DIM, GO2_JOINT_IDS_MAP, projected_gravity_from_imu
+from .locomotion_runtime import ACTION_DIM, GO2_JOINT_IDS_MAP, projected_gravity_from_imu
 
 ANIMATION_OBSERVATION_ADAPTER = "go2_marking_v1"
 ANIMATION_ACTION_ADAPTER = "go2_marking_correction_v1"

@@ -6,7 +6,7 @@ from pathlib import Path
 
 import torch
 
-from go2_rl_skills_v1.tasks.go2.posture_terms import VelocityPostureCommand  # noqa: E402
+from go2_rl_skills_v1.tasks.go2.locomotion_terms import VelocityPostureCommand  # noqa: E402
 from mjlab.envs import ManagerBasedRlEnv  # noqa: E402
 from mjlab.rl import MjlabOnPolicyRunner, RslRlVecEnvWrapper  # noqa: E402
 from mjlab.tasks.registry import load_env_cfg, load_rl_cfg, load_runner_cls  # noqa: E402
@@ -16,7 +16,7 @@ from mjlab.utils.wrappers import VideoRecorder  # noqa: E402
 def main() -> int:
     if len(sys.argv) != 11:
         print(
-            "Usage: python scripts/render_posture_demo.py <task_id> <checkpoint_path> <video_path> <num_steps> <lin_x> <lin_y> <yaw> <pitch> <roll> <height_offset>",
+            "Usage: python evaluation/go2/render_locomotion_demo.py <task_id> <checkpoint_path> <video_path> <num_steps> <lin_x> <lin_y> <yaw> <pitch> <roll> <height_offset>",
             file=sys.stderr,
         )
         return 2

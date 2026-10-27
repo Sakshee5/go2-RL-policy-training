@@ -230,7 +230,7 @@ class SignedVelocityYawGridCommand(VelocityPostureCommand):
         # Jitter inside a half-cell so the grid owns coverage without producing
         # exactly 49 command tuples. Clamp initially safe edge cells to the
         # documented low/mid envelope; later unlocked cells retain their natural
-        # midpoint bounds within the v5 command envelope.
+        # midpoint bounds within the trot V3 command envelope.
         vx_half_width = torch.where(cells[:, 0].eq(0) | cells[:, 0].eq(6), 0.19, 0.19)
         yaw_half_width = torch.where(cells[:, 1].eq(0) | cells[:, 1].eq(6), 0.125, 0.125)
         jittered_vx = vx + torch.empty(len(env_ids), device=self.device).uniform_(-1.0, 1.0) * vx_half_width

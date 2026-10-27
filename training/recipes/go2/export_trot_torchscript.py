@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-shot export of the posture RSL-RL checkpoint to TorchScript.
+"""One-shot export of the trot RSL-RL checkpoint to TorchScript.
 
 Why TorchScript (not ONNX):
   This workspace's controller is Python + PyTorch. TorchScript loads with the
@@ -13,8 +13,8 @@ from the training contract, loads actor_state_dict, and traces it.
 
 Usage (from workspace root, with torch available):
 
-  uv run --project robots/go2/runtime python training/recipes/go2/export_posture_torchscript.py \\
-    --checkpoint policies/go2/posture_control/model_12596.pt
+  uv run --project robots/go2/runtime python training/recipes/go2/export_trot_torchscript.py \\
+    --checkpoint policies/go2/trot/model_12596.pt
 """
 
 from __future__ import annotations
@@ -47,7 +47,7 @@ DEFAULT_JOINT_POS = (
 )
 ACTION_SCALE = 0.25
 NORMALIZER_EPS = 1e-2
-DEFAULT_POLICY_DIR = Path(__file__).resolve().parents[3] / "policies/go2/posture_control"
+DEFAULT_POLICY_DIR = Path(__file__).resolve().parents[3] / "policies/go2/trot"
 
 
 class EmpiricalNormalization(nn.Module):
@@ -65,8 +65,8 @@ class EmpiricalNormalization(nn.Module):
         return (x - self._mean) / (self._std + self.eps)
 
 
-class PostureActor(nn.Module):
-    """Deterministic posture actor: normalize -> MLP mean action."""
+class TrotActor(nn.Module):
+    """Deterministic trot actor: normalize -> MLP mean action."""
 
     def __init__(self) -> None:
         super().__init__()
@@ -101,7 +101,7 @@ def export(checkpoint: Path, output: Path, meta_output: Path) -> None:
     if "actor_state_dict" not in payload:
         raise KeyError(f"{checkpoint} has no actor_state_dict")
 
-    actor = PostureActor()
+    actor = TrotActor()
     actor.load_state_dict(_remap_state_dict(payload["actor_state_dict"]), strict=True)
     actor.eval()
 

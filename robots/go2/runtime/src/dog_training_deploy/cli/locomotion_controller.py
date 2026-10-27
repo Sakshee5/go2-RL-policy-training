@@ -31,13 +31,13 @@ from dog_training_deploy.go2.hardware import (
 )
 from dog_training_deploy.go2.policy_config import resolve_policy_config
 from dog_training_deploy.go2.policy_registry import make_policy_adapters
-from dog_training_deploy.go2.posture_runtime import (
+from dog_training_deploy.go2.locomotion_runtime import (
     GO2_DAMPING,
     GO2_JOINT_IDS_MAP,
     GO2_STIFFNESS,
     clamp_command,
     extract_action_tensor,
-    load_posture_policy,
+    load_locomotion_policy,
     resolve_device,
 )
 
@@ -76,8 +76,9 @@ class LatestLowState:
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--policy-config", type=Path, help="Path to a three-field policy.yaml bundle config.")
-    parser.add_argument("--checkpoint", type=Path, help="Legacy direct V5 TorchScript path.")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--gait", type=Path, metavar="PATH", help="Path to a three-field gait YAML (default: robots/go2/configs/trot-v3.yaml).")
+    selection.add_argument("--checkpoint", type=Path, help="Direct compatible 50-input TorchScript path.")
     parser.add_argument(
         "--animation-bundle", type=Path,
         help="Self-contained marking bundle directory (policy.yaml, metadata.json, reference.npz).",
@@ -90,7 +91,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         nargs=6,
         default=(0.0, 0.0, 0.0, 0.0, 0.0, 0.0),
         metavar=("VX", "VY", "YAW", "PITCH", "ROLL", "HEIGHT"),
-        help="Fixed 6D posture command used for closed-loop control.",
+        help="Fixed 6D velocity and posture command used for closed-loop control.",
     )
     parser.add_argument(
         "--control-dt",
@@ -109,7 +110,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         nargs="?",
         const="keyboard",
         choices=("keyboard", "joycon"),
-        help="Read posture commands from keyboard (default when bare) or right Joy-Con.",
+        help="Read velocity and posture commands from keyboard (default when bare) or right Joy-Con.",
     )
     parser.add_argument(
         "--yes",
@@ -136,7 +137,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 
 def main() -> int:
-    """Run posture checkpoint inference and publish Unitree LowCmd targets."""
+    """Run locomotion checkpoint inference and publish Unitree LowCmd targets."""
 
     args = parse_args()
     if args.control_dt <= 0:
@@ -150,10 +151,10 @@ def main() -> int:
 
     config = channel_config_from_args(args)
     policy_config = resolve_policy_config(
-        policy_config=args.policy_config if args.policy_config is not None else (None if args.checkpoint else repository_root() / "robots/go2/configs/posture-v5.yaml"),
+        gait=args.gait if args.gait is not None else (None if args.checkpoint else repository_root() / "robots/go2/configs/trot-v3.yaml"),
         checkpoint=args.checkpoint,
     )
-    bundle = load_posture_policy(policy_config.model.expanduser().resolve(), device=args.device)
+    bundle = load_locomotion_policy(policy_config.model.expanduser().resolve(), device=args.device)
     builder, action_adapter = make_policy_adapters(
         policy_config,
         default_joint_pos=bundle.default_joint_pos,

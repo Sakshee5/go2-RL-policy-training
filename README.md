@@ -2,7 +2,7 @@
 
 An integrated checkout for Go2 motion authoring, simulation and training, policy export, evaluation, and deployment. First-party code is maintained here; pinned upstream dependencies live in `third_party/`.
 
-Includes baseline locomotion, stand-from-scratch, posture/V5, marking, and the animator. Shared packages provide motion serialization, policy configuration, and robot assets.
+Includes trot locomotion, a separate baseline, stand-from-scratch, marking, and the animator. Shared packages provide motion serialization, policy configuration, and robot assets.
 
 ## Start here
 
@@ -40,7 +40,7 @@ Deployment needs the pinned native CycloneDDS installation as well as Python dep
 | `robots/go2/configs/` | Robot deployment configuration |
 | `robots/go2/deployments/` | Reserved for future deployment/container definitions |
 | `data/motions/go2/marking/` | Frozen marking reference and provenance |
-| `policies/go2/` | Selected posture and marking model artifacts |
+| `policies/go2/` | Selected trot and marking model artifacts |
 | `third_party/` | Pinned source dependencies |
 
 Directory names describe ownership; they do not prescribe Python module names. The existing imports `go2_rl_skills_v1`, `dog_training_deploy`, and `robot_animator` remain valid. Shared distributions expose `robot_types` and `go2_description`.

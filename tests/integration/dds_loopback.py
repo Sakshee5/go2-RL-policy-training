@@ -69,9 +69,9 @@ def main():
         env.pop("PYTHONPATH", None)
         env["PYTHONUNBUFFERED"] = "1"
         command = [
-            sys.executable, "-I", "-u", "-m", "dog_training_deploy.cli.posture_controller",
+            sys.executable, "-I", "-u", "-m", "dog_training_deploy.cli.locomotion_controller",
             "--teleop", "--animation-bundle", str(root / "policies/go2/marking-v1"),
-            "--policy-config", str(root / "robots/go2/configs/posture-v5.yaml"),
+            "--gait", str(root / "robots/go2/configs/trot-v3.yaml"),
             "--domain-id", str(args.domain_id), "--interface", "lo", "--device", "cpu", "--log-period", ".5",
         ]
         master, slave = pty.openpty()

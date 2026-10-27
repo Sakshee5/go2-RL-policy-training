@@ -13,7 +13,7 @@ from dog_training_deploy.config import add_channel_arguments, channel_config_fro
 from dog_training_deploy.dds import initialize_unitree_dds
 from dog_training_deploy.go2.policy_config import resolve_policy_config
 from dog_training_deploy.go2.policy_registry import make_policy_adapters
-from dog_training_deploy.go2.posture_runtime import clamp_command, load_posture_policy, resolve_device
+from dog_training_deploy.go2.locomotion_runtime import clamp_command, load_locomotion_policy, resolve_device
 
 
 class LatestLowState:
@@ -32,10 +32,11 @@ class LatestLowState:
             return self._msg, self._updates
 
 
-def parse_args() -> argparse.Namespace:
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--policy-config", type=Path, help="Path to a three-field policy.yaml bundle config.")
-    parser.add_argument("--checkpoint", type=Path, help="Legacy direct V5 TorchScript path.")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--gait", type=Path, metavar="PATH", help="Path to a three-field gait YAML.")
+    selection.add_argument("--checkpoint", type=Path, help="Direct compatible 50-input TorchScript path.")
     add_channel_arguments(parser)
     parser.add_argument("--device", default=resolve_device())
     parser.add_argument(
@@ -44,7 +45,7 @@ def parse_args() -> argparse.Namespace:
         nargs=6,
         default=(0.0, 0.0, 0.0, 0.0, 0.0, 0.0),
         metavar=("VX", "VY", "YAW", "PITCH", "ROLL", "HEIGHT"),
-        help="Fixed 6D posture command used for the dry-run observation contract.",
+        help="Fixed 6D velocity and posture command used for the dry-run observation contract.",
     )
     parser.add_argument(
         "--period",
@@ -52,7 +53,7 @@ def parse_args() -> argparse.Namespace:
         default=0.5,
         help="Seconds between inference summaries.",
     )
-    return parser.parse_args()
+    return parser.parse_args(argv)
 
 
 def main() -> int:
@@ -63,8 +64,8 @@ def main() -> int:
         raise ValueError("--period must be positive")
 
     config = channel_config_from_args(args)
-    policy_config = resolve_policy_config(policy_config=args.policy_config, checkpoint=args.checkpoint)
-    bundle = load_posture_policy(policy_config.model.expanduser().resolve(), device=args.device)
+    policy_config = resolve_policy_config(gait=args.gait, checkpoint=args.checkpoint)
+    bundle = load_locomotion_policy(policy_config.model.expanduser().resolve(), device=args.device)
     builder, _ = make_policy_adapters(
         policy_config,
         default_joint_pos=bundle.default_joint_pos,
