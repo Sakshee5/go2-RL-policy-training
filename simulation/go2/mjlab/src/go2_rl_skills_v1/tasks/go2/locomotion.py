@@ -1,4 +1,8 @@
+"""Shared staged locomotion tasks, parameterized by gait."""
+
 from __future__ import annotations
+
+from dataclasses import dataclass
 
 
 from mjlab.managers.curriculum_manager import CurriculumTermCfg
@@ -20,15 +24,30 @@ from .locomotion_terms import (
     velocity_posture_commands,
 )
 
-TROT_V1_TASK_ID = "Go2RLSkills-Go2-Locomotion-Trot-v1"
-TROT_V2_TASK_ID = "Go2RLSkills-Go2-Locomotion-Trot-v2"
-TROT_V3_TASK_ID = "Go2RLSkills-Go2-Locomotion-Trot-v3"
-TROT_V2_START_STEP = 158_400
-TROT_V3_START_STEP = 230_400
+
+@dataclass(frozen=True)
+class Gait:
+    name: str
+    # Contact sensor order: FR, FL, RR, RL.
+    offsets: tuple[float, float, float, float]
+
+    @property
+    def experiment_name(self) -> str:
+        return f"go2_locomotion_{self.name.lower()}"
+
+    def task_id(self, stage: int) -> str:
+        return f"Go2RLSkills-Go2-Locomotion-{self.name}-v{stage}"
 
 
-def _configure_trot_task(
+TROT = Gait("Trot", (0.0, 0.5, 0.5, 0.0))
+PACE = Gait("Pace", (0.0, 0.5, 0.0, 0.5))
+V2_START_STEP = 158_400
+V3_START_STEP = 230_400
+
+
+def _configure_locomotion_task(
     cfg,
+    gait: Gait,
     *,
     command_ranges: VelocityPostureCommandCfg.Ranges,
     rel_standing_envs: float = 0.2,
@@ -39,6 +58,7 @@ def _configure_trot_task(
     height_scale: float = 25.0,
     body_orientation_weight: float = -0.2,
 ):
+    cfg.rewards["foot_gait"].params["offset"] = list(gait.offsets)
     cfg.scene.num_envs = 1024
     cfg.commands["twist"] = VelocityPostureCommandCfg(
         entity_name="robot",
@@ -66,10 +86,11 @@ def _configure_trot_task(
     return cfg
 
 
-def trot_v1_env_cfg():
+def locomotion_v1_env_cfg(gait: Gait):
     cfg = unitree_go2_flat_env_cfg()
-    return _configure_trot_task(
+    return _configure_locomotion_task(
         cfg,
+        gait,
         command_ranges=VelocityPostureCommandCfg.Ranges(
             lin_vel_x=(-0.75, 1.25),
             lin_vel_y=(-0.4, 0.4),
@@ -81,12 +102,12 @@ def trot_v1_env_cfg():
     )
 
 
-
-def trot_v2_env_cfg():
-    """Second trot stage: expand the speed envelope with a preserved counter offset."""
+def locomotion_v2_env_cfg(gait: Gait):
+    """Second locomotion stage: expand the speed envelope with a preserved counter offset."""
     cfg = unitree_go2_flat_env_cfg()
-    _configure_trot_task(
+    _configure_locomotion_task(
         cfg,
+        gait,
         command_ranges=VelocityPostureCommandCfg.Ranges(
             lin_vel_x=(-0.75, 1.0),
             lin_vel_y=(-0.4, 0.4),
@@ -110,7 +131,7 @@ def trot_v2_env_cfg():
         func=velocity_posture_commands,
         params={
             "command_name": "twist",
-            "start_step": TROT_V2_START_STEP,
+            "start_step": V2_START_STEP,
             "stages": [
                 {
                     "step": 0,
@@ -139,9 +160,9 @@ def trot_v2_env_cfg():
     return cfg
 
 
-def trot_v3_env_cfg():
-    """Third trot stage: retain posture authority while extending V2 to 2 m/s."""
-    cfg = trot_v2_env_cfg()
+def locomotion_v3_env_cfg(gait: Gait):
+    """Third locomotion stage: retain posture authority while extending V2 to 2 m/s."""
+    cfg = locomotion_v2_env_cfg(gait)
     cfg.commands["twist"].ranges = VelocityPostureCommandCfg.Ranges(
         lin_vel_x=(-0.75, 1.5),
         lin_vel_y=(-0.4, 0.4),
@@ -152,7 +173,7 @@ def trot_v3_env_cfg():
     )
     cfg.curriculum["speed_envelope"].params = {
         "command_name": "twist",
-        "start_step": TROT_V3_START_STEP,
+        "start_step": V3_START_STEP,
         "stages": [
             {
                 "step": 0,
@@ -173,20 +194,8 @@ def trot_v3_env_cfg():
     return cfg
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-def trot_play_env_cfg():
-    cfg = trot_v1_env_cfg()
+def locomotion_play_env_cfg(gait: Gait):
+    cfg = locomotion_v1_env_cfg(gait)
     cfg.scene.num_envs = 1
     cfg.episode_length_s = int(1e9)
     cfg.observations["actor"].enable_corruption = False
@@ -195,23 +204,25 @@ def trot_play_env_cfg():
     return cfg
 
 
-def trot_rl_cfg():
+def locomotion_rl_cfg(gait: Gait):
     cfg = unitree_go2_ppo_runner_cfg()
-    cfg.experiment_name = "go2_locomotion_trot"
+    cfg.experiment_name = gait.experiment_name
     cfg.max_iterations = 3000
     cfg.save_interval = 100
     return cfg
 
 
-
 def register_tasks() -> None:
-    for task_id, env_cfg, rl_cfg in (
-        (TROT_V1_TASK_ID, trot_v1_env_cfg(), trot_rl_cfg()),
-        (TROT_V2_TASK_ID, trot_v2_env_cfg(), trot_rl_cfg()),
-        (TROT_V3_TASK_ID, trot_v3_env_cfg(), trot_rl_cfg()),
-    ):
-        if task_id in list_tasks():
-            continue
-        register_mjlab_task(task_id=task_id, env_cfg=env_cfg,
-                           play_env_cfg=trot_play_env_cfg(), rl_cfg=rl_cfg,
-                           runner_cls=VelocityOnPolicyRunner)
+    stages = (locomotion_v1_env_cfg, locomotion_v2_env_cfg, locomotion_v3_env_cfg)
+    for gait in (TROT, PACE):
+        for stage, env_factory in enumerate(stages, start=1):
+            task_id = gait.task_id(stage)
+            if task_id in list_tasks():
+                continue
+            register_mjlab_task(
+                task_id=task_id,
+                env_cfg=env_factory(gait),
+                play_env_cfg=locomotion_play_env_cfg(gait),
+                rl_cfg=locomotion_rl_cfg(gait),
+                runner_cls=VelocityOnPolicyRunner,
+            )
