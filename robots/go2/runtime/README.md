@@ -1,6 +1,12 @@
 # Go2 runtime and local DDS simulation
 
-This package retains the `dog_training_deploy` import and existing deployment CLIs. It owns state handling, posture inference/control, keyboard teleoperation, marking supervision, and the Unitree MuJoCo bridge.
+This package retains the `dog_training_deploy` import and existing deployment CLIs. It owns state handling, posture inference/control, keyboard and Joy-Con teleoperation, marking supervision, and the Unitree MuJoCo bridge.
+
+On Ubuntu/Debian, install the native build prerequisites once per machine:
+
+```sh
+sudo apt install build-essential pkg-config libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev libfreetype6-dev libportmidi-dev
+```
 
 From the monorepo root:
 
@@ -10,6 +16,20 @@ From the monorepo root:
 ```
 
 Bootstrap runs `scripts/setup_cyclonedds.sh`, which builds the pinned CycloneDDS 0.10.2 used by the hardware workflow. Bootstrap and launchers use that installation. A Linux GUI is required for interactive simulation and keyboard teleoperation.
+
+The runtime uv configuration builds pygame from source against system SDL. This avoids the bundled SDL 2.28.4 wheel's fallback joystick detection, which can miss a right Joy-Con even when Linux receives its stick and button events. Bootstrap checks the SDL build prerequisites before setting up deployment. Other Linux distributions need equivalent development packages and a system SDL build with udev support.
+
+If this deployment venv already contains pygame from a prebuilt wheel, rebuild it once:
+
+```sh
+uv sync --locked --project robots/go2/runtime --python 3.12 --reinstall-package pygame
+```
+
+The deployment venv is `robots/go2/runtime/.venv`; `./scripts/go2 deploy ...` selects it automatically. After pairing the Joy-Con, verify pygame detection without starting the robot controller:
+
+```sh
+./scripts/go2 deploy python -c 'import pygame; pygame.joystick.init(); print("SDL:", pygame.get_sdl_version()); print([pygame.joystick.Joystick(i).get_name() for i in range(pygame.joystick.get_count())])'
+```
 
 ## Local simulation
 
@@ -25,7 +45,9 @@ Then start the simulator in another terminal:
 ./scripts/go2 deploy dog-training-mujoco-sim
 ```
 
-Keep keyboard focus in the controller terminal for teleoperation. Commands are incremental: each keypress changes the stored target, and releasing a key does not zero it. `W/S` changes forward velocity, `A/D` lateral velocity, `Q/E` yaw, `I/K` pitch, `J/L` roll, and `O/H` height. `X` stops velocity/yaw; `Z` zeros all commands and cancels marking before playback begins. `B` ramps all commands to zero; `M` requests marking, including ramp-to-zero and settling. Marking requests are accepted while walking; movement inputs during the transition/playback are discarded. Omit `--animation-bundle` for posture-only control.
+Keep keyboard focus in the controller terminal for keyboard teleoperation. Commands are incremental: each keypress changes the stored target, and releasing a key does not zero it. `W/S` changes forward velocity, `A/D` lateral velocity, `Q/E` yaw, `I/K` pitch, `J/L` roll, and `O/H` height. `X` stops velocity/yaw; `Z` zeros all commands and cancels marking before playback begins. `B` ramps all commands to zero; `M` requests marking, including ramp-to-zero and settling. Marking requests are accepted while walking; movement inputs during the transition/playback are discarded. Omit `--animation-bundle` for posture-only control.
+
+For a locally paired right Joy-Con, use `--teleop joycon` instead. The stick controls forward/back and turning (Q/E) proportionally; hold the R bumper for strafing (A/D); the physical `Y` button requests marking and `X` stops until the stick is centered. The controller requires a device identified as `Joy-Con (R)` before hardware takeover, and neutralizes movement on disconnect until reconnection and recentering. Pygame reads the controller on the same host that runs the posture controller; this does not use the Go2 remote DDS topic. Pair the Joy-Con and verify the detected axes and printed X/Y/R button labels on the intended laptop first. Bluetooth availability, pairing, and input-device permissions on the robot host remain deployment prerequisites and must be checked there before onboard operation.
 
 To observe inference without publishing commands, use the dry-run CLI while the simulator provides a DDS state stream:
 
@@ -49,7 +71,24 @@ Then run the controller against hardware, without starting the local simulator:
 ./scripts/go2 deploy dog-training-posture-controller --hardware --interface eth0 --policy-config robots/go2/configs/posture-v5.yaml --animation-bundle policies/go2/marking-v1 --teleop
 ```
 
-After receiving state, the controller prompts for takeover confirmation and releases sport mode. Keep focus in its terminal for the same teleoperation keys. `Ctrl+C` exits and sends damping commands after takeover (`kp=0`, default `kd=2`).
+After receiving state, the controller prompts for takeover confirmation and releases sport mode. For keyboard mode, keep focus in its terminal. To use the Joy-Con, pair and verify it locally on the robot host before the run, then add `--teleop joycon`. `Ctrl+C` exits and sends damping commands after takeover (`kp=0`, default `kd=2`).
+
+The posture controller accepts independent proportional and derivative gains for each motor. Add any combination of `--kp-{fl,fr,rl,rr}-{hip,thigh,calf}` and `--kd-{fl,fr,rl,rr}-{hip,thigh,calf}` with a nonnegative finite value. Omitted options retain the defaults below; these apply while walking and during marking playback. `--damp-kd` remains the separate gain used for all actuators when exiting hardware control.
+
+| Joint | kp option (default) | kd option (default) |
+| --- | --- | --- |
+| FL hip | `--kp-fl-hip` (20) | `--kd-fl-hip` (1) |
+| FL thigh | `--kp-fl-thigh` (20) | `--kd-fl-thigh` (1) |
+| FL calf | `--kp-fl-calf` (40) | `--kd-fl-calf` (2) |
+| FR hip | `--kp-fr-hip` (20) | `--kd-fr-hip` (1) |
+| FR thigh | `--kp-fr-thigh` (20) | `--kd-fr-thigh` (1) |
+| FR calf | `--kp-fr-calf` (40) | `--kd-fr-calf` (2) |
+| RL hip | `--kp-rl-hip` (20) | `--kd-rl-hip` (1) |
+| RL thigh | `--kp-rl-thigh` (20) | `--kd-rl-thigh` (1) |
+| RL calf | `--kp-rl-calf` (40) | `--kd-rl-calf` (2) |
+| RR hip | `--kp-rr-hip` (20) | `--kd-rr-hip` (1) |
+| RR thigh | `--kp-rr-thigh` (20) | `--kd-rr-thigh` (1) |
+| RR calf | `--kp-rr-calf` (40) | `--kd-rr-calf` (2) |
 
 ## Commands and development
 

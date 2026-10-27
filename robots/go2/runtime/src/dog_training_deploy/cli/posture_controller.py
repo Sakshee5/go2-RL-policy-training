@@ -16,6 +16,7 @@ from unitree_sdk2py.idl.unitree_go.msg.dds_ import LowCmd_, LowState_
 from unitree_sdk2py.utils.crc import CRC
 
 from dog_training_deploy.cli.keyboard_command import KeyboardCommandSource
+from dog_training_deploy.cli.joycon_command import JoyConCommandSource
 from dog_training_deploy.go2.state_stream import StateStreamClock
 from dog_training_deploy.go2.animation_runtime import AnimationBundle
 from dog_training_deploy.go2.animation_supervisor import AnimationState, AnimationSupervisor, StateHealth
@@ -40,6 +41,20 @@ from dog_training_deploy.go2.posture_runtime import (
     resolve_device,
 )
 
+_POLICY_JOINT_NAMES = (
+    "fl_hip", "fl_thigh", "fl_calf",
+    "fr_hip", "fr_thigh", "fr_calf",
+    "rl_hip", "rl_thigh", "rl_calf",
+    "rr_hip", "rr_thigh", "rr_calf",
+)
+
+
+def _nonnegative_finite_gain(value: str) -> float:
+    gain = float(value)
+    if not math.isfinite(gain) or gain < 0:
+        raise argparse.ArgumentTypeError("gain must be finite and >= 0")
+    return gain
+
 
 class LatestLowState:
     def __init__(self) -> None:
@@ -59,7 +74,7 @@ class LatestLowState:
             return self._msg, self._updates, self._received_at
 
 
-def parse_args() -> argparse.Namespace:
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--policy-config", type=Path, help="Path to a three-field policy.yaml bundle config.")
     parser.add_argument("--checkpoint", type=Path, help="Legacy direct V5 TorchScript path.")
@@ -91,8 +106,10 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--teleop",
-        action="store_true",
-        help="Read incremental 6D posture commands from the keyboard.",
+        nargs="?",
+        const="keyboard",
+        choices=("keyboard", "joycon"),
+        help="Read posture commands from keyboard (default when bare) or right Joy-Con.",
     )
     parser.add_argument(
         "--yes",
@@ -105,7 +122,17 @@ def parse_args() -> argparse.Namespace:
         default=HARDWARE_DAMP_KD,
         help="Velocity damping gain applied to every actuator on hardware exit.",
     )
-    return parser.parse_args()
+    for policy_joint_idx, joint_name in enumerate(_POLICY_JOINT_NAMES):
+        for gain_name, defaults in (("kp", GO2_STIFFNESS), ("kd", GO2_DAMPING)):
+            parser.add_argument(
+                f"--{gain_name}-{joint_name.replace('_', '-')}",
+                dest=f"{gain_name}_{joint_name}",
+                type=_nonnegative_finite_gain,
+                default=defaults[policy_joint_idx],
+                metavar="GAIN",
+                help=f"{gain_name} gain for the {joint_name.replace('_', ' ')} motor.",
+            )
+    return parser.parse_args(argv)
 
 
 def main() -> int:
@@ -140,14 +167,18 @@ def main() -> int:
         torch.tensor(args.command, dtype=torch.float32, device=bundle.device),
         bundle.command_limits,
     )
-    keyboard: KeyboardCommandSource | None = None
-    if args.teleop:
-        keyboard = KeyboardCommandSource(command, bundle.command_limits)
+    input_source = None
+    if args.teleop == "keyboard":
+        input_source = KeyboardCommandSource(command, bundle.command_limits)
+    elif args.teleop == "joycon":
+        input_source = JoyConCommandSource(command, bundle.command_limits)
     reported_state = AnimationState.WALK
     keyboard_epoch = 0
     walking_command = command.clone()
     walking_targets: torch.Tensor | None = None
     last_animation_targets: torch.Tensor | None = None
+    stiffness = tuple(getattr(args, f"kp_{joint}") for joint in _POLICY_JOINT_NAMES)
+    damping = tuple(getattr(args, f"kd_{joint}") for joint in _POLICY_JOINT_NAMES)
     stream = StateStreamClock(simulated=not args.hardware, period_s=args.control_dt)
     crc = CRC()
     low_cmd = make_low_cmd()
@@ -172,6 +203,8 @@ def main() -> int:
 
     next_log_at = time.perf_counter()
     try:
+        if isinstance(input_source, JoyConCommandSource):
+            input_source.start()
         if args.hardware:
             print("[hardware] waiting for first lowstate before taking over...")
             while latest.snapshot()[0] is None:
@@ -187,8 +220,8 @@ def main() -> int:
             took_over = True
             release_sport_mode()
 
-        if keyboard is not None:
-            keyboard.start()
+        if isinstance(input_source, KeyboardCommandSource):
+            input_source.start()
 
         with torch.no_grad():
             while True:
@@ -213,46 +246,47 @@ def main() -> int:
                     walking_command.zero_()
                     walking_targets = None
                     last_animation_targets = None
-                    if keyboard is not None:
-                        keyboard.neutralize()
-                        keyboard.advance_epoch(supervisor.epoch)
+                    if input_source is not None:
+                        input_source.neutralize()
+                        input_source.advance_epoch(supervisor.epoch)
                         keyboard_epoch = supervisor.epoch
-                        keyboard.set_movement_enabled(False)
+                        input_source.set_movement_enabled(False)
                     print(f"[controller] {sample.reason}; playback canceled, waiting for fresh state.")
                 if not sample.ready:
-                    if keyboard is not None and stream.suspended:
-                        keyboard.drain_events()
-                        keyboard.neutralize()
+                    if input_source is not None and stream.suspended:
+                        input_source.drain_events()
+                        input_source.neutralize()
                     time.sleep(min(args.control_dt, .005))
                     continue
                 control_now = sample.control_s
-                if keyboard is not None:
-                    for event in keyboard.drain_events():
+                if input_source is not None:
+                    events = input_source.poll() if isinstance(input_source, JoyConCommandSource) else input_source.drain_events()
+                    for event in events:
                         if event.key == "m" and animation is None:
                             print("[teleop] M ignored: pass --animation-bundle to enable marking.")
                             continue
                         if supervisor.event(event.key, control_now, event.epoch):
                             if supervisor.state is AnimationState.RAMP_TO_ZERO:
-                                walking_command = keyboard.snapshot()
-                                keyboard.neutralize()
-                                keyboard.set_movement_enabled(False)
+                                walking_command = input_source.snapshot()
+                                input_source.neutralize()
+                                input_source.set_movement_enabled(False)
 
                 control = supervisor.step(control_now, health)
                 if control.state is not reported_state:
                     print(f"[teleop] {reported_state.value} -> {control.state.value} (control time {control_now:.2f}s)")
                     reported_state = control.state
-                if keyboard is not None and control.epoch != keyboard_epoch:
-                    keyboard.advance_epoch(control.epoch)
+                if input_source is not None and control.epoch != keyboard_epoch:
+                    input_source.advance_epoch(control.epoch)
                     keyboard_epoch = control.epoch
-                if keyboard is not None:
-                    keyboard.set_movement_enabled(control.state is AnimationState.WALK)
+                if input_source is not None:
+                    input_source.set_movement_enabled(control.state is AnimationState.WALK)
                 if control.reset_walking_runtime:
                     builder.reset()
                 if control.reset_animation_runtime and animation is not None:
                     animation.reset()
 
-                if control.state is AnimationState.WALK and keyboard is not None:
-                    walking_command = keyboard.snapshot()
+                if control.state is AnimationState.WALK and input_source is not None:
+                    walking_command = input_source.snapshot()
                 zero_command = torch.zeros_like(walking_command)
                 active_command = walking_command * control.command_scale if control.state is AnimationState.RAMP_TO_ZERO else zero_command
                 if control.state in {AnimationState.WALK, AnimationState.RAMP_TO_ZERO, AnimationState.SETTLE, AnimationState.RETURN}:
@@ -283,8 +317,8 @@ def main() -> int:
                 for policy_joint_idx, motor_idx in enumerate(GO2_JOINT_IDS_MAP):
                     low_cmd.motor_cmd[motor_idx].q = float(joint_targets[0, policy_joint_idx])
                     low_cmd.motor_cmd[motor_idx].dq = 0.0
-                    low_cmd.motor_cmd[motor_idx].kp = GO2_STIFFNESS[policy_joint_idx]
-                    low_cmd.motor_cmd[motor_idx].kd = GO2_DAMPING[policy_joint_idx]
+                    low_cmd.motor_cmd[motor_idx].kp = stiffness[policy_joint_idx]
+                    low_cmd.motor_cmd[motor_idx].kd = damping[policy_joint_idx]
                     low_cmd.motor_cmd[motor_idx].tau = 0.0
                 low_cmd.crc = crc.Crc(low_cmd)
                 publisher.Write(low_cmd)
@@ -316,8 +350,8 @@ def main() -> int:
                 print("[hardware] damp commands sent.")
             except Exception as exc:
                 print(f"[hardware] damp publish failed: {exc}")
-        if keyboard is not None:
-            keyboard.stop()
+        if isinstance(input_source, KeyboardCommandSource):
+            input_source.stop()
         bundle.close()
     return 0
 
