@@ -23,16 +23,27 @@ CUDA (`cu128`, `.venv-cu128`) is the default installation. The root training lau
 | `Go2RLSkills-Go2-Locomotion-Pace-v1` | Pace with velocity, pitch, roll, and height commands |
 | `Go2RLSkills-Go2-Locomotion-Pace-v2` | Pace speed curriculum up to 2 m/s |
 | `Go2RLSkills-Go2-Locomotion-Pace-v3` | Pace speed curriculum with posture authority |
+| `Go2RLSkills-Go2-Locomotion-Bound-v1` | Experimental forward bound at 0.5–1.0 m/s with neutral posture |
 | `Go2RLSkills-Go2-Marking-v1` | Nominal marking reference tracking |
 | `Go2RLSkills-Go2-Marking-v1-Robust` | Robust marking variant |
 
-Trot and pace share the stage, play, and PPO factories in `tasks/go2/locomotion.py`. Gait definitions supply offsets in FR, FL, RR, RL order: trot `(0.0, 0.5, 0.5, 0.0)` and pace `(0.0, 0.5, 0.0, 0.5)`. Pace uses the separate experiment directory `logs/rsl_rl/go2_locomotion_pace`; all other stage settings match trot.
+Trot, pace, and bound share the task, play, and PPO factories in
+`tasks/go2/locomotion.py`, with gait-specific reward callbacks in
+`tasks/go2/locomotion_rewards.py`. Each gait uses `logs/rsl_rl/go2_locomotion_<gait>`.
 
-The intended training sequence is **V1 → V2 → V3**. All three stages use 50 actor inputs and the experiment directory `logs/rsl_rl/go2_locomotion_trot`, with checkpoints every 100 iterations. V2 and V3 use curriculum start-step offsets of 158,400 and 230,400. The separate 47-input baseline cannot directly resume into this sequence.
+For trot and pace, the intended training sequence is **V1 → V2 → V3**. All three stages use 50 actor inputs, with checkpoints every 100 iterations. V2 and V3 use curriculum start-step offsets of 158,400 and 230,400. The separate 47-input baseline cannot directly resume into this sequence.
+
+Bound currently has only an experimental V1 task. Train it with the standard launcher:
+
+```sh
+./scripts/go2 train train Go2RLSkills-Go2-Locomotion-Bound-v1
+```
 
 The selected training checkpoint is `policies/go2/trot/model_12596.pt`; its deployment model is `model_12596.ts` in the same directory. Use `evaluation/go2/teleop_locomotion.py` or `evaluation/go2/render_locomotion_demo.py` for evaluation, and `training/recipes/go2/export_trot_torchscript.py` for export.
 
-For each gait, all three stages share its V1 play configuration. Stage-specific play settings, deployment command limits, and physics reconciliation remain separate work.
+Trot and pace stages share their gait's V1 play configuration. Bound play uses
+the same forward commands, reward settings, and contacts as bound training.
+Deployment command limits and physics reconciliation remain separate work.
 
 Export utilities live in [training recipes](../../../training/recipes/go2); rendering and evaluation scripts live in [evaluation](../../../evaluation/go2). Run them as `./scripts/go2 train python <script> --help` from the monorepo root to see their preserved arguments. Frozen marking input is under `data/motions/go2/marking`, and selected model bundles are under `policies/go2`.
 
