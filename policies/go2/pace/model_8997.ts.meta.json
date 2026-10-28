@@ -1,0 +1,31 @@
+{
+  "format": "torchscript",
+  "source_checkpoint": "logs/rsl_rl/go2_locomotion_pace/2026-10-28_11-57-56_pace-v3/model_8997.pt",
+  "obs_dim": 50,
+  "action_dim": 12,
+  "hidden_dims": [
+    512,
+    256,
+    128
+  ],
+  "activation": "elu",
+  "obs_normalization": true,
+  "normalizer_eps": 0.01,
+  "default_joint_pos": [
+    -0.1,
+    0.9,
+    -1.8,
+    0.1,
+    0.9,
+    -1.8,
+    -0.1,
+    0.9,
+    -1.8,
+    0.1,
+    0.9,
+    -1.8
+  ],
+  "action_scale": 0.25,
+  "source_iter": 8997,
+  "rationale": "TorchScript keeps deploy on the existing PyTorch stack with no onnxruntime dependency. Revisit ONNX for C++/Unitree hardware."
+}
