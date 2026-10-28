@@ -3,10 +3,10 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from collections.abc import Callable
 
 
 from mjlab.managers.curriculum_manager import CurriculumTermCfg
-from mjlab.managers.reward_manager import RewardTermCfg
 from mjlab.tasks.registry import list_tasks, register_mjlab_task
 
 from go2_rl_skills_v1.task_families.locomotion.config.go2.env_cfgs import (
@@ -20,14 +20,17 @@ from go2_rl_skills_v1.task_families.locomotion.rl import VelocityOnPolicyRunner
 from .locomotion_terms import (
     VelocityPostureCommandCfg,
     phase_from_velocity_command,
-    track_body_posture,
     velocity_posture_commands,
 )
+
+
+from .locomotion_rewards import pace_rewards, trot_rewards
 
 
 @dataclass(frozen=True)
 class Gait:
     name: str
+    rewards: Callable
     # Contact sensor order: FR, FL, RR, RL.
     offsets: tuple[float, float, float, float]
 
@@ -39,8 +42,8 @@ class Gait:
         return f"Go2RLSkills-Go2-Locomotion-{self.name}-v{stage}"
 
 
-TROT = Gait("Trot", (0.0, 0.5, 0.5, 0.0))
-PACE = Gait("Pace", (0.0, 0.5, 0.0, 0.5))
+TROT = Gait("Trot", trot_rewards, (0.0, 0.5, 0.5, 0.0))
+PACE = Gait("Pace", pace_rewards, (0.0, 0.5, 0.0, 0.5))
 V2_START_STEP = 158_400
 V3_START_STEP = 230_400
 
@@ -51,12 +54,6 @@ def _configure_locomotion_task(
     *,
     command_ranges: VelocityPostureCommandCfg.Ranges,
     rel_standing_envs: float = 0.2,
-    smoothness_scale: float = 1.0,
-    track_posture_weight: float = 1.5,
-    pitch_scale: float = 4.0,
-    roll_scale: float = 4.0,
-    height_scale: float = 25.0,
-    body_orientation_weight: float = -0.2,
 ):
     cfg.rewards["foot_gait"].params["offset"] = list(gait.offsets)
     cfg.scene.num_envs = 1024
@@ -69,26 +66,12 @@ def _configure_locomotion_task(
     )
     cfg.observations["actor"].terms["phase"].func = phase_from_velocity_command
     cfg.observations["critic"].terms["phase"].func = phase_from_velocity_command
-    cfg.rewards["track_posture"] = RewardTermCfg(
-        func=track_body_posture,
-        weight=track_posture_weight,
-        params={
-            "command_name": "twist",
-            "nominal_base_height": 0.32,
-            "pitch_scale": pitch_scale,
-            "roll_scale": roll_scale,
-            "height_scale": height_scale,
-        },
-    )
-    cfg.rewards["body_orientation_l2"].weight = body_orientation_weight
-    cfg.rewards["action_rate_l2"].weight = -0.05 * smoothness_scale
-    cfg.rewards["foot_slip"].weight = -0.25 * smoothness_scale
     return cfg
 
 
 def locomotion_v1_env_cfg(gait: Gait):
     cfg = unitree_go2_flat_env_cfg()
-    return _configure_locomotion_task(
+    cfg = _configure_locomotion_task(
         cfg,
         gait,
         command_ranges=VelocityPostureCommandCfg.Ranges(
@@ -100,6 +83,8 @@ def locomotion_v1_env_cfg(gait: Gait):
             base_height_offset=(-0.06, 0.06),
         ),
     )
+    cfg.rewards = gait.rewards(cfg.rewards, 1)
+    return cfg
 
 
 def locomotion_v2_env_cfg(gait: Gait):
@@ -117,16 +102,11 @@ def locomotion_v2_env_cfg(gait: Gait):
             base_height_offset=(-0.06, 0.06),
         ),
         rel_standing_envs=0.1,
-        smoothness_scale=0.8,
     )
     cfg.commands["twist"].resampling_time_range = (1.0, 3.0)
     # The base velocity curriculum uses absolute counters and would jump straight
     # to its late 2 m/s stage when restoring a checkpoint with a high counter.
     cfg.curriculum.pop("command_vel", None)
-    # `track_posture` is the command-relative pitch/roll/height objective.
-    # A level-only orientation penalty would oppose nonzero posture commands.
-    cfg.rewards["body_orientation_l2"].weight = 0.0
-    cfg.rewards["track_linear_velocity"].weight = 2.0
     cfg.curriculum["speed_envelope"] = CurriculumTermCfg(
         func=velocity_posture_commands,
         params={
@@ -157,12 +137,15 @@ def locomotion_v2_env_cfg(gait: Gait):
             ],
         },
     )
+    cfg.rewards = gait.rewards(cfg.rewards, 2)
     return cfg
 
 
 def locomotion_v3_env_cfg(gait: Gait):
     """Third locomotion stage: retain posture authority while extending V2 to 2 m/s."""
     cfg = locomotion_v2_env_cfg(gait)
+    cfg.rewards = gait.rewards(unitree_go2_flat_env_cfg().rewards, 3)
+    cfg.rewards["foot_gait"].params["offset"] = list(gait.offsets)
     cfg.commands["twist"].ranges = VelocityPostureCommandCfg.Ranges(
         lin_vel_x=(-0.75, 1.5),
         lin_vel_y=(-0.4, 0.4),

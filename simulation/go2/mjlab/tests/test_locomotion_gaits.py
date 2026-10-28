@@ -32,7 +32,11 @@ def test_gaits_share_stage_configuration(stage, play):
     assert trot.rewards["foot_gait"].params["offset"] == [0.0, 0.5, 0.5, 0.0]
     assert pace.rewards["foot_gait"].params["offset"] == [0.0, 0.5, 0.0, 0.5]
     pace.rewards["foot_gait"].params["offset"] = [0.0, 0.5, 0.5, 0.0]
-    assert _comparable(asdict(trot)) == _comparable(asdict(pace))
+    trot_env = asdict(trot)
+    pace_env = asdict(pace)
+    trot_env.pop("rewards")
+    pace_env.pop("rewards")
+    assert _comparable(trot_env) == _comparable(pace_env)
     trot_rl = asdict(load_rl_cfg(trot_id))
     pace_rl = asdict(load_rl_cfg(pace_id))
     assert trot_rl.pop("experiment_name") == "go2_locomotion_trot"
