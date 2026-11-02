@@ -1,4 +1,4 @@
-"""Pure timing and safety gate for a single Go2 marking animation."""
+"""Pure timing and safety gate for Go2 reference actions."""
 
 from __future__ import annotations
 
@@ -39,7 +39,7 @@ class SupervisorOutput:
 
 
 class AnimationSupervisor:
-    """Enforce WALK → ramp → settle → one animation → return → WALK.
+    """Enforce WALK → ramp → settle → configured action → return → WALK.
 
     Call ``event`` for timestamped keyboard events and ``step`` once per control
     cycle. The caller must discard queued terminal events when ``epoch`` changes.
@@ -53,9 +53,26 @@ class AnimationSupervisor:
     RETURN_BLEND_S = 0.30
     MAX_STATE_AGE_S = 0.10
 
-    def __init__(self, standing_q: tuple[float, ...]) -> None:
+    def __init__(
+        self, standing_q: tuple[float, ...], *, animation_duration_s: float = ANIMATION_S,
+        cyclic: bool = False, cycles: int = 1, entry_hold_s: float = 0.0,
+        exit_hold_s: float = 0.0,
+    ) -> None:
         if len(standing_q) != 12:
             raise ValueError("standing_q must contain 12 joints")
+        if (not all(math.isfinite(value) for value in (animation_duration_s, entry_hold_s, exit_hold_s))
+                or animation_duration_s <= 0 or entry_hold_s < 0 or exit_hold_s < 0):
+            raise ValueError("animation timing must be finite and positive, with nonnegative holds")
+        if isinstance(cycles, bool) or not isinstance(cycles, int) or cycles < 1:
+            raise ValueError("cycles must be a positive integer")
+        if not cyclic and cycles != 1:
+            raise ValueError("repetition requires a cyclic action bundle")
+        self.cyclic = cyclic
+        self.cycle_duration_s = animation_duration_s
+        self.entry_hold_s = entry_hold_s
+        self.exit_hold_s = exit_hold_s
+        self.animation_duration_s = entry_hold_s + cycles * animation_duration_s + exit_hold_s
+        self._stop_at_s: float | None = None
         self.standing_q = tuple(float(x) for x in standing_q)
         self.state = AnimationState.WALK
         self.epoch = 0
@@ -69,6 +86,7 @@ class AnimationSupervisor:
         """Cancel playback and invalidate queued events after a stream interruption."""
         self._transition(AnimationState.WALK, now_s)
         self._animate_started_at = None
+        self._stop_at_s = None
         self._last_terminal_at = {"b": -math.inf, "m": -math.inf}
 
     def event(self, key: str, timestamp_s: float, epoch: int) -> bool:
@@ -87,6 +105,15 @@ class AnimationSupervisor:
                 return False
         if epoch != self.epoch or timestamp_s < self._entered_at:
             return False
+        if self.state is AnimationState.ANIMATE and self.cyclic and key in {"z", "b"}:
+            assert self._animate_started_at is not None
+            elapsed = max(0.0, timestamp_s - self._animate_started_at - self.entry_hold_s)
+            boundary = (math.floor(elapsed / self.cycle_duration_s) + 1) * self.cycle_duration_s
+            self._stop_at_s = min(
+                self._stop_at_s if self._stop_at_s is not None else self.animation_duration_s,
+                self.entry_hold_s + boundary + self.exit_hold_s,
+            )
+            return True
         if key == "z":
             if self.state in {AnimationState.RAMP_TO_ZERO, AnimationState.SETTLE}:
                 self._transition(AnimationState.WALK, timestamp_s)
@@ -122,6 +149,7 @@ class AnimationSupervisor:
                 if now_s - self._settle_good_since >= self.SETTLE_DWELL_S:
                     self._transition(AnimationState.ANIMATE, now_s)
                     self._animate_started_at = now_s
+                    self._stop_at_s = None
                     reset_animation = True
             else:
                 self._settle_good_since = None
@@ -129,12 +157,17 @@ class AnimationSupervisor:
         if self.state is AnimationState.ANIMATE:
             assert self._animate_started_at is not None
             elapsed = max(0.0, now_s - self._animate_started_at)
-            if elapsed >= self.ANIMATION_S:
+            duration = self._stop_at_s if self._stop_at_s is not None else self.animation_duration_s
+            if elapsed >= duration:
                 self._transition(AnimationState.RETURN, now_s)
                 reset_walk = True
             else:
+                reference_elapsed = elapsed
+                if self._stop_at_s is not None and elapsed >= self._stop_at_s - self.exit_hold_s:
+                    # Use the trained final standing hold after an early cycle stop.
+                    reference_elapsed += self.animation_duration_s - self._stop_at_s
                 return self._output(
-                    animation_elapsed_s=elapsed,
+                    animation_elapsed_s=reference_elapsed,
                     animation_blend=min(1.0, elapsed / self.ENTRY_BLEND_S),
                     reset_animation_runtime=reset_animation,
                 )

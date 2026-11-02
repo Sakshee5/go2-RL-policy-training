@@ -7,6 +7,7 @@ import pytest
 import torch
 from types import SimpleNamespace
 
+from go2_rl_skills_v1.task_families.reference_tracking import rewards as reference_rewards
 from go2_rl_skills_v1.tasks.go2 import marking
 from go2_rl_skills_v1.tasks.go2.marking import go2_marking_env_cfg
 
@@ -23,7 +24,7 @@ def _reward_env(term, *, foot_heights=None, gravity=None, quaternion=None, posit
     )
     if foot_heights is not None:
         data.site_pos_w[0, :, 2] = torch.as_tensor(foot_heights) + 0.022
-    term._foot_site_ids = torch.tensor([0, 1, 2, 3])
+    term.foot_site_ids = torch.tensor([0, 1, 2, 3])
     return SimpleNamespace(
         action_manager=SimpleNamespace(get_term=lambda _: term),
         scene={"robot": SimpleNamespace(data=data)},
@@ -37,31 +38,31 @@ def test_clearance_and_body_rewards_track_the_reference_instead_of_constant_or_u
         foot_heights=lambda: torch.tensor([[0.0, 0.0, 0.18, 0.0]]),
         reference_quat=lambda: reference_quat,
     )
-    matching_clearance = marking.clearance_tracking(_reward_env(term, foot_heights=[0.0, 0.0, 0.18, 0.0]))
-    wrong_clearance = marking.clearance_tracking(_reward_env(term, foot_heights=[0.0, 0.0, 0.0, 0.0]))
+    matching_clearance = reference_rewards.clearance_tracking(_reward_env(term, foot_heights=[0.0, 0.0, 0.18, 0.0]))
+    wrong_clearance = reference_rewards.clearance_tracking(_reward_env(term, foot_heights=[0.0, 0.0, 0.0, 0.0]))
     assert matching_clearance.item() > wrong_clearance.item()
     assert matching_clearance.item() > 0.99
 
     matching_body = _reward_env(term, gravity=[[0.0, -1.0, 0.0]], quaternion=reference_quat)
     upright_body = _reward_env(term, gravity=[[0.0, 0.0, -1.0]], quaternion=[[1.0, 0.0, 0.0, 0.0]])
-    assert marking.body_quaternion_tracking(matching_body).item() > marking.body_quaternion_tracking(upright_body).item()
-    assert marking.body_roll_tracking(matching_body).item() > marking.body_roll_tracking(upright_body).item()
+    assert reference_rewards.body_quaternion_tracking(matching_body).item() > reference_rewards.body_quaternion_tracking(upright_body).item()
+    assert reference_rewards.body_roll_tracking(matching_body).item() > reference_rewards.body_roll_tracking(upright_body).item()
 
 
 def test_support_and_effort_costs_use_measured_support_and_torque_not_all_feet_or_zero_targets(monkeypatch):
     """Score intended support feet and measured effort; the lifted foot and empty torque targets must not distort training."""
     term = SimpleNamespace(
         grounded=lambda: torch.tensor([[True, True, False, True]]),
-        _foot_site_ids=torch.tensor([0, 1, 2, 3]),
+        foot_site_ids=torch.tensor([0, 1, 2, 3]),
     )
     env = _reward_env(term, torques=[[2.0] * 12])
-    monkeypatch.setattr(marking.mdp, "foot_contact", lambda *_: torch.tensor([[1.0, 1.0, 0.0, 1.0]]))
+    monkeypatch.setattr(reference_rewards.mdp, "foot_contact", lambda *_: torch.tensor([[1.0, 1.0, 0.0, 1.0]]))
 
     # Three intended supports all contact: the free rear-left foot must not
     # reduce this reward.  Measured torque must remain visible even if target
     # effort has not been populated by the backend.
-    assert marking.support_contact_tracking(env, "feet").item() == pytest.approx(1.0)
-    assert marking.effort_cost(env).item() > 0.0
+    assert reference_rewards.support_contact_tracking(env, "feet").item() == pytest.approx(1.0)
+    assert reference_rewards.effort_cost(env).item() > 0.0
 
 
 def test_xy_drift_is_relative_to_the_reset_anchor_not_world_origin():
@@ -70,8 +71,8 @@ def test_xy_drift_is_relative_to_the_reset_anchor_not_world_origin():
     anchored = _reward_env(term, position=[[1.5, -2.0, 0.3]])
     displaced = _reward_env(term, position=[[1.8, -2.0, 0.3]])
 
-    assert marking.xy_drift_cost(anchored).item() == pytest.approx(0.0)
-    assert marking.xy_drift_cost(displaced).item() > 0.0
+    assert reference_rewards.xy_drift_cost(anchored).item() == pytest.approx(0.0)
+    assert reference_rewards.xy_drift_cost(displaced).item() > 0.0
 
 
 def test_cpu_environment_initializes_and_steps_a_56_to_12_actor_frame():

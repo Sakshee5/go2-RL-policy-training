@@ -27,12 +27,17 @@ Playback has a 0.50 s standing entry hold, 4.3 s source played at a 1.5 time sca
 The runtime requires five files:
 
 - `model.ts`: deterministic TorchScript mapping batch `N×56` to `N×12` raw actions.
-- `policy.yaml`: exactly `model: model.ts`, `observation_adapter: go2_marking_v1`, `action_adapter: go2_marking_correction_v1`, `metadata: metadata.json`, `reference: reference.npz`.
+- `policy.yaml`: exactly `model: model.ts`, `observation_adapter: go2_reference_v1`, `action_adapter: go2_reference_correction_v1`, `metadata: metadata.json`, `reference: reference.npz`.
 - `metadata.json`: format version 1, observation/action dimensions, joint/foot names, standing pose, action scale, joint limits, gains, effort limits, policy period, hold times, time scale, source duration/hash, and `observation_normalization: none`.
 - `reference.npz`: authoritative original dense reference.
 - `provenance.json`: source provenance including matching `source_sha256`.
 
-The loader currently enforces the supported clip hash `8d690c4796a5b006f44396eae67354a54afa4d940b7f319e834748956efbc5f0` and exact metadata constants. Editing the reference or replacing it with an arbitrary animator export requires a compatible trained policy and loader changes; see [generic playback backlog](../cleanup-backlog.md).
+The selected reference hash remains `8d690c4796a5b006f44396eae67354a54afa4d940b7f319e834748956efbc5f0`.
+The bundle declares `action_name: marking` and `playback_mode: once`, with one
+cycle and no cycle pause. Marking uses the same [named reference-policy contract](reference-policy-v1.md)
+and loader as tap: reference and model hashes are checked against provenance.
+Its model weights, reference samples, actor ABI and 7.70-second schedule are unchanged.
+The old marking-only adapter identifiers are no longer supported.
 
 ## Runtime supervision
 

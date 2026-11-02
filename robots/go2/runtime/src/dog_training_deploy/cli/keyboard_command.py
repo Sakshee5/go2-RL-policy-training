@@ -11,13 +11,13 @@ from threading import Lock, Thread
 
 import torch
 
-from dog_training_deploy.go2.posture_runtime import (
+from dog_training_deploy.go2.locomotion_runtime import (
     COMMAND_NAMES,
     COMMAND_STEPS,
     clamp_command,
 )
 
-# Incremental keyboard map for the 6D posture command.
+# Incremental keyboard map for the 6D velocity and posture command.
 KEY_DELTAS = {
     "w": (0, +1),
     "s": (0, -1),
@@ -42,7 +42,7 @@ class KeyboardEvent:
 
 
 class KeyboardCommandSource:
-    """Read incremental 6D posture commands from a raw terminal."""
+    """Read incremental 6D velocity and posture commands from a raw terminal."""
 
     def __init__(self, command: torch.Tensor, command_limits: torch.Tensor) -> None:
         self._lock = Lock()
@@ -70,7 +70,7 @@ class KeyboardCommandSource:
         self._thread.start()
         print(
             "Keyboard teleop: W/S vx, A/D vy, Q/E yaw, I/K pitch, J/L roll, "
-            "O/H height, X stop velocity, Z zero all, B ramp neutral, M mark."
+            "O/H height, X stop velocity, Z zero all, B ramp neutral, M selected action."
         )
         self._print_command()
 

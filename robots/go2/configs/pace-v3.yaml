@@ -1,0 +1,3 @@
+model: ../../../policies/go2/pace/model_8997.ts
+observation_adapter: go2_locomotion_v1
+action_adapter: go2_joint_position_v1

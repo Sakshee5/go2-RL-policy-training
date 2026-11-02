@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 from go2_description import marking_reference
+from go2_rl_skills_v1.tasks.go2.marking import go2_marking_env_cfg
 
 import torch
 
-from go2_rl_skills_v1.marking.evaluation import run_native_evaluation
+from go2_rl_skills_v1.task_families.reference_tracking.evaluation import run_native_evaluation
 
 
 REFERENCE = marking_reference()
@@ -24,7 +25,7 @@ class InvalidActor(torch.nn.Module):
 
 def test_failed_before_lift_uses_full_source_clearance_peak_and_keeps_metrics_finite():
     """Evaluate an early fall against the full intended lift; truncation must not inflate reported motion quality."""
-    result = run_native_evaluation(ZeroCorrection(), REFERENCE, nominal_episodes=1, include_disturbances=False)
+    result = run_native_evaluation(ZeroCorrection(), REFERENCE, env_cfg=go2_marking_env_cfg(play=True), nominal_episodes=1, include_disturbances=False)
     row = result["episodes"][0]
 
     assert row["steps"] < round(7.70 / .02)
@@ -41,7 +42,7 @@ def test_failed_before_lift_uses_full_source_clearance_peak_and_keeps_metrics_fi
 
 def test_unrun_force_cases_are_explicitly_reported_without_robustness_claim():
     """Report zero applied impulse when inference fails before a push; untested disturbances must not appear completed."""
-    result = run_native_evaluation(InvalidActor(), REFERENCE, nominal_episodes=0, include_disturbances=True)
+    result = run_native_evaluation(InvalidActor(), REFERENCE, env_cfg=go2_marking_env_cfg(play=True), nominal_episodes=0, include_disturbances=True)
 
     assert result["episodes"]
     for row in result["episodes"]:

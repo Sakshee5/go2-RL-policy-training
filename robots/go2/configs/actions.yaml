@@ -1,0 +1,5 @@
+# Selected, checked-in bundles. Paths are relative to this catalog.
+# Use --animation-bundle or a separate --action-catalog for local experiments.
+actions:
+  marking: ../../../policies/go2/marking-v1
+  tap: ../../../policies/go2/tap-v1

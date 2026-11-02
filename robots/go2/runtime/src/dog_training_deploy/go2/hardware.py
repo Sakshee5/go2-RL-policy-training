@@ -9,7 +9,7 @@ from unitree_sdk2py.idl.default import unitree_go_msg_dds__LowCmd_
 from unitree_sdk2py.idl.unitree_go.msg.dds_ import LowCmd_
 from unitree_sdk2py.utils.crc import CRC
 
-from dog_training_deploy.go2.posture_runtime import LOWCMD_MOTOR_DIM
+from dog_training_deploy.go2.locomotion_runtime import LOWCMD_MOTOR_DIM
 
 # kp=0, dq=0, q=0: velocity damping only. Small kd bleeds kinetic energy on exit.
 HARDWARE_DAMP_KD = 2.0
