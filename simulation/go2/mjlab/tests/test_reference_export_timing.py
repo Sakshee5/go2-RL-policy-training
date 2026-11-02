@@ -81,11 +81,3 @@ def test_export_reads_saved_scale_and_rejects_missing_scale(tmp_path):
     with pytest.raises(ValueError):load_reference_action_scale(p)
     p.write_text('actions:\n  correction:\n    action_scale: 0.5\n')
     with pytest.raises(ValueError):load_reference_action_scale(p)
-
-
-def test_export_requires_explicit_saved_action_scale(tmp_path):
-    from go2_rl_skills_v1.task_families.reference_tracking.export import load_reference_action_scale
-    config = tmp_path / "env.yaml"
-    config.write_text("actions:\n  correction:\n    timing: {}\n")
-    with pytest.raises(ValueError, match="configuration"):
-        load_reference_action_scale(config)

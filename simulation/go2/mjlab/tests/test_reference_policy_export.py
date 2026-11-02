@@ -19,7 +19,14 @@ def test_named_bundle_export_is_validated_and_preserves_actor_and_reference(tmp_
     validated=validate_reference_policy_metadata(meta,path/'reference.npz',provenance)
     assert validated.action_name == 'test_action'
     assert validated.timing.cycle_count == 3
-    assert (path/'policy.yaml').is_file()
+    assert path == tmp_path / "bundle"
+    assert {item.name for item in path.iterdir()} == {
+        "policy.yaml", "model.ts", "metadata.json", "reference.npz", "provenance.json"
+    }
+    assert meta["format_version"] == 1
+    assert meta["obs_dim"] == 56 and meta["action_dim"] == 12
+    assert meta["observation_normalization"] == "none"
+    assert (path / "reference.npz").read_bytes() == marking_reference().read_bytes()
     x=torch.randn(3,56)
     torch.testing.assert_close(torch.jit.load(str(path/'model.ts'))(x),Actor()(x))
     assert hashlib.sha256((path/'reference.npz').read_bytes()).hexdigest() == meta['source_sha256']
@@ -28,7 +35,7 @@ def test_named_bundle_export_is_validated_and_preserves_actor_and_reference(tmp_
 def test_bad_actor_does_not_leave_a_deployable_looking_partial_bundle(tmp_path):
     class Bad(torch.nn.Module):
         def forward(self, observation): return observation[:,:11]
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="Nx12"):
         export_reference_policy(Bad(),tmp_path/'bad',marking_reference(),action_name='bad',
            timing=ReferencePlaybackCfg(source_duration=4.3))
     assert not (tmp_path/'bad').exists()

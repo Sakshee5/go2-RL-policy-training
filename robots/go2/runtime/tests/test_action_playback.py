@@ -6,7 +6,7 @@ import yaml
 from dog_training_deploy.cli.locomotion_controller import parse_args
 from dog_training_deploy.go2.action_catalog import resolve_action_bundle
 from dog_training_deploy.go2.animation_supervisor import AnimationState, AnimationSupervisor
-from test_marking_supervisor import STANDING, health
+from test_action_supervisor import STANDING, health
 
 
 def test_named_action_catalog_resolves_relative_bundle_without_action_specific_code(tmp_path):

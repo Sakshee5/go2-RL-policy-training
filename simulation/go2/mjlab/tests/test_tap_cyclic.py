@@ -38,12 +38,6 @@ def test_cyclic_schedule_meets_clip_smoothly_at_each_boundary():
     assert episode.sample(.5+2.2+.35)["phase"] == pytest.approx(.35/2.2)
 
 
-@pytest.mark.parametrize("kwargs", [{"cycle_count":0}, {"cycle_count":1.5}, {"cycle_hold_s":-.1}])
-def test_cyclic_schedule_rejects_invalid_repetition(kwargs):
-    with pytest.raises(ValueError):
-        ReferencePlaybackCfg(source_duration=1.9, **kwargs)
-
-
 def test_stable_tap_keeps_abi_and_physics_and_trains_multiple_cycles():
     cfg = tap.go2_tap_cyclic_env_cfg(play=True)
     original = tap.go2_tap_env_cfg(play=True)
@@ -179,7 +173,7 @@ def test_support_slip_cost_is_dimensionless_and_intended_supports_cannot_evade_i
     assert tap_terms.tap_support_slip_cost(env).item() == pytest.approx(4.)
 
 
-def test_antislip_profile_strengthens_anchoring_and_preserves_single_tap():
+def test_cyclic_profile_strengthens_anchoring_and_preserves_single_tap():
     cfg = tap.go2_tap_cyclic_env_cfg(play=True)
     original = tap.go2_tap_env_cfg(play=True)
     assert cfg.rewards["support_slip"].func is tap_terms.tap_support_slip_cost

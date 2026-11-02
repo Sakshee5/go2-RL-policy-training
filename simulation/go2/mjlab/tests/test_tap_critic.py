@@ -58,7 +58,7 @@ def test_cyclic_reset_places_reference_supports_on_the_ground():
         env.close()
 
 
-def test_extended_tap_targets_match_native_evaluator_and_preserve_old_default(monkeypatch):
+def test_cyclic_tap_targets_match_native_evaluator_and_preserve_single_tap_scale(monkeypatch):
     from mjlab.envs import ManagerBasedRlEnv
     from go2_rl_skills_v1.task_families.reference_tracking.abi import action_targets, STANDING_Q
     cfg=tap.go2_tap_cyclic_env_cfg(play=True)
