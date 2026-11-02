@@ -1,0 +1,27 @@
+{
+  "agent_config_sha256": "f540ec85b02531be8ef623f4bfa111b10ad9edc6b35c134a9342ef2e55cdfce5",
+  "checkpoint_name": "model_2200.pt",
+  "checkpoint_sha256": "e29f26e32af3b301bc320313de692c882a03f261e1fb01e05ef9fdd5fa48db9c",
+  "env_config_sha256": "7e8911536d87879dcf2fc9a7163179b757bed49da2b7e4dd447325e2d9a36ca3",
+  "evaluation_sha256": {
+    "dds-1-seed6-stop0-report.json": "f14c1aac6923d70ffad47a30b5423e18fb2238c2c7c2d402f21ad5dc2b506076",
+    "dds-10-seed0-stop0-report.json": "5fc8ccbe54d7e067a7c6a6fd5aca2e35b04dd26a52a78aab611c8c8b8c53c197",
+    "dds-10-seed1-stop0-report.json": "a82eb5b2cc96d25f1e3bbf9886cd917e8f8527c640f5559fda3bdf74cb1a7768",
+    "dds-10-seed2-stop0-report.json": "ed88cd883829ac54b81b7377b378134593da164af7d6ff09c8c19bfbfbb3d7ee",
+    "dds-10-seed3-stop0-report.json": "d8fae97dd44d27bd7064594eb29623da7034b9edf9c671c50fa8457b94867941",
+    "dds-10-seed4-stop3-report.json": "61d9bd0c4b4ee8ab007f56595f091732ed1122ecb8daa8d8696c8b2b6badba31",
+    "dds-10-seed5-stop0-report.json": "44b70338d28c05d6fc8d6ff0d29baccf7a5bfa794468764f9c4adacfcbc391ec",
+    "model_2200-10tap-eval.json": "69e7e5558916b53c324f410a5c98056cdb197e287623407b028b6fb04f5a33e5",
+    "model_2200-sensitivity.json": "e0618cab47020f556a9627534cf66c8421d67ba2a7917b47f64c5ff4f878e612",
+    "readiness.json": "00fdb785c40f79649aee60384587ff4c1d212bfa1bf1b61340e5a19d56de956e"
+  },
+  "model_sha256": "e2aefc0121046575669bfca6a7a358f8f52142c25ea0221d386e9d9d56da8325",
+  "original_action_name": "tap-ten",
+  "promotion": {
+    "changes": "Rename deployment action to tap; model, reference, timing and gains unchanged.",
+    "date": "2026-11-02",
+    "source_bundle": "outputs/training/go2_tap_cyclic/deploy-ten-cpu-seed79"
+  },
+  "source_sha256": "4eb555ca160e1eb8f71d3cacce20c7ef10ea01b63fe8d6a41902bd3ab6a356b3",
+  "training_run": "2026-10-31_18-36-50_tap-range040-robust-cpu-seed79"
+}

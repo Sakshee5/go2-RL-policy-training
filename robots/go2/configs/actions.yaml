@@ -1,6 +1,5 @@
-# Paths are relative to this catalog. Add future compatible bundles as entries.
+# Selected, checked-in bundles. Paths are relative to this catalog.
+# Use --animation-bundle or a separate --action-catalog for local experiments.
 actions:
   marking: ../../../policies/go2/marking-v1
-  tap: ../../../outputs/training/go2_tap/deploy
-  tap-antislip: ../../../outputs/training/go2_tap_cyclic/deploy-antislip-seed76
-  tap-ten: ../../../outputs/training/go2_tap_cyclic/deploy-ten-cpu-seed79
+  tap: ../../../policies/go2/tap-v1

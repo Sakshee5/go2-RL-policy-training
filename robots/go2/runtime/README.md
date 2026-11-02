@@ -61,74 +61,47 @@ To observe inference without publishing commands, use the dry-run CLI while the 
 
 ## Named actions and tap
 
-The controller selects a trained action with `--action NAME`; keyboard `M` or Joy-Con `Y` triggers the selected action after ramping to neutral and checking fresh, settled state. Names and bundle paths come from `robots/go2/configs/actions.yaml`. The tap entries currently select local experimental exports under ignored `outputs/`; a fresh checkout needs those bundles exported or a custom catalog. Training references themselves are checked in under `data/motions/go2/tap`. Paths are relative to that catalog. A future policy with the supported reference-correction ABI needs a bundle and one catalog entry; action-specific controller code is unnecessary. Use `--action-catalog PATH` for a different catalog or `--animation-bundle PATH` for a direct bundle. The selected marking bundle now uses the same named-action contract; its model and reference are unchanged. Old marking-only adapter identifiers are rejected.
+The controller selects a trained action with `--action NAME`; keyboard `M` or
+Joy-Con `Y` starts it after ramping to neutral and checking fresh, settled state.
+`robots/go2/configs/actions.yaml` contains the selected, checked-in `marking` and
+`tap` bundles under `policies/go2`. Paths are relative to the catalog. A fresh
+checkout does not need local training outputs to load either action. Use
+`--animation-bundle PATH` or `--action-catalog PATH` for local experiments.
 
-The initial tap candidate is at `outputs/training/go2_tap/deploy`. To test it in the deployment simulator, start this controller first, then run `dog-training-mujoco-sim` in another terminal as above:
+`tap` selects [tap-v1](../../../policies/go2/tap-v1/README.md), checkpoint
+`model_2200.pt` from `2026-10-31_18-36-50_tap-range040-robust-cpu-seed79`.
+It shifts weight once, repeats a 0.8-second front-right tap, and returns once.
+The default is 10 taps (10.35 seconds); `--action-cycles N` selects the count.
+Training varied the count from 3 to 10. One-tap playback and stopping after three
+taps also passed deployment simulation. Counts beyond 10 are unvalidated;
+there is no unbounded tapping mode. Older experimental actions have no catalog aliases.
 
-```sh
-./scripts/go2 deploy dog-training-locomotion-controller --gait robots/go2/configs/trot-v3.yaml --action tap --teleop
-```
-
-Press `M` once after the robot is standing steadily; expect `RAMP_TO_ZERO`, `SETTLE`, `ANIMATE`, `RETURN`, then `WALK`. Verify the front-right paw lifts, the support feet stay planted, the body remains stable, and the robot returns to standing before trying hardware. The initial candidate plays one 2.65-second episode; repeated keypresses during playback do not queue actions.
-
-A cyclic reference repeats lift → touch down → grounded pause while preserving the simulated robot state and policy history between cycles. Entry and exit holds occur once around the sequence. A policy trained for cyclic playback declares its timing and default cycle count in `metadata.json`. `--action-cycles 1` bounds the first trial to one cycle; `--action-cycles 3` requests three. Repetition is rejected for one-shot bundles. During cyclic playback, keyboard `Z` or `B` requests a stop after the current cycle and final standing hold. `Ctrl+C` remains the controller exit. Only use a cyclic candidate after its repeated-cycle evaluation succeeds.
-
-The cyclic anti-slip candidate `tap-antislip` selects exactly `model_1899.pt` from run `2026-10-28_16-50-00_stable-cyclic-antislip-seed76`, exported under `outputs/training/go2_tap_cyclic/deploy-antislip-seed76`. It is a separate experimental action; `tap` still selects the original single-shot policy. Its trained default is six cycles (11.45 seconds), and one cycle including entry/exit holds takes 2.95 seconds. For the first deployment-simulator trial, start the controller below, then `./scripts/go2 deploy dog-training-mujoco-sim` in another terminal:
-
-```sh
-./scripts/go2 deploy dog-training-locomotion-controller --action tap-antislip --action-cycles 1 --teleop
-```
-
-For a hardware trial after checking the deployment simulation on the intended host, first run the lowstate monitor as below, then use the robot Ethernet interface in this command:
+Start this controller, then run `dog-training-mujoco-sim` in a second terminal:
 
 ```sh
-./scripts/go2 deploy dog-training-locomotion-controller --hardware --interface eth0 --action tap-antislip --action-cycles 1 --teleop
+./scripts/go2 deploy dog-training-locomotion-controller --gait robots/go2/configs/trot-v3.yaml --action tap --action-cycles 3 --device cpu --teleop
 ```
 
-Confirm takeover, wait for steady standing, and press `M` once. Keep a support/estop arrangement ready. After a satisfactory single-cycle hardware trial, `--action-cycles 3` requests three taps; keep an explicit bound because omitting the option requests all six trained cycles. `Z` or `B` finishes the current cycle and exits through the standing hold; `Ctrl+C` exits into damping, which can let an unsupported robot collapse. This candidate passed one nominal headless Unitree DDS/controller trial with one cycle and one with six cycles, including settle/playback/return, without a fall. Reports, traces, and `deployment-six-taps.mp4` are saved alongside the bundle. These are deployment-simulator checks; this candidate still has measurable foot/body drift in training evaluation and has not been tested on real hardware.
+Press `M` once after steady standing. Expect `RAMP_TO_ZERO`, `SETTLE`, `ANIMATE`,
+`RETURN`, then `WALK`. Requests during playback do not queue. `Z` or `B` finishes
+the current tap and the authored return, including the final standing hold.
+`Ctrl+C` exits the controller. Use `--action-cycles 1` for a bounded first trial.
 
-Named reference bundles use `go2_reference_v1` with `go2_reference_correction_v1` (0.25 rad) or `go2_reference_correction_v2` (explicitly 0.35 or 0.40 rad) in `policy.yaml` with `model.ts`, `metadata.json`, `reference.npz`, and `provenance.json`. The loader validates timing, dimensions, joint/foot ordering, standing endpoints, supported gains/limits, and source/model hashes before DDS starts. The manifest specifies the action name and `once`/`cyclic` playback mode; simulator and runtime share the playback clock. An animation NPZ alone is insufficient: its matching trained model and metadata are required.
+The selected bundle preserves the 56-input/12-output actor interface, PD gains,
+joint/effort limits and 0.40-radian correction scale. Its manifest selects
+`go2_reference_v1` / `go2_reference_correction_v2`. Marking uses the same
+reference-policy contract with the 0.25-radian v1 correction adapter. The loader
+checks dimensions, ordering, timing, standing endpoints and source/model hashes.
+Old marking-only adapters are rejected.
 
-## CPU-trained ten-tap candidate
-
-`tap-ten` selects checkpoint `model_2200.pt` from
-`2026-10-31_18-36-50_tap-range040-robust-cpu-seed79`, packaged at
-`outputs/training/go2_tap_cyclic/deploy-ten-cpu-seed79`. Its matching reference
-shifts weight once, repeats a 0.8-second tap, and returns once. The default is
-10 taps (10.35 seconds); training varied the count from 3 to 10. The explicitly
-declared v2 action adapter uses a 0.40-radian correction scale with unchanged
-joint limits, PD gains and actuator effort limits.
-
-In isolated Unitree deployment simulation, five ten-tap starts completed with
-no falls/body contacts: maximum support movement was 4.0 mm during tapping and
-10.3 mm including the return, with 3.43–3.92 cm tap peaks and under 2.9 degrees
-tilt. One-tap playback and stopping after three taps also passed. All 79 native
-training-scene sensitivity episodes completed, but that separate model still
-showed up to 4.41 cm support drift and up to 6.06 cm lift with 40 ms added action
-delay. The strict 2 cm native stationary-support screening target is therefore
-not met. These are simulation results, not proof of real-robot stability.
-Reports and the recorded deployment video are in the bundle's `evaluation/`.
-
-For deployment simulation, use this controller and start the simulator in the
-second terminal as described above:
-
-```sh
-./scripts/go2 deploy dog-training-locomotion-controller --gait robots/go2/configs/trot-v3.yaml --action tap-ten --action-cycles 10 --device cpu --teleop
-```
-
-`M` starts the selected count; `Z`/`B` finishes the current tap and the authored
-return. There is no unbounded tapping mode. Counts beyond 10 are unvalidated.
-For an initial supported hardware validation, follow the state-stream/takeover
-steps below and explicitly start with one tap:
-
-```sh
-./scripts/go2 deploy dog-training-locomotion-controller --hardware --interface eth0 --gait robots/go2/configs/trot-v3.yaml --action tap-ten --action-cycles 1 --device cpu --teleop
-```
-
-Replace `eth0` with the robot interface. A satisfactory single-tap hardware
-trial is required before progressing to 3 and 10 taps. Hardware behavior has
-not been tested by this training/evaluation session. The existing `tap` and
-`tap-antislip` catalog entries still select their earlier bundles.
+The [preserved evaluation reports](../../../policies/go2/tap-v1/evaluation/readiness.json)
+record five ten-tap Unitree deployment-simulation starts with no falls/body
+contacts: maximum support movement was 4.0 mm during tapping and 10.3 mm including
+return, tap peaks were 3.43–3.92 cm, and tilt stayed below 2.9 degrees.
+All 79 native training-scene sensitivity episodes completed, but showed up to
+4.41 cm support drift and 6.06 cm lift with 40 ms added action delay. The strict
+2 cm native stationary-support screening target is not met. These are original
+simulation results, not new measurements or hardware validation.
 
 ## Hardware
 
@@ -144,7 +117,7 @@ After the deployment simulation passes, place the robot on a clear level surface
 ./scripts/go2 deploy dog-training-locomotion-controller --hardware --interface eth0 --gait robots/go2/configs/trot-v3.yaml --action tap --action-cycles 1 --teleop
 ```
 
-Confirm takeover interactively, wait for stable standing, then press `M` once. Observe the complete return to standing before triggering again. The current one-shot tap passed a headless loopback DDS/controller smoke test using the pinned Unitree simulator model, including the complete settle/playback/return sequence. Hardware transfer remains unvalidated; repeat the deployment simulation on the intended host before a hardware trial. Stop if balance or support-foot movement is unacceptable; `Ctrl+C` sends damping commands after takeover. Do not enable repeated tapping until the cyclic candidate passes simulation and a single hardware cycle.
+Confirm takeover interactively, wait for stable standing, then press `M` once. Observe the complete return to standing before triggering again. The selected cyclic tap has completed the deployment-simulator trials described above, including one-tap playback and graceful stopping. Hardware transfer remains unvalidated; repeat the deployment simulation on the intended host before a hardware trial. Stop if balance or support-foot movement is unacceptable; `Ctrl+C` sends damping commands after takeover. Progress to repeated hardware taps only after a satisfactory single-tap trial.
 
 For the existing marking action:
 

@@ -151,3 +151,8 @@ to `tasks/go2/reference_actions.py`. The same registry feeds task discovery and
 selection is generic. See the [action contract](../../../docs/contracts/reference-policy-v1.md#training-ownership)
 for the complete asset-to-deployment path. Marking/tap training task IDs and
 56-value actor / 12-value correction ordering remain unchanged.
+
+The selected deployable cyclic tap is checked in at `policies/go2/tap-v1` and
+selected with `--action tap --action-cycles N`. Both one-shot and cyclic training
+task IDs remain available for experiments; they do not imply separate release
+catalog entries. Local runs and older exports stay under ignored `outputs/`.

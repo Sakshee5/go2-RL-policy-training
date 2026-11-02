@@ -114,3 +114,34 @@ def test_segmented_stop_plays_return_motion_before_final_hold():
     assert sample.active
     assert sample.source_time == pytest.approx(1.6)
     assert supervisor.step(3.96,None).state is AnimationState.RETURN
+
+
+@pytest.mark.parametrize("name", ["marking", "tap"])
+def test_default_catalog_loads_checked_in_named_bundle(name):
+    from go2_description import repository_root
+    from dog_training_deploy.go2.animation_runtime import AnimationBundle
+    root = repository_root()
+    catalog = root / "robots/go2/configs/actions.yaml"
+    entries = yaml.safe_load(catalog.read_text())["actions"]
+    assert set(entries) == {"marking", "tap"}
+    path = resolve_action_bundle(name, catalog)
+    assert path.is_relative_to(root / "policies/go2")
+    bundle = AnimationBundle.load(path, device="cpu")
+    assert bundle.action_name == name
+
+
+def test_selected_tap_preserves_actor_reference_and_requested_count():
+    import hashlib
+    from go2_description import repository_root
+    from dog_training_deploy.go2.animation_runtime import AnimationBundle
+    root = resolve_action_bundle("tap", repository_root() / "robots/go2/configs/actions.yaml")
+    assert hashlib.sha256((root / "model.ts").read_bytes()).hexdigest() == "e2aefc0121046575669bfca6a7a358f8f52142c25ea0221d386e9d9d56da8325"
+    assert hashlib.sha256((root / "reference.npz").read_bytes()).hexdigest() == "4eb555ca160e1eb8f71d3cacce20c7ef10ea01b63fe8d6a41902bd3ab6a356b3"
+    bundle = AnimationBundle.load(root, device="cpu")
+    assert bundle.playback_mode == "cyclic"
+    assert bundle.timing.cycle_count == 10
+    assert bundle.duration_s == pytest.approx(10.35)
+    for count in (1, 3, 10):
+        bundle.set_cycles(count)
+        assert bundle.timing.cycle_count == count
+        assert bundle.duration_s == pytest.approx(2.35 + .8 * count)

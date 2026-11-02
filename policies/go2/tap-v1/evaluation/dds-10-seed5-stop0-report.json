@@ -1,0 +1,39 @@
+{
+  "backend": "Unitree MuJoCo and unmodified deployment controller over loopback DDS",
+  "domain": 179,
+  "interface": "lo",
+  "cycles": 10,
+  "seed": 5,
+  "stop_after_s": 0.0,
+  "stop_sent": false,
+  "nonfoot_contact": false,
+  "startup": "physics begins with first controller command",
+  "transitions": [
+    "[teleop] WALK -> RAMP_TO_ZERO (control time 5.05s)",
+    "[teleop] RAMP_TO_ZERO -> SETTLE (control time 5.56s)",
+    "[teleop] SETTLE -> ANIMATE (control time 5.87s)",
+    "[teleop] ANIMATE -> RETURN (control time 16.24s)",
+    "[teleop] RETURN -> WALK (control time 16.56s)"
+  ],
+  "min_height": 0.29270084870589325,
+  "max_tilt_deg": 2.8459478264516513,
+  "max_support_drift_cm": 0.8585996060874435,
+  "max_fr_height_cm": 3.8650614216193055,
+  "completed_handoff": true,
+  "executed_cycles": 10,
+  "max_tapping_support_drift_cm": 0.39354182779928715,
+  "max_authored_return_support_drift_cm": 0.8585996060874435,
+  "cycle_peak_clearance_cm": [
+    3.6849010162988574,
+    3.8650614216193055,
+    3.7486552683760435,
+    3.6745958159775514,
+    3.6168625114326067,
+    3.5188081248734315,
+    3.5295936993571355,
+    3.5308972977559283,
+    3.4304003827145833,
+    3.4297612363794907
+  ],
+  "max_animation_tilt_deg": 2.8459478264516513
+}
