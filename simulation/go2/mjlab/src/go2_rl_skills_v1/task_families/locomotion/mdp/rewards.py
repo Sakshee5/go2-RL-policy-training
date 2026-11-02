@@ -199,6 +199,7 @@ def feet_gait(
         command_threshold: float,
         command_name: str,
         sensor_name: str,
+        require_all_feet: bool = False,
         synchronization_weight: float = 0.0,
 ) -> torch.Tensor:
     """Track foot contacts and optionally penalize mismatched same-phase feet."""
@@ -210,7 +211,9 @@ def feet_gait(
     offsets = torch.as_tensor(offset, device=env.device, dtype=global_phase.dtype).view(1, -1)
     leg_phase = (global_phase + offsets) % 1.0
     is_stance = (leg_phase < threshold)
-    reward = (is_stance == is_contact).float().mean(dim=1)
+    matches = is_stance == is_contact
+    # Pronk needs collective takeoff/landing; partial matches reward split gaits.
+    reward = matches.all(dim=1).float() if require_all_feet else matches.float().mean(dim=1)
     if synchronization_weight:
         pairs = [(i, j) for i in range(len(offset)) for j in range(i + 1, len(offset))
                  if math.isclose((offset[i] - offset[j]) % 1.0, 0.0, abs_tol=1e-8)]
@@ -316,8 +319,9 @@ def soft_landing(
   sensor_name: str,
   command_name: str | None = None,
   command_threshold: float = 0.05,
+  force_threshold: float | None = None,
 ) -> torch.Tensor:
-  """Penalize high impact forces at landing to encourage soft footfalls."""
+  """Penalize touchdown forces and optionally excessive forces throughout stance."""
   contact_sensor: ContactSensor = env.scene[sensor_name]
   sensor_data = contact_sensor.data
   assert sensor_data.force is not None
@@ -326,6 +330,13 @@ def soft_landing(
   first_contact = contact_sensor.compute_first_contact(dt=env.step_dt)  # [B, N]
   landing_impact = force_magnitude * first_contact.float()  # [B, N]
   cost = torch.sum(landing_impact, dim=1)  # [B]
+  # Contact-force peaks may occur after the first control step of touchdown.
+  if force_threshold is not None:
+    cost += torch.clamp(force_magnitude - force_threshold, min=0).sum(dim=1)
+  env.extras["log"]["Metrics/foot_force_step_max"] = force_magnitude.max()
+  env.extras["log"]["Metrics/foot_force_step_p95"] = torch.quantile(force_magnitude.flatten(), 0.95)
+  for foot in range(force_magnitude.shape[1]):
+    env.extras["log"][f"Metrics/foot_force_{foot}_mean"] = force_magnitude[:, foot].mean()
   num_landings = torch.sum(first_contact.float())
   mean_landing_force = torch.sum(landing_impact) / torch.clamp(num_landings, min=1)
   env.extras["log"]["Metrics/landing_force_mean"] = mean_landing_force

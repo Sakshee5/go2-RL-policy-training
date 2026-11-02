@@ -27,7 +27,7 @@ from .locomotion_terms import (
 )
 
 
-from .locomotion_rewards import bound_rewards, pace_rewards, trot_rewards
+from .locomotion_rewards import bound_rewards, pace_rewards, pronk_rewards, trot_rewards
 
 
 @dataclass(frozen=True)
@@ -36,6 +36,7 @@ class Gait:
     rewards: Callable
     # Contact sensor resolves model order: FL, FR, RL, RR.
     offsets: tuple[float, float, float, float]
+    wandb_project: str | None = None
 
     @property
     def experiment_name(self) -> str:
@@ -48,6 +49,7 @@ class Gait:
 TROT = Gait("Trot", trot_rewards, (0.0, 0.5, 0.5, 0.0))
 PACE = Gait("Pace", pace_rewards, (0.0, 0.5, 0.0, 0.5))
 BOUND = Gait("Bound", bound_rewards, (0.0, 0.0, 0.5, 0.5))
+PRONK = Gait("Pronk", pronk_rewards, (0.0, 0.0, 0.0, 0.0), wandb_project="go2-pronk")
 V2_START_STEP = 158_400
 V3_START_STEP = 230_400
 
@@ -230,12 +232,14 @@ def locomotion_rl_cfg(gait: Gait):
     cfg.experiment_name = gait.experiment_name
     cfg.max_iterations = 3000
     cfg.save_interval = 100
+    if gait.wandb_project is not None:
+        cfg.wandb_project = gait.wandb_project
     return cfg
 
 
 def register_tasks() -> None:
     stages = (locomotion_v1_env_cfg, locomotion_v2_env_cfg, locomotion_v3_env_cfg)
-    for gait in (TROT, PACE, BOUND):
+    for gait in (TROT, PACE, BOUND, PRONK):
         # Bound currently has one supported forward configuration.
         gait_stages = stages[:1] if gait == BOUND else stages
         for stage, env_factory in enumerate(gait_stages, start=1):

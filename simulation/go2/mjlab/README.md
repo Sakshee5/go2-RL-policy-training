@@ -24,6 +24,9 @@ CUDA (`cu128`, `.venv-cu128`) is the default installation. The root training lau
 | `Go2RLSkills-Go2-Locomotion-Pace-v2` | Pace speed curriculum up to 2 m/s |
 | `Go2RLSkills-Go2-Locomotion-Pace-v3` | Pace speed curriculum with posture authority |
 | `Go2RLSkills-Go2-Locomotion-Bound-v1` | Experimental forward bound at 0.5–1.0 m/s with neutral posture |
+| `Go2RLSkills-Go2-Locomotion-Pronk-v1` | Synchronized four-leg hopping with posture commands |
+| `Go2RLSkills-Go2-Locomotion-Pronk-v2` | Pronk speed curriculum |
+| `Go2RLSkills-Go2-Locomotion-Pronk-v3` | Pronk speed curriculum with posture authority |
 | `Go2RLSkills-Go2-Marking-v1` | Nominal marking reference tracking |
 | `Go2RLSkills-Go2-Marking-v1-Robust` | Robust marking variant |
 
