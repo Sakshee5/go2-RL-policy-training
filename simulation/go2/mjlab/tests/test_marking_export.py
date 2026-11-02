@@ -5,13 +5,14 @@ from __future__ import annotations
 import hashlib
 import json
 from go2_description import marking_reference
+from robot_types.reference_policy import ReferencePlaybackCfg
 from dataclasses import asdict
 
 import torch
 import pytest
 import yaml
 
-from go2_rl_skills_v1.marking.export import export_marking_policy, load_checkpoint_actor
+from go2_rl_skills_v1.task_families.reference_tracking.export import export_reference_policy, load_checkpoint_actor
 
 
 REFERENCE = marking_reference()
@@ -24,7 +25,8 @@ class FakeActor(torch.nn.Module):
 
 def test_fake_actor_export_is_self_contained_and_script_parity_holds(tmp_path):
     """Reload an exported actor and reference; a portable bundle must preserve inference and the motion it was trained against."""
-    output = export_marking_policy(FakeActor(), tmp_path / "bundle", REFERENCE)
+    output = export_reference_policy(FakeActor(), tmp_path / "bundle", REFERENCE, action_name="marking",
+        timing=ReferencePlaybackCfg(source_duration=4.3, time_scale=1.5))
 
     assert output == tmp_path / "bundle"
     assert {path.name for path in output.iterdir()} == {
@@ -49,7 +51,8 @@ def test_export_rejects_wrong_actor_output_shape_before_writing_bundle(tmp_path)
 
     destination = tmp_path / "bad-bundle"
     try:
-        export_marking_policy(BadActor(), destination, REFERENCE)
+        export_reference_policy(BadActor(), destination, REFERENCE, action_name="marking",
+        timing=ReferencePlaybackCfg(source_duration=4.3, time_scale=1.5))
     except ValueError as error:
         assert "Nx12" in str(error)
     else:
@@ -78,7 +81,8 @@ def test_actual_mjlab_dump_yaml_config_with_tuple_tags_loads_and_exports(tmp_pat
     torch.save({"actor_state_dict": actor.state_dict()}, checkpoint)
 
     exported = load_checkpoint_actor(checkpoint, agent_config)
-    bundle = export_marking_policy(exported, tmp_path / "bundle", REFERENCE)
+    bundle = export_reference_policy(exported, tmp_path / "bundle", REFERENCE, action_name="marking",
+        timing=ReferencePlaybackCfg(source_duration=4.3, time_scale=1.5))
     assert torch.jit.load(str(bundle / "model.ts"))(torch.zeros(2, 56)).shape == (2, 12)
 
 

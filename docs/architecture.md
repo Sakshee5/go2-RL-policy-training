@@ -20,4 +20,12 @@ Training, runtime, and animator have separate uv manifests, lockfiles, and envir
 
 Only upstream dependencies use submodules: MJLab, Unitree Python SDK, and Unitree MuJoCo. Native CycloneDDS uses a pinned source build recipe. First-party code is integrated directly.
 
-Sharing raw geometry does not imply identical compiled simulator physics. Training overlays and the Unitree simulator model currently differ; [baseline reconciliation](cleanup-backlog.md) is planned. Marking's loader also enforces a specific supported clip; broader playback needs a compatible reference/policy contract.
+Sharing raw geometry does not imply identical compiled simulator physics. Training overlays and the Unitree simulator model currently differ; [baseline reconciliation](cleanup-backlog.md) is planned. Marking and tap use the shared [reference-policy contract](contracts/reference-policy-v1.md), a deployment catalog and data-driven timing. Training and runtime share the playback clock; neural inference stays in its application owner.
+
+Reference actions share `task_families/reference_tracking` inside the training
+owner. Marking and tap supply separate reward profiles to its neutral scene
+builder; neither derives its environment from the other. Registration and
+evaluation resolve `tasks/go2/reference_actions.py`. Shared playback timing comes
+directly from `robot_types`; no marking compatibility facade remains. Frozen
+references live under `data/motions/go2/<action>` so discovery does not require
+personal run outputs. See [adding an action](contracts/reference-policy-v1.md#training-ownership).

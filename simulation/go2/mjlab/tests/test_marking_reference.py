@@ -9,7 +9,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from go2_rl_skills_v1.marking.reference import FOOT_NAMES, JOINT_NAMES, MotionReference
+from robot_types.reference import FOOT_NAMES, JOINT_NAMES, MotionReference
 
 
 def _write_reference(path, **overrides):

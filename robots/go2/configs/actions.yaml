@@ -1,0 +1,6 @@
+# Paths are relative to this catalog. Add future compatible bundles as entries.
+actions:
+  marking: ../../../policies/go2/marking-v1
+  tap: ../../../outputs/training/go2_tap/deploy
+  tap-antislip: ../../../outputs/training/go2_tap_cyclic/deploy-antislip-seed76
+  tap-ten: ../../../outputs/training/go2_tap_cyclic/deploy-ten-cpu-seed79

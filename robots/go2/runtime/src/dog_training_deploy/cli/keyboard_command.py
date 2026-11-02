@@ -70,7 +70,7 @@ class KeyboardCommandSource:
         self._thread.start()
         print(
             "Keyboard teleop: W/S vx, A/D vy, Q/E yaw, I/K pitch, J/L roll, "
-            "O/H height, X stop velocity, Z zero all, B ramp neutral, M mark."
+            "O/H height, X stop velocity, Z zero all, B ramp neutral, M selected action."
         )
         self._print_command()
 

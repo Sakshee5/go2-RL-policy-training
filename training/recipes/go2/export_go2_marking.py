@@ -6,8 +6,9 @@ import hashlib
 import json
 from pathlib import Path
 from go2_description import marking_reference
+from robot_types.reference_policy import ReferencePlaybackCfg
 import torch
-from go2_rl_skills_v1.marking.export import export_marking_policy, load_checkpoint_actor
+from go2_rl_skills_v1.task_families.reference_tracking.export import export_reference_policy, load_checkpoint_actor
 
 
 def main() -> int:
@@ -18,7 +19,8 @@ def main() -> int:
     parser.add_argument("--output-dir", required=True, type=Path)
     args = parser.parse_args()
     actor = load_checkpoint_actor(args.checkpoint, args.agent_config)
-    output = export_marking_policy(actor, args.output_dir, args.reference)
+    output = export_reference_policy(actor, args.output_dir, args.reference, action_name="marking",
+        timing=ReferencePlaybackCfg(source_duration=4.3, time_scale=1.5))
     provenance_path = output / "provenance.json"
     provenance = json.loads(provenance_path.read_text())
     provenance.update({"checkpoint_name": args.checkpoint.name,
