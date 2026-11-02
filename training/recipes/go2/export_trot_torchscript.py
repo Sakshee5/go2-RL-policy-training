@@ -151,13 +151,16 @@ def main() -> int:
     parser.add_argument(
         "--meta-output",
         type=Path,
-        default=DEFAULT_POLICY_DIR / "model_12596.ts.meta.json",
+        help="Metadata path; defaults to OUTPUT.ts.meta.json beside the exported model.",
     )
     args = parser.parse_args()
+    output = args.output.expanduser().resolve()
+    meta_output = (args.meta_output.expanduser().resolve() if args.meta_output
+                   else output.with_suffix(output.suffix + ".meta.json"))
     export(
         args.checkpoint.expanduser().resolve(),
-        args.output.expanduser().resolve(),
-        args.meta_output.expanduser().resolve(),
+        output,
+        meta_output,
     )
     return 0
 
