@@ -40,7 +40,7 @@ The trot bundle uses the 50-input `go2_locomotion_v1` observation adapter and `g
 Start the controller **first** in one terminal; it waits for simulator state:
 
 ```sh
-./scripts/go2 deploy dog-training-locomotion-controller --gait robots/go2/configs/trot-v3.yaml --animation-bundle policies/go2/marking-v1 --teleop
+./scripts/go2 deploy dog-training-locomotion-controller --gait robots/go2/configs/trot-v3.yaml --action marking --teleop
 ```
 
 Then start the simulator in another terminal:
@@ -49,9 +49,9 @@ Then start the simulator in another terminal:
 ./scripts/go2 deploy dog-training-mujoco-sim
 ```
 
-Keep keyboard focus in the controller terminal for keyboard teleoperation. Commands are incremental: each keypress changes the stored target, and releasing a key does not zero it. `W/S` changes forward velocity, `A/D` lateral velocity, `Q/E` yaw, `I/K` pitch, `J/L` roll, and `O/H` height. `X` stops velocity/yaw; `Z` zeros all commands and cancels marking before playback begins. `B` ramps all commands to zero; `M` requests marking, including ramp-to-zero and settling. Marking requests are accepted while walking; movement inputs during the transition/playback are discarded. Omit `--animation-bundle` for locomotion-only control.
+Keep keyboard focus in the controller terminal for keyboard teleoperation. Commands are incremental: each keypress changes the stored target, and releasing a key does not zero it. `W/S` changes forward velocity, `A/D` lateral velocity, `Q/E` yaw, `I/K` pitch, `J/L` roll, and `O/H` height. `X` stops velocity/yaw; `Z` zeros all commands and cancels the selected action before playback begins. `B` ramps all commands to zero; `M` requests the selected action, including ramp-to-zero and settling. Action requests are accepted while walking; movement inputs during the transition/playback are discarded. Omit `--action` for locomotion-only control.
 
-For a locally paired right Joy-Con, use `--teleop joycon` instead. The stick controls forward/back and turning (Q/E) proportionally; hold the R bumper for strafing (A/D); the physical `Y` button requests marking and `X` stops until the stick is centered. The controller requires a device identified as `Joy-Con (R)` before hardware takeover, and neutralizes movement on disconnect until reconnection and recentering. Pygame reads the controller on the same host that runs the locomotion controller; this does not use the Go2 remote DDS topic. Pair the Joy-Con and verify the detected axes and printed X/Y/R button labels on the intended laptop first. Bluetooth availability, pairing, and input-device permissions on the robot host remain deployment prerequisites and must be checked there before onboard operation.
+For a locally paired right Joy-Con, use `--teleop joycon` instead. The stick controls forward/back and turning (Q/E) proportionally; hold the R bumper for strafing (A/D); the physical `Y` button requests the selected action and `X` stops until the stick is centered. The controller requires a device identified as `Joy-Con (R)` before hardware takeover, and neutralizes movement on disconnect until reconnection and recentering. Pygame reads the controller on the same host that runs the locomotion controller; this does not use the Go2 remote DDS topic. Pair the Joy-Con and verify the detected axes and printed X/Y/R button labels on the intended laptop first. Bluetooth availability, pairing, and input-device permissions on the robot host remain deployment prerequisites and must be checked there before onboard operation.
 
 To observe inference without publishing commands, use the dry-run CLI while the simulator provides a DDS state stream:
 
@@ -59,49 +59,23 @@ To observe inference without publishing commands, use the dry-run CLI while the 
 ./scripts/go2 deploy dog-training-locomotion-inference-dryrun --gait robots/go2/configs/trot-v3.yaml
 ```
 
-## Named actions and tap
+## Named actions
 
-The controller selects a trained action with `--action NAME`; keyboard `M` or
-Joy-Con `Y` starts it after ramping to neutral and checking fresh, settled state.
-`robots/go2/configs/actions.yaml` contains the selected, checked-in `marking` and
-`tap` bundles under `policies/go2`. Paths are relative to the catalog. A fresh
-checkout does not need local training outputs to load either action. Use
-`--animation-bundle PATH` or `--action-catalog PATH` for local experiments.
+`--action NAME` selects `marking` or `tap` from `robots/go2/configs/actions.yaml`.
+Both bundles are checked in under `policies/go2`. Use `--animation-bundle PATH`
+or `--action-catalog PATH` for local experiments.
 
-`tap` selects [tap-v1](../../../policies/go2/tap-v1/README.md), checkpoint
-`model_2200.pt` from `2026-10-31_18-36-50_tap-range040-robust-cpu-seed79`.
-It shifts weight once, repeats a 0.8-second front-right tap, and returns once.
-The default is 10 taps (10.35 seconds); `--action-cycles N` selects the count.
-Training varied the count from 3 to 10. One-tap playback and stopping after three
-taps also passed deployment simulation. Counts beyond 10 are unvalidated;
-there is no unbounded tapping mode. Older experimental actions have no catalog aliases.
-
-Start this controller, then run `dog-training-mujoco-sim` in a second terminal:
+For three taps, start the controller below, then the simulator as described above:
 
 ```sh
 ./scripts/go2 deploy dog-training-locomotion-controller --gait robots/go2/configs/trot-v3.yaml --action tap --action-cycles 3 --device cpu --teleop
 ```
 
-Press `M` once after steady standing. Expect `RAMP_TO_ZERO`, `SETTLE`, `ANIMATE`,
-`RETURN`, then `WALK`. Requests during playback do not queue. `Z` or `B` finishes
-the current tap and the authored return, including the final standing hold.
-`Ctrl+C` exits the controller. Use `--action-cycles 1` for a bounded first trial.
-
-The selected bundle preserves the 56-input/12-output actor interface, PD gains,
-joint/effort limits and 0.40-radian correction scale. Its manifest selects
-`go2_reference_v1` / `go2_reference_correction_v2`. Marking uses the same
-reference-policy contract with the 0.25-radian v1 correction adapter. The loader
-checks dimensions, ordering, timing, standing endpoints and source/model hashes.
-Old marking-only adapters are rejected.
-
-The [preserved evaluation reports](../../../policies/go2/tap-v1/evaluation/readiness.json)
-record five ten-tap Unitree deployment-simulation starts with no falls/body
-contacts: maximum support movement was 4.0 mm during tapping and 10.3 mm including
-return, tap peaks were 3.43–3.92 cm, and tilt stayed below 2.9 degrees.
-All 79 native training-scene sensitivity episodes completed, but showed up to
-4.41 cm support drift and 6.06 cm lift with 40 ms added action delay. The strict
-2 cm native stationary-support screening target is not met. These are original
-simulation results, not new measurements or hardware validation.
+Keyboard `M` or Joy-Con `Y` starts the selected action after ramping and settling.
+Requests during playback do not queue. For cyclic actions, `Z`/`B` finishes the
+current cycle and authored return; `Ctrl+C` exits. `--action-cycles N` sets a
+bounded count. Tap defaults to 10; see its [bundle notes](../../../policies/go2/tap-v1/README.md)
+for validation limits. Marking is one-shot.
 
 ## Hardware
 
@@ -117,17 +91,17 @@ After the deployment simulation passes, place the robot on a clear level surface
 ./scripts/go2 deploy dog-training-locomotion-controller --hardware --interface eth0 --gait robots/go2/configs/trot-v3.yaml --action tap --action-cycles 1 --teleop
 ```
 
-Confirm takeover interactively, wait for stable standing, then press `M` once. Observe the complete return to standing before triggering again. The selected cyclic tap has completed the deployment-simulator trials described above, including one-tap playback and graceful stopping. Hardware transfer remains unvalidated; repeat the deployment simulation on the intended host before a hardware trial. Stop if balance or support-foot movement is unacceptable; `Ctrl+C` sends damping commands after takeover. Progress to repeated hardware taps only after a satisfactory single-tap trial.
+Confirm takeover interactively, wait for stable standing, then press `M` once. Observe the complete return to standing before triggering again. Hardware transfer remains unvalidated; repeat the deployment simulation on the intended host before a hardware trial. Stop if balance or support-foot movement is unacceptable; `Ctrl+C` sends damping commands after takeover. Progress to repeated hardware taps only after a satisfactory single-tap trial.
 
 For the existing marking action:
 
 ```sh
-./scripts/go2 deploy dog-training-locomotion-controller --hardware --interface eth0 --gait robots/go2/configs/trot-v3.yaml --animation-bundle policies/go2/marking-v1 --teleop
+./scripts/go2 deploy dog-training-locomotion-controller --hardware --interface eth0 --gait robots/go2/configs/trot-v3.yaml --action marking --teleop
 ```
 
 After receiving state, the controller prompts for takeover confirmation and releases sport mode. For keyboard mode, keep focus in its terminal. To use the Joy-Con, pair and verify it locally on the robot host before the run, then add `--teleop joycon`. `Ctrl+C` exits and sends damping commands after takeover (`kp=0`, default `kd=2`).
 
-The locomotion controller accepts independent proportional and derivative gains for each motor. Add any combination of `--kp-{fl,fr,rl,rr}-{hip,thigh,calf}` and `--kd-{fl,fr,rl,rr}-{hip,thigh,calf}` with a nonnegative finite value. Omitted options retain the defaults below; these apply while walking and during marking playback. `--damp-kd` remains the separate gain used for all actuators when exiting hardware control.
+The locomotion controller accepts independent proportional and derivative gains for each motor. Add any combination of `--kp-{fl,fr,rl,rr}-{hip,thigh,calf}` and `--kd-{fl,fr,rl,rr}-{hip,thigh,calf}` with a nonnegative finite value. Omitted options retain the defaults below; these apply while walking and during action playback. `--damp-kd` remains the separate gain used for all actuators when exiting hardware control.
 
 | Joint | kp option (default) | kd option (default) |
 | --- | --- | --- |
