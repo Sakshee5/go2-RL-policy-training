@@ -8,7 +8,7 @@
   "source_checkpoint_sha256": "463d43a68b8253337d3f4e1e9ef1ae6fe110cc9b6db38c2d7f66a4c49560b61c",
   "source_run_url": "https://wandb.ai/jsmith242-chewy/go2_bound/runs/vlfof6it",
   "hardware_validated": false,
-  "validation_summary": "Saved nominal, 10ms-delay, and offline Unitree start/stop evaluations; no DDS or action-handoff validation.",
+  "validation_summary": "Earlier offline evaluations passed; deployment DDS qualification is currently failing. See dds_smoke.",
   "limitations": [
     "No physical hardware validation.",
     "Flat ground only; no lateral/reverse/yaw command validation.",
@@ -17,5 +17,14 @@
     "Training has zero actuator delay; 10ms delay is an evaluation sensitivity test, not measured hardware latency.",
     "Native probe does not exercise DDS timing."
   ],
-  "local_artifacts": "outputs/policy-artifacts/gaits/bound"
+  "local_artifacts": "outputs/policy-artifacts/gaits/bound",
+  "dds_smoke": {
+    "date": "2026-11-02",
+    "passed": false,
+    "summary": "DDS marking trials were inconsistent: the first run fell; an isolated repeat completed the action upright but moved only 0.0947 m during a two-second 0.5 m/s request (below the 0.1 m smoke threshold). Hardware trials should wait for investigation.",
+    "local_reports": [
+      "outputs/validation/bound-v1-marking.json",
+      "outputs/validation/bound-v1-marking-repeat.json"
+    ]
+  }
 }

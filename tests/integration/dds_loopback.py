@@ -1,6 +1,6 @@
 """Explicit headless DDS integration check; never connects to robot hardware.
 
-Verify complete marking playback and stream recovery through the real controller
+Verify hold/release, selected action playback, and stream recovery through the real controller
 so simulated command delivery failures cannot pass as successful policy inference.
 """
 from __future__ import annotations
@@ -25,13 +25,15 @@ import numpy as np
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--domain-id", type=int, default=121)
-    parser.add_argument("--duration", type=float, default=25.0, help="Wall seconds after first LowCmd; default 25")
+    parser.add_argument("--duration", type=float, default=35.0, help="Wall seconds after first LowCmd; default 35")
     parser.add_argument("--output", type=Path, default=Path("outputs/validation/dds-loopback.json"))
+    parser.add_argument("--gait", default="trot-v3", choices=("trot-v3", "pace-v3", "bound-v1", "pronk-v3"))
+    parser.add_argument("--action", default="marking", choices=("marking", "tap"))
     args = parser.parse_args()
     if not 1 <= args.domain_id <= 230:
         parser.error("Use a nonzero isolated simulation domain in [1, 230]")
-    if args.duration < 20:
-        parser.error("At least 20 seconds are required for playback and reset checks")
+    if args.duration < 30:
+        parser.error("At least 30 seconds are required for playback and reset checks")
     os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
     from go2_description import repository_root
     root = repository_root()
@@ -69,9 +71,9 @@ def main():
         env.pop("PYTHONPATH", None)
         env["PYTHONUNBUFFERED"] = "1"
         command = [
-            sys.executable, "-I", "-u", "-m", "dog_training_deploy.cli.locomotion_controller",
-            "--teleop", "--animation-bundle", str(root / "policies/go2/marking-v1"),
-            "--gait", str(root / "robots/go2/configs/trot-v3.yaml"),
+            sys.executable, "-I", "-u", str(root / "tests/integration/dds_keyboard_driver.py"),
+            "--teleop", "--action", args.action, "--action-cycles", "1",
+            "--gait", str(root / f"robots/go2/configs/{args.gait}.yaml"),
             "--domain-id", str(args.domain_id), "--interface", "lo", "--device", "cpu", "--log-period", ".5",
         ]
         master, slave = pty.openpty()
@@ -98,6 +100,11 @@ def main():
         paused_at = None
         reset_at = None
         sent_mark = False
+        sent_walk = False
+        released_walk = False
+        movement_x = None
+        forward_displacement = None
+        first_fall = None
         max_tilt = 0.0
         min_z = float("inf")
         nonfoot = 0
@@ -121,8 +128,16 @@ def main():
                 live = "".join(chunks)
                 if "RETURN -> WALK" in live and returned_at is None:
                     returned_at = elapsed
-                if not sent_mark and data.time >= 2 and "Keyboard teleop:" in live:
-                    os.write(master, b"m")
+                if not sent_walk and data.time >= 2:
+                    os.write(master, b"w down\n")
+                    sent_walk = True
+                    movement_x = float(data.qpos[0])
+                if sent_walk and not released_walk and data.time >= 4:
+                    os.write(master, b"w up\n")
+                    released_walk = True
+                    forward_displacement = float(data.qpos[0]) - movement_x
+                if released_walk and not sent_mark and data.time >= 6:
+                    os.write(master, b"m down\nm up\n")
                     sent_mark = True
                 if returned_at is not None and paused_at is None and elapsed - returned_at >= 0.5:
                     time.sleep(0.25)
@@ -148,6 +163,9 @@ def main():
                         max_nonfoot_force = max(max_nonfoot_force, float(np.linalg.norm(force[:3])))
                         nonfoot_this_step = True
                 nonfoot += int(nonfoot_this_step)
+                if first_fall is None and (max_tilt >= 1.0 or min_z <= .18 or nonfoot):
+                    first_fall = {"sim_time_s": float(data.time), "walk_requested": sent_walk,
+                                  "walk_released": released_walk, "action_requested": sent_mark}
                 time.sleep(0.005)
         except Exception as error:
             error_message = f"{type(error).__name__}: {error}"
@@ -168,8 +186,13 @@ def main():
         checks = {
             "physics_started_after_lowcmd": started is not None,
             "controller_exit_clean": proc.returncode == 0,
-            "mark_key_sent": sent_mark,
-            "full_mark_transition_observed": all(any(token in line for line in transitions) for token in (
+            "walk_key_sent": sent_walk,
+            "release_key_sent": released_walk,
+            "hold_command_observed": "[input] command=(0.5, 0.0, 0.0, 0.0, 0.0, 0.0)" in text,
+            "release_zero_observed": "[input] command=(0.0, 0.0, 0.0, 0.0, 0.0, 0.0)" in text.split("[input] w up", 1)[-1] and "[input] w up" in text,
+            "forward_motion_observed": forward_displacement is not None and forward_displacement > .1,
+            "action_key_sent": sent_mark,
+            "full_action_transition_observed": all(any(token in line for line in transitions) for token in (
                 "WALK -> RAMP_TO_ZERO", "RAMP_TO_ZERO -> SETTLE", "SETTLE -> ANIMATE", "ANIMATE -> RETURN", "RETURN -> WALK")),
             "pause_injected": paused_at is not None,
             "physics_reset_injected": reset_at is not None,
@@ -181,15 +204,16 @@ def main():
         result = {
             "passed": error_message is None and all(checks.values()), "checks": checks,
             "error": error_message, "command": command, "domain_id": args.domain_id,
+            "gait": args.gait, "action": args.action, "forward_displacement_m": forward_displacement,
             "interface": "lo", "physics_dt_s": 0.005, "wall_duration_s": args.duration,
             "controller_returncode": proc.returncode, "supervisor_transitions": transitions,
-            "max_tilt_rad": max_tilt, "min_base_z_m": min_z if ticks else None,
+            "first_fall": first_fall, "max_tilt_rad": max_tilt, "min_base_z_m": min_z if ticks else None,
             "nonfoot_contact_steps": nonfoot, "max_nonfoot_contact_force_n": max_nonfoot_force,
             "simulated_tick_range": [min(ticks), max(ticks)] if ticks else None,
             "log": str(log), "limitations": [
                 "Simulation-only loopback using the deployment model; does not validate training/deployment model equivalence or robot hardware.",
                 "No-fall smoke threshold: tilt < 1 rad, base height > 0.18 m, zero non-foot floor contacts.",
-                "Pause and physical reset occur after complete marking playback; old animation history is covered separately by unit tests.",
+                "Pause and physical reset occur after complete action playback; old animation history is covered separately by unit tests.",
             ],
         }
         output.write_text(json.dumps(result, indent=2) + "\n")

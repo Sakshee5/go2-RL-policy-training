@@ -53,10 +53,12 @@ Full configurations, reports, and old bundle notes remain in ignored local
 `outputs/policy-artifacts/gaits/<gait>/` and original experiment folders.
 Marking/tap additionally require their action metadata and reference trajectories.
 
-Bound's saved evidence covers forward 0.5–1.0 m/s with neutral posture and offline
-start/stop trials, not DDS or action handoffs. Pronk was recovered from W&B and
-passed export parity; its original local rollout reports were not recovered.
-Neither promotion establishes hardware validation. See each provenance summary.
+Bound's earlier offline evidence covers forward 0.5–1.0 m/s with neutral posture.
+Current deployment DDS trials are inconsistent: one fell, and an isolated repeat
+completed marking but under-traveled. Resolve that before bound hardware trials.
+Pronk passed short DDS hold/release and marking/one-tap return checks using synthetic
+Pygame events. Neither policy is hardware-validated; see each provenance summary
+for scope and local report locations.
 
 Choose one gait and optionally
 one action per controller run; there is no interactive policy selector. Standing

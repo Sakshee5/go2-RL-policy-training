@@ -18,8 +18,9 @@ def synthetic_state():
 def export(directory):
     import torch
     from go2_description import marking_reference
-    from go2_rl_skills_v1.marking.export import export_marking_policy
-    from go2_rl_skills_v1.marking.abi import build_observation, action_targets
+    from go2_rl_skills_v1.task_families.reference_tracking.export import export_reference_policy
+    from robot_types.reference_policy import ReferencePlaybackCfg
+    from go2_rl_skills_v1.task_families.reference_tracking.abi import build_observation, action_targets
 
     class Actor(torch.nn.Module):
         def __init__(self):
@@ -32,7 +33,8 @@ def export(directory):
             return obs @ self.weight.T + self.bias
 
     actor = Actor().eval()
-    bundle = export_marking_policy(actor, directory / "bundle", marking_reference())
+    bundle = export_reference_policy(actor, directory / "bundle", marking_reference(),
+        action_name="marking", timing=ReferencePlaybackCfg(source_duration=4.3, time_scale=1.5))
     metadata = json.loads((bundle / "metadata.json").read_text())
     with np.load(bundle / "reference.npz", allow_pickle=False) as reference:
         names = reference["joint_names"].tolist()
