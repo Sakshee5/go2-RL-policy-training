@@ -20,6 +20,7 @@ from dog_training_deploy.cli.hold_keyboard_command import HoldKeyboardCommandSou
 from dog_training_deploy.cli.joycon_command import JoyConCommandSource
 from dog_training_deploy.go2.state_stream import StateStreamClock
 from dog_training_deploy.go2.animation_runtime import AnimationBundle
+from dog_training_deploy.go2.action_catalog import resolve_action_bundle
 from dog_training_deploy.go2.animation_supervisor import AnimationState, AnimationSupervisor, StateHealth
 from dog_training_deploy.config import add_channel_arguments, channel_config_from_args
 from dog_training_deploy.dds import initialize_unitree_dds
@@ -57,6 +58,13 @@ def _nonnegative_finite_gain(value: str) -> float:
     return gain
 
 
+def _positive_cycles(value: str) -> int:
+    cycles = int(value)
+    if cycles < 1:
+        raise argparse.ArgumentTypeError("cycles must be a positive integer")
+    return cycles
+
+
 def _positive_finite_speed(value: str) -> float:
     speed = float(value)
     if not math.isfinite(speed) or speed <= 0:
@@ -87,10 +95,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument("--gait", type=Path, metavar="PATH", help="Path to a three-field gait YAML (default: robots/go2/configs/trot-v3.yaml).")
     selection.add_argument("--checkpoint", type=Path, help="Direct compatible 50-input TorchScript path.")
-    parser.add_argument(
-        "--animation-bundle", type=Path,
-        help="Self-contained marking bundle directory (policy.yaml, metadata.json, reference.npz).",
-    )
+    actions = parser.add_mutually_exclusive_group()
+    actions.add_argument("--animation-bundle", type=Path, help="Direct self-contained action bundle directory.")
+    actions.add_argument("--action", help="Named action from --action-catalog, triggered by M or Joy-Con Y.")
+    parser.add_argument("--action-catalog", type=Path, default=repository_root() / "robots/go2/configs/actions.yaml")
+    parser.add_argument("--action-cycles", type=_positive_cycles, default=None,
+                        help="Bounded repetitions for a bundle trained with cyclic playback (default: bundle count).")
     add_channel_arguments(parser)
     parser.add_argument("--device", default=resolve_device())
     parser.add_argument(
@@ -152,8 +162,10 @@ def main() -> int:
     args = parse_args()
     if args.control_dt <= 0:
         raise ValueError("--control-dt must be positive")
-    if args.animation_bundle is not None and args.control_dt != 0.02:
-        raise ValueError("--animation-bundle requires --control-dt 0.02")
+    if (args.animation_bundle is not None or args.action) and args.control_dt != 0.02:
+        raise ValueError("action playback requires --control-dt 0.02")
+    if args.action_cycles is not None and args.animation_bundle is None and not args.action:
+        raise ValueError("--action-cycles requires --action or --animation-bundle")
     if args.log_period <= 0:
         raise ValueError("--log-period must be positive")
     if args.damp_kd < 0:
@@ -171,8 +183,19 @@ def main() -> int:
         action_scale=bundle.action_scale,
         device=bundle.device,
     )
-    animation = AnimationBundle.load(args.animation_bundle, device=bundle.device) if args.animation_bundle else None
-    supervisor = AnimationSupervisor(tuple(float(x) for x in bundle.default_joint_pos.detach().cpu()))
+    animation_path = resolve_action_bundle(args.action, args.action_catalog) if args.action else args.animation_bundle
+    animation = AnimationBundle.load(animation_path, device=bundle.device) if animation_path else None
+    supervisor_options = {}
+    if animation is not None:
+        if args.action_cycles is not None:
+            animation.set_cycles(args.action_cycles)
+        supervisor_options["animation_duration_s"] = animation.duration_s
+        if animation.playback_mode == "cyclic":
+            timing = animation.timing
+            supervisor_options.update(animation_duration_s=timing.cycle_duration_s, cyclic=True,
+                                      cycles=timing.cycle_count, entry_hold_s=timing.entry_hold_s + timing.intro_duration_s,
+                                      exit_hold_s=timing.exit_hold_s + timing.outro_duration_s)
+    supervisor = AnimationSupervisor(tuple(float(x) for x in bundle.default_joint_pos.detach().cpu()), **supervisor_options)
     latest = LatestLowState()
     command = clamp_command(
         torch.tensor(args.command, dtype=torch.float32, device=bundle.device),
@@ -212,6 +235,8 @@ def main() -> int:
     )
     print(f"Policy config: {policy_config.observation_adapter} / {policy_config.action_adapter}")
     print(f"Checkpoint: {bundle.checkpoint}")
+    if animation is not None:
+        print(f"Action: {animation.action_name} ({animation.playback_mode}, {animation.duration_s:.2f}s) from {animation.root}")
     print(
         "Command: "
         + ", ".join(f"{value:+.2f}" for value in command.detach().cpu().tolist())
@@ -281,7 +306,7 @@ def main() -> int:
                     events = input_source.poll() if isinstance(input_source, JoyConCommandSource) else input_source.drain_events()
                     for event in events:
                         if event.key == "m" and animation is None:
-                            print("[teleop] M ignored: pass --animation-bundle to enable marking.")
+                            print("[teleop] M ignored: pass --action NAME or --animation-bundle to enable an action.")
                             continue
                         if supervisor.event(event.key, control_now, event.epoch):
                             if supervisor.state is AnimationState.RAMP_TO_ZERO:

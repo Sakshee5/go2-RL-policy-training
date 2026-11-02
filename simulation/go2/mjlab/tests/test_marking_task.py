@@ -4,13 +4,14 @@ from __future__ import annotations
 
 import math
 from go2_description import marking_reference
+from robot_types.reference_policy import ReferencePlaybackCfg
 
 import numpy as np
 import pytest
 
-from go2_rl_skills_v1.marking.abi import STANDING_Q
-from go2_rl_skills_v1.marking.evaluation import evaluate_episodes
-from go2_rl_skills_v1.marking.task import MarkingEpisode
+from go2_rl_skills_v1.task_families.reference_tracking.abi import STANDING_Q
+from go2_rl_skills_v1.task_families.reference_tracking.evaluation import evaluate_episodes
+from go2_rl_skills_v1.task_families.reference_tracking.task import ReferenceEpisode
 
 
 REFERENCE = marking_reference()
@@ -18,7 +19,7 @@ REFERENCE = marking_reference()
 
 def test_full_episode_schedule_holds_scales_reference_and_completes_after_exit():
     """Check entry, slowed playback and exit hold as one episode so completion cannot precede the return to stance."""
-    episode = MarkingEpisode.load(REFERENCE)
+    episode = ReferenceEpisode.load(REFERENCE, ReferencePlaybackCfg(source_duration=4.3, time_scale=1.5))
 
     entry = episode.sample(0.499999)
     start = episode.sample(0.5)
@@ -37,7 +38,7 @@ def test_full_episode_schedule_holds_scales_reference_and_completes_after_exit()
 
 def test_reset_is_independent_and_anchor_maps_source_base_position_and_heading():
     """Reset history and re-anchor the motion to the robot; prior episodes must not leak corrections or world position."""
-    episode = MarkingEpisode.load(REFERENCE)
+    episode = ReferenceEpisode.load(REFERENCE, ReferencePlaybackCfg(source_duration=4.3, time_scale=1.5))
     episode.previous_action[:] = 0.8
     episode.reset(anchor_xy=(1.25, -0.50), anchor_heading=math.pi / 2)
 

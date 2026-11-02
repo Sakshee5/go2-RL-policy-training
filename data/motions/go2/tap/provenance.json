@@ -1,0 +1,9 @@
+{
+  "source": "outputs/motions/go2/front-right-tap",
+  "description": "Frozen authored front-right tap used by the existing tap and tap-cyclic training configurations.",
+  "files": {
+    "tap.json": "7324a1a0447a5c04496ff98bfd8c25902cda13d8b3c2d6ec351ba08b544afcb8",
+    "tap.npz": "4eb555ca160e1eb8f71d3cacce20c7ef10ea01b63fe8d6a41902bd3ab6a356b3",
+    "tap.playback.json": "23d04428c0f8bcc69fbdcf8f60f7801b26888b127b4ffb48b1c6257ac8cf3597"
+  }
+}

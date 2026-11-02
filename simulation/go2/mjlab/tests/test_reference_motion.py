@@ -9,7 +9,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from go2_rl_skills_v1.marking.reference import FOOT_NAMES, JOINT_NAMES, MotionReference
+from robot_types.reference import FOOT_NAMES, JOINT_NAMES, MotionReference
 
 
 def _write_reference(path, **overrides):
@@ -116,7 +116,7 @@ def test_load_rejects_malformed_or_partial_optional_data(tmp_path, override):
 
 
 def test_both_pin_arrays_may_be_absent_and_are_reported_as_false_zero(tmp_path):
-    """Load older clips without pin metadata as unpinned, preserving compatibility without inventing constraints."""
+    """Load clips without optional pin metadata as unpinned, without inventing constraints."""
     path = tmp_path / "no-pins.npz"
     data, _ = _write_reference(path)
     data.pop("pinned")

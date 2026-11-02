@@ -1,0 +1,111 @@
+{
+  "status": "simulation_validated_hardware_unverified",
+  "checkpoint": "model_2200.pt",
+  "wandb_run": "https://wandb.ai/jsmith242-chewy/go2-tap/runs/sffrafg5",
+  "training_device": "cpu",
+  "action_name": "tap-ten",
+  "action_scale_rad": 0.4,
+  "training_cycles": [
+    3,
+    10
+  ],
+  "default_cycles": 10,
+  "loop_period_s": 0.8,
+  "ten_tap_duration_s": 10.35,
+  "native_sensitivity": {
+    "nominal_and_pushes": {
+      "episodes": 44,
+      "completed": 44,
+      "worst_support_drift_cm": 3.6604583717653267,
+      "min_cycle_lift_cm": 3.6556900894729703,
+      "max_cycle_lift_cm": 4.797214490116901,
+      "max_tilt_deg": 3.364318366559167
+    },
+    "friction03": {
+      "episodes": 5,
+      "completed": 5,
+      "worst_support_drift_cm": 3.049450638168972,
+      "min_cycle_lift_cm": 3.83933130669294,
+      "max_cycle_lift_cm": 4.84529436904843,
+      "max_tilt_deg": 3.1176904944270114
+    },
+    "friction08": {
+      "episodes": 5,
+      "completed": 5,
+      "worst_support_drift_cm": 4.102785779005487,
+      "min_cycle_lift_cm": 3.801425968559719,
+      "max_cycle_lift_cm": 4.620821064670436,
+      "max_tilt_deg": 3.087752209664205
+    },
+    "gain80": {
+      "episodes": 5,
+      "completed": 5,
+      "worst_support_drift_cm": 4.409150168974331,
+      "min_cycle_lift_cm": 3.0180400230512805,
+      "max_cycle_lift_cm": 3.8621206969827635,
+      "max_tilt_deg": 4.0212038731896635
+    },
+    "gain120": {
+      "episodes": 5,
+      "completed": 5,
+      "worst_support_drift_cm": 3.6225087475481246,
+      "min_cycle_lift_cm": 4.523907343053465,
+      "max_cycle_lift_cm": 5.262207043843763,
+      "max_tilt_deg": 3.0115809264558675
+    },
+    "com_forward1cm": {
+      "episodes": 5,
+      "completed": 5,
+      "worst_support_drift_cm": 4.018075734714722,
+      "min_cycle_lift_cm": 3.7333147224866368,
+      "max_cycle_lift_cm": 4.535667795844145,
+      "max_tilt_deg": 2.890782686765726
+    },
+    "action_delay_20ms": {
+      "episodes": 5,
+      "completed": 5,
+      "worst_support_drift_cm": 3.850150133981161,
+      "min_cycle_lift_cm": 4.75603639436929,
+      "max_cycle_lift_cm": 5.202824817589433,
+      "max_tilt_deg": 2.710541234031036
+    },
+    "action_delay_40ms": {
+      "episodes": 5,
+      "completed": 5,
+      "worst_support_drift_cm": 3.9771677285399663,
+      "min_cycle_lift_cm": 5.268132109814922,
+      "max_cycle_lift_cm": 6.057656056580395,
+      "max_tilt_deg": 2.9495433976501233
+    }
+  },
+  "native_episodes": 79,
+  "native_completed": 79,
+  "deployment_ten_tap_trials": 5,
+  "deployment_completed": 5,
+  "deployment_tapping_support_drift_cm": 0.3983565206853951,
+  "deployment_whole_sequence_support_drift_cm": 1.0243538479756937,
+  "deployment_tap_height_cm": [
+    3.42905831309876,
+    3.915877466988724
+  ],
+  "deployment_tilt_deg": 2.875653896086749,
+  "one_tap_test_passed": true,
+  "graceful_stop_test_passed": true,
+  "tests_passed": 128,
+  "hardware_validated": false,
+  "limitations": [
+    "Support feet are reward targets, not physically locked.",
+    "Native training-scene sensitivity tests still show up to 4.41 cm support drift and 6.06 cm peak lift with 40 ms added action delay.",
+    "The strict <=2 cm native stationary-support screen is not met by this checkpoint; deployment-controller results are substantially better and are reported separately.",
+    "Simulation does not certify real-robot stability. Initial hardware validation should be a supported single tap on a clear level surface, followed by bounded trials if satisfactory.",
+    "Loopback deployment probes freeze physics only during startup until the first controller command; all measured action behavior uses free dynamics."
+  ],
+  "native_pipeline_comparison": {
+    "baseline_checkpoint": "2026-10-31_16-21-23_tap-segmented-seed73/model_999.pt",
+    "baseline_worst_drift_cm": 8.784769501292278,
+    "selected_worst_drift_cm": 3.5776007209307763,
+    "baseline_episodes": 5,
+    "selected_episodes": 5,
+    "changes": "Worst-support position penalty, privileged critic, grounded reset, correction headroom, height tolerance, friction and motor-gain randomization; reference animation unchanged."
+  }
+}

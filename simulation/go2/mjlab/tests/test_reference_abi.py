@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from go2_rl_skills_v1.marking.abi import (
+from go2_rl_skills_v1.task_families.reference_tracking.abi import (
     ACTION_SCALE,
     JOINT_LOWER,
     JOINT_UPPER,
