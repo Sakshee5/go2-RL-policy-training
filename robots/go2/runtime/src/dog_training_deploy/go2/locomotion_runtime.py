@@ -21,8 +21,6 @@ LOCOMOTION_COMMAND_LIMITS = (
     (-0.20, 0.20),
     (-0.06, 0.06),
 )
-COMMAND_NAMES = ("vx", "vy", "yaw", "pitch", "roll", "height")
-COMMAND_STEPS = (0.10, 0.05, 0.10, 0.04, 0.04, 0.01)
 
 # Policy joint order -> Unitree motor index.
 from go2_description import MOTOR_INDICES as GO2_JOINT_IDS_MAP

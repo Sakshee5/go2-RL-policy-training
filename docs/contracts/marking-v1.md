@@ -43,7 +43,11 @@ The old marking-only adapter identifiers are no longer supported.
 
 `WALK → RAMP_TO_ZERO → SETTLE → ANIMATE → RETURN → WALK`.
 
-`M` requests marking; `B` only ramps commands to zero. Requests are accepted in WALK without queuing. `Z` cancels before ANIMATE and zeros commands; `X` zeros velocity/yaw. All six commands ramp over 0.5 s. Movement input during the transition is discarded; event flushing and repeat suppression prevent stale triggers on reentry.
+Input mappings and hold/release behavior are defined in the
+[runtime keyboard controls](../../robots/go2/runtime/README.md#keyboard-control).
+Requests are accepted in WALK without queuing. All six commands ramp over 0.5 s.
+Movement during transitions is discarded; input epochs prevent stale triggers
+on reentry.
 
 SETTLE requires advancing state ticks, receive age ≤0.10 s, finite valid state, tilt ≤0.20 rad, gyro norm ≤0.25, joint-speed RMS ≤0.5, and standing joint-error RMS ≤0.15 continuously for 0.30 s. A 3 s timeout returns to zero-command walking. Entry and return blend for 0.30 s. Animation state resets on entry; walking state resets before return inference. On hardware, a state-stream reset or invalid model output stops the controller and sends damp commands. In simulation, stale/invalid state suspends control and clears playback/history; fresh state resumes with neutral commands. Invalid model output stops the simulation controller.
 

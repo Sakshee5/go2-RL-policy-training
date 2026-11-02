@@ -83,9 +83,44 @@ Then start the simulator in another terminal:
 ./scripts/go2 deploy dog-training-mujoco-sim
 ```
 
-Keep keyboard focus in the controller terminal for keyboard teleoperation. Commands are incremental: each keypress changes the stored target, and releasing a key does not zero it. `W/S` changes forward velocity, `A/D` lateral velocity, `Q/E` yaw, `I/K` pitch, `J/L` roll, and `O/H` height. `X` stops velocity/yaw; `Z` zeros all commands and cancels the selected action before playback begins. `B` ramps all commands to zero; `M` requests the selected action, including ramp-to-zero and settling. Action requests are accepted while walking; movement inputs during the transition/playback are discarded. Omit `--action` for locomotion-only control.
+## Keyboard control
 
-For forward-only hold-to-move control, use `--teleop keyboard-hold --hold-speed 0.5`. This opens a local Pygame window using the existing dependency; it requires a graphical desktop, not a plain SSH terminal. Focus that window and hold **Space** to command the preset forward speed; releasing Space or losing focus commands zero. **X** stops and requires releasing Space before restarting. After a focus loss, release Space in the window before pressing it again. **Esc** or closing the window exits the controller and invokes hardware damping, not a standing hold. The window starts before hardware takeover so display errors are caught first. This mode starts with all commands zero (ignoring `--command`), permits only forward movement, and does not support animation playback. Select a speed validated for your policy; the CLI only enforces the model's command limit. Key release sets the target to zero on the next controller cycle; it is not an instantaneous physical stop or a hardware emergency stop.
+`--teleop` (or `--teleop keyboard`) opens a Pygame control window. Focus that
+window: **hold W to walk, release W to command zero**. All keyboard commands
+start at zero, regardless of `--command`. Translation speed defaults to **0.5 m/s**
+for every gait; use `--speed 0.25` to start lower. `+`/`=` and `-` adjust the preset
+by 0.1 m/s per press, including while moving. The window shows the preset and
+current six commands.
+
+| Hold / press | Command |
+| --- | --- |
+| Hold W/S | Forward/back at the translation preset |
+| Hold A/D | Strafe left/right at the preset, capped by the command limits |
+| Hold Q/E | Turn at ±0.5 rad/s |
+| Hold I/K, J/L | Pitch/roll at ±0.12 rad |
+| Hold O/H | Height offset at ±0.03 m |
+| Release command key | Neutralize that axis; opposing keys cancel |
+| Space, X, or Z | Zero all commands; cancel a pending action or finish the current cyclic action cycle |
+| B | Ramp all commands to zero; during cyclic playback, finish the current cycle |
+| M | Request the selected action after ramping and settling |
+| Esc / close window | Exit; hardware sends damping, not a standing hold |
+
+Focus loss zeros commands. After a stop, focus loss, or action transition, release
+held movement keys before pressing them again. Movement inputs during transitions
+and playback are discarded; action requests do not queue. One-shot marking is
+not interrupted by the stop keys once playback starts. Omit `--action` for gait-only
+control.
+
+This replaces the incremental terminal keyboard and separate `keyboard-hold`
+mode; use `--teleop --speed 0.5` instead of `--teleop keyboard-hold --hold-speed 0.5`.
+It requires a graphical desktop, not a plain SSH terminal. The window opens before
+hardware takeover; confirm takeover in the terminal, then focus the window.
+Releasing a key changes the target on the next controller cycle, not the robot's
+physical velocity instantaneously.
+
+Command limits are currently shared across gaits. **For bound, use only forward
+0.5–1.0 m/s movement and neutral posture**; the keyboard does not enforce that
+validated envelope. Speed presets do not certify a policy for hardware.
 
 For a locally paired right Joy-Con, use `--teleop joycon` instead. The stick controls forward/back and turning (Q/E) proportionally; hold the R bumper for strafing (A/D); the physical `Y` button requests the selected action and `X` stops until the stick is centered. The controller requires a device identified as `Joy-Con (R)` before hardware takeover, and neutralizes movement on disconnect until reconnection and recentering. Pygame reads the controller on the same host that runs the locomotion controller; this does not use the Go2 remote DDS topic. Pair the Joy-Con and verify the detected axes and printed X/Y/R button labels on the intended laptop first. Bluetooth availability, pairing, and input-device permissions on the robot host remain deployment prerequisites and must be checked there before onboard operation.
 
@@ -108,7 +143,7 @@ For three taps, start the controller below, then the simulator as described abov
 ```
 
 Keyboard `M` or Joy-Con `Y` starts the selected action after ramping and settling.
-Requests during playback do not queue. For cyclic actions, `Z`/`B` finishes the
+Requests during playback do not queue. For cyclic actions, Space/`X`/`Z`/`B` finishes the
 current cycle and authored return; `Ctrl+C` exits. `--action-cycles N` sets a
 bounded count. Tap defaults to 10; see its [bundle notes](../../../policies/go2/tap-v1/README.md)
 for validation limits. Marking is one-shot.
@@ -135,7 +170,7 @@ For the existing marking action:
 ./scripts/go2 deploy dog-training-locomotion-controller --hardware --interface eth0 --gait robots/go2/configs/trot-v3.yaml --action marking --teleop
 ```
 
-After receiving state, the controller prompts for takeover confirmation and releases sport mode. For incremental keyboard mode, keep focus in its terminal; for `keyboard-hold`, use the control window after confirming takeover in the terminal. To use the Joy-Con, pair and verify it locally on the robot host before the run, then add `--teleop joycon`. `Ctrl+C` exits and sends damping commands after takeover (`kp=0`, default `kd=2`).
+After receiving state, the controller prompts for takeover confirmation and releases sport mode. Use the keyboard control window after confirming takeover in the terminal. To use the Joy-Con, pair and verify it locally on the robot host before the run, then add `--teleop joycon`. `Ctrl+C` exits and sends damping commands after takeover (`kp=0`, default `kd=2`).
 
 The locomotion controller accepts independent proportional and derivative gains for each motor. Add any combination of `--kp-{fl,fr,rl,rr}-{hip,thigh,calf}` and `--kd-{fl,fr,rl,rr}-{hip,thigh,calf}` with a nonnegative finite value. Omitted options retain the defaults below; these apply while walking and during action playback. `--damp-kd` remains the separate gain used for all actuators when exiting hardware control.
 

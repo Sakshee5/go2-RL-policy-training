@@ -16,7 +16,6 @@ from unitree_sdk2py.idl.unitree_go.msg.dds_ import LowCmd_, LowState_
 from unitree_sdk2py.utils.crc import CRC
 
 from dog_training_deploy.cli.keyboard_command import KeyboardCommandSource
-from dog_training_deploy.cli.hold_keyboard_command import HoldKeyboardCommandSource
 from dog_training_deploy.cli.joycon_command import JoyConCommandSource
 from dog_training_deploy.go2.state_stream import StateStreamClock
 from dog_training_deploy.go2.animation_runtime import AnimationBundle
@@ -127,11 +126,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--teleop",
         nargs="?",
         const="keyboard",
-        choices=("keyboard", "keyboard-hold", "joycon"),
-        help="Input: incremental keyboard (default), forward-only keyboard-hold window, or right Joy-Con.",
+        choices=("keyboard", "joycon"),
+        help="Input: hold-to-move keyboard window (default) or right Joy-Con.",
     )
-    parser.add_argument("--hold-speed", type=_positive_finite_speed, default=0.5,
-                        help="Forward speed in m/s while holding Space in keyboard-hold mode (default: 0.5).")
+    parser.add_argument("--speed", type=_positive_finite_speed, default=0.5,
+                        help="Keyboard translation speed in m/s while holding movement keys (default: 0.5).")
     parser.add_argument(
         "--yes",
         action="store_true",
@@ -203,12 +202,8 @@ def main() -> int:
     )
     input_source = None
     if args.teleop == "keyboard":
-        input_source = KeyboardCommandSource(command, bundle.command_limits)
-    elif args.teleop == "keyboard-hold":
-        if animation is not None:
-            raise ValueError("keyboard-hold does not support animation playback")
         command.zero_()
-        input_source = HoldKeyboardCommandSource(command, bundle.command_limits, speed=args.hold_speed)
+        input_source = KeyboardCommandSource(command, bundle.command_limits, speed=args.speed)
     elif args.teleop == "joycon":
         input_source = JoyConCommandSource(command, bundle.command_limits)
     reported_state = AnimationState.WALK
@@ -244,7 +239,7 @@ def main() -> int:
 
     next_log_at = time.perf_counter()
     try:
-        if isinstance(input_source, (JoyConCommandSource, HoldKeyboardCommandSource)):
+        if isinstance(input_source, (JoyConCommandSource, KeyboardCommandSource)):
             input_source.start()
         if args.hardware:
             print("[hardware] waiting for first lowstate before taking over...")
@@ -261,10 +256,8 @@ def main() -> int:
             took_over = True
             release_sport_mode()
 
-        if isinstance(input_source, HoldKeyboardCommandSource):
+        if isinstance(input_source, KeyboardCommandSource):
             input_source.discard_pending_input()
-        elif isinstance(input_source, KeyboardCommandSource):
-            input_source.start()
 
         with torch.no_grad():
             while True:
