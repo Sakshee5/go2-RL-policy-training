@@ -31,6 +31,40 @@ The deployment venv is `robots/go2/runtime/.venv`; `./scripts/go2 deploy ...` se
 ./scripts/go2 deploy python -c 'import pygame; pygame.joystick.init(); print("SDL:", pygame.get_sdl_version()); print([pygame.joystick.Joystick(i).get_name() for i in range(pygame.joystick.get_count())])'
 ```
 
+## Selected policies
+
+| Gait / action | Selection | Export |
+| --- | --- | --- |
+| Trot | `--gait robots/go2/configs/trot-v3.yaml` (default) | 12596 |
+| Pace | `--gait robots/go2/configs/pace-v3.yaml` | 8997 |
+| Bound | `--gait robots/go2/configs/bound-v1.yaml` | 22900 |
+| Pronk | `--gait robots/go2/configs/pronk-v3.yaml` | 4995 |
+| Marking | `--action marking` | One-shot reference action |
+| Tap | `--action tap --action-cycles 3` | Cyclic reference action |
+
+All four gait folders contain the selected `.pt` training checkpoint, `.ts`
+(TorchScript) deployment model, and `.ts.meta.json` inference metadata. Trot and
+pace retain their original bundle contents. Bound and pronk additionally include
+`provenance.json` recording source identity, hashes, and validation limits.
+A `.pt` training checkpoint is used for training/resuming/export, while the
+controller loads the exported `.ts` actor.
+
+Full configurations, reports, and old bundle notes remain in ignored local
+`outputs/policy-artifacts/gaits/<gait>/` and original experiment folders.
+Marking/tap additionally require their action metadata and reference trajectories.
+
+Bound's saved evidence covers forward 0.5–1.0 m/s with neutral posture and offline
+start/stop trials, not DDS or action handoffs. Pronk was recovered from W&B and
+passed export parity; its original local rollout reports were not recovered.
+Neither promotion establishes hardware validation. See each provenance summary.
+
+Choose one gait and optionally
+one action per controller run; there is no interactive policy selector. Standing
+uses the selected gait at zero command, not a separate stand policy. An action
+request follows gait → ramp to zero → settle → action → blend back to
+zero-command gait. A settle timeout cancels the request. A compatible model
+interface does not establish that every gait/action transition has been tested.
+
 ## Local simulation
 
 `--gait PATH` selects a YAML file containing exactly `model`, `observation_adapter`, and `action_adapter`. Model paths resolve relative to that YAML. The controller defaults to `robots/go2/configs/trot-v3.yaml`; inference dry-run requires an explicit `--gait` or `--checkpoint`. Both commands accept a direct compatible TorchScript `--checkpoint` as an alternative to `--gait`.

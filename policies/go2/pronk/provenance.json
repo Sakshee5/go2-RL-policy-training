@@ -1,0 +1,19 @@
+{
+  "format_version": 1,
+  "gait": "pronk",
+  "checkpoint": 4995,
+  "model_sha256": "28d6472256d8fd166ad6021897be115319477755018f18d61437a925d219c113",
+  "metadata_sha256": "94ad74bdecad3db21e07405acb54316b39af21c96bb131f8b5baff56f2ae8ad1",
+  "source_checkpoint": "/home/spatil2/go2_training_monorepo/outputs/pronk-recovery/model_4995.pt",
+  "source_checkpoint_sha256": "ca61c0d6264b1d10d8d296c59f5dafd4c38231877a87b2eb382a6aa5c3e50d28",
+  "source_run_url": "https://wandb.ai/jsmith242-chewy/go2-pronk/runs/0ut5cg8w",
+  "hardware_validated": false,
+  "validation_summary": "Recovered W&B checkpoint; export matched the original actor on 129 observations with zero maximum error. Original rollout reports unavailable; no new physics evaluation.",
+  "limitations": [
+    "Recovered from the original W&B checkpoint after removal of the training worktree.",
+    "Original local rollout reports were not recovered; no new physics rollout was performed during promotion.",
+    "Export parity and runtime loading do not establish locomotion or action-transition performance.",
+    "No native deployment DDS or hardware validation."
+  ],
+  "local_artifacts": "outputs/policy-artifacts/gaits/pronk"
+}

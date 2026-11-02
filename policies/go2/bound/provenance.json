@@ -1,0 +1,21 @@
+{
+  "format_version": 1,
+  "gait": "bound",
+  "checkpoint": 22900,
+  "model_sha256": "b22ec9b809c2c95fcf640ad323715504a2362d31d27c467f1e0b0f16387c5d3f",
+  "metadata_sha256": "e89682fb88c1ed3626d69d4acf116f521f5397d59a8b35287148e379ab2fe950",
+  "source_checkpoint": "/home/spatil2/go2_training_monorepo/logs/rsl_rl/go2_locomotion_bound/2026-10-31_15-29-49_bound-roll-control-seed44/model_22900.pt",
+  "source_checkpoint_sha256": "463d43a68b8253337d3f4e1e9ef1ae6fe110cc9b6db38c2d7f66a4c49560b61c",
+  "source_run_url": "https://wandb.ai/jsmith242-chewy/go2_bound/runs/vlfof6it",
+  "hardware_validated": false,
+  "validation_summary": "Saved nominal, 10ms-delay, and offline Unitree start/stop evaluations; no DDS or action-handoff validation.",
+  "limitations": [
+    "No physical hardware validation.",
+    "Flat ground only; no lateral/reverse/yaw command validation.",
+    "Collision clearance uses simplified collision shapes, sampled at control steps on one robot per speed; not mesh or substep minimum.",
+    "Low-speed delayed slip increase is 0.0191m/s, close to the 0.02m/s allowance.",
+    "Training has zero actuator delay; 10ms delay is an evaluation sensitivity test, not measured hardware latency.",
+    "Native probe does not exercise DDS timing."
+  ],
+  "local_artifacts": "outputs/policy-artifacts/gaits/bound"
+}

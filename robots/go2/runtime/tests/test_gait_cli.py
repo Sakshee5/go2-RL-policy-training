@@ -93,3 +93,30 @@ def test_installed_entrypoints_and_modules_have_no_old_aliases():
         assert callable(scripts[f'dog-training-locomotion-{suffix}'].load())
     for module in ('cli.posture_controller', 'cli.posture_inference_dryrun', 'go2.posture_runtime'):
         assert find_spec(f'dog_training_deploy.{module}') is None
+
+
+@pytest.mark.parametrize('gait,checkpoint', [('bound-v1', 22900), ('pronk-v3', 4995)])
+def test_promoted_gait_loads_with_verified_provenance(gait, checkpoint):
+    import hashlib
+    import json
+    import torch
+    from go2_description import repository_root
+    from dog_training_deploy.go2.locomotion_runtime import load_locomotion_policy
+
+    config = load_policy_config(repository_root() / f'robots/go2/configs/{gait}.yaml')
+    assert config.model.name == f'model_{checkpoint}.ts'
+    provenance = json.loads((config.model.parent / 'provenance.json').read_text())
+    assert hashlib.sha256(config.model.read_bytes()).hexdigest() == provenance['model_sha256']
+    assert provenance['hardware_validated'] in (None, False)
+    assert {p.name for p in config.model.parent.iterdir()} == {
+        config.model.name, config.model.name + '.meta.json', 'provenance.json',
+        f'model_{checkpoint}.pt',
+    }
+    assert hashlib.sha256(config.model.with_suffix('.ts.meta.json').read_bytes()).hexdigest() == provenance['metadata_sha256']
+    training_checkpoint = config.model.with_suffix('.pt')
+    assert hashlib.sha256(training_checkpoint.read_bytes()).hexdigest() == provenance['source_checkpoint_sha256']
+    bundle = load_locomotion_policy(config.model, device='cpu')
+    with torch.no_grad():
+        output = bundle.policy(torch.zeros(1, 50))
+    assert output.shape == (1, 12)
+    assert torch.isfinite(output).all()

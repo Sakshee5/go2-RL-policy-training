@@ -2,7 +2,7 @@
 
 An integrated checkout for Go2 motion authoring, simulation and training, policy export, evaluation, and deployment. First-party code is maintained here; pinned upstream dependencies live in `third_party/`.
 
-Includes trot locomotion, a separate baseline, stand-from-scratch, marking, cyclic tap, and the animator. Shared packages provide motion serialization, policy configuration, and robot assets.
+Includes trot, pace, bound, and pronk locomotion, a separate baseline, stand-from-scratch, marking, cyclic tap, and the animator. Shared packages provide motion serialization, policy configuration, and robot assets.
 
 ## Start here
 
