@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import math
 from typing import TYPE_CHECKING
 
 import torch
@@ -25,9 +26,16 @@ def track_linear_velocity(
   std: float,
   command_name: str,
   asset_cfg: SceneEntityCfg = _DEFAULT_ASSET_CFG,
+  *,
   vertical_weight: float = 2.0,
 ) -> torch.Tensor:
-  """Track XY commands with an optional penalty on vertical velocity."""
+  """Reward for tracking the commanded base linear velocity.
+
+  The commanded z velocity is assumed to be zero. Set ``vertical_weight=0``
+  for planar tracking without penalizing vertical motion.
+  """
+  if not math.isfinite(vertical_weight) or vertical_weight < 0:
+    raise ValueError("vertical_weight must be finite and nonnegative")
   asset: Entity = env.scene[asset_cfg.name]
   command = env.command_manager.get_command(command_name)
   assert command is not None, f"Command '{command_name}' not found."
@@ -192,7 +200,11 @@ def feet_gait(
         command_name: str,
         sensor_name: str,
         require_all_feet: bool = False,
+        synchronization_weight: float = 0.0,
 ) -> torch.Tensor:
+    """Track foot contacts and optionally penalize mismatched same-phase feet."""
+    if not math.isfinite(synchronization_weight) or synchronization_weight < 0:
+        raise ValueError("synchronization_weight must be finite and nonnegative")
     sensor: ContactSensor = env.scene[sensor_name]
     is_contact = sensor.data.current_contact_time > 0
     global_phase = ((env.episode_length_buf * env.step_dt) / period).unsqueeze(1)
@@ -202,6 +214,13 @@ def feet_gait(
     matches = is_stance == is_contact
     # Pronk needs collective takeoff/landing; partial matches reward split gaits.
     reward = matches.all(dim=1).float() if require_all_feet else matches.float().mean(dim=1)
+    if synchronization_weight:
+        pairs = [(i, j) for i in range(len(offset)) for j in range(i + 1, len(offset))
+                 if math.isclose((offset[i] - offset[j]) % 1.0, 0.0, abs_tol=1e-8)]
+        if pairs:
+            # Per-foot phase credit alone can reward a broken front or rear pair.
+            mismatch = torch.stack([is_contact[:, i] != is_contact[:, j] for i, j in pairs], dim=1)
+            reward -= synchronization_weight * mismatch.float().mean(dim=1)
     if command_name is not None:
         command = env.command_manager.get_command(command_name)
         if command is not None:

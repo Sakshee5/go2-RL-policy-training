@@ -1,13 +1,80 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import math
 from typing import TypedDict, cast
 
 import torch
 from mjlab.entity import Entity
 from mjlab.managers.command_manager import CommandTerm, CommandTermCfg
 from mjlab.managers.scene_entity_config import SceneEntityCfg
-from mjlab.utils.lab_api.math import euler_xyz_from_quat
+from mjlab.utils.lab_api.math import euler_xyz_from_quat, quat_apply_inverse
+
+
+def body_roll_rate_l2(env) -> torch.Tensor:
+    """Discourage lateral rocking without suppressing the bound's pitch cycle."""
+    return env.scene["robot"].data.root_link_ang_vel_b[:, 0].square()
+
+
+def joint_power_l1(env) -> torch.Tensor:
+    """Absolute joint mechanical power in watts, including positive and negative work."""
+    data = env.scene["robot"].data
+    return (data.qfrc_actuator * data.joint_vel).abs().sum(-1)
+
+
+def hip_deviation_l2(env, asset_cfg: SceneEntityCfg, tolerance: float = .1) -> torch.Tensor:
+    """Penalize hip drift outside a small allowance for balance corrections."""
+    if not math.isfinite(tolerance) or tolerance < 0:
+        raise ValueError("tolerance must be finite and non-negative")
+    data = env.scene[asset_cfg.name].data
+    error = data.joint_pos[:, asset_cfg.joint_ids] - data.default_joint_pos[:, asset_cfg.joint_ids]
+    excess = (error.abs() - tolerance).clamp_min(0.)
+    return excess.square().sum(dim=-1)
+
+
+def foot_shank_clearance_l2(
+    env, asset_cfg: SceneEntityCfg, clearance: float = .04,
+    foot_radius: float = .022, shank_radius: float = .035,
+) -> torch.Tensor:
+    """Cost of feet approaching other shanks, approximated by knee-to-foot capsules.
+
+    Body and site selections must have matching leg order. The conservative shank
+    radius covers the Go2 calf's offset collision shapes; this is shaping, not an
+    exact mesh-distance or contact-force measurement.
+    """
+    if not math.isfinite(clearance) or clearance <= 0:
+        raise ValueError("clearance must be finite and positive")
+    data = env.scene[asset_cfg.name].data
+    feet = data.site_pos_w[:, asset_cfg.site_ids]
+    knees = data.body_link_pos_w[:, asset_cfg.body_ids]
+    segments = feet - knees
+    relative = feet[:, :, None] - knees[:, None, :]
+    projection = (relative * segments[:, None]).sum(-1)
+    projection = (projection / segments.square().sum(-1)[:, None].clamp_min(1e-8)).clamp(0., 1.)
+    closest = knees[:, None] + projection[..., None] * segments[:, None]
+    distance = (feet[:, :, None] - closest).norm(dim=-1) - foot_radius - shank_radius
+    excess = ((clearance - distance) / clearance).clamp_min(0.)
+    own_leg = torch.eye(feet.shape[1], device=feet.device, dtype=torch.bool)
+    return excess.masked_fill(own_leg, 0.).square().sum(dim=(-1, -2))
+
+
+def self_contact_cost(env, sensor_name: str, force_threshold: float = 1.) -> torch.Tensor:
+    """Detect robot-to-robot force in the sensor's physics-step history."""
+    history = env.scene[sensor_name].data.force_history
+    assert history is not None
+    return (history.norm(dim=-1) > force_threshold).any(dim=-1).any(dim=-1).float()
+
+
+def front_rear_width_l2(
+    env, asset_cfg: SceneEntityCfg, tolerance: float = .03, std: float = .05,
+) -> torch.Tensor:
+    """Discourage clearance obtained by widening only one pair (FR, FL, RR, RL)."""
+    data = env.scene[asset_cfg.name].data
+    offset = data.site_pos_w[:, asset_cfg.site_ids] - data.root_link_pos_w[:, None]
+    local = quat_apply_inverse(data.root_link_quat_w[:, None].expand(-1, 4, -1), offset)
+    front = local[:, 1, 1] - local[:, 0, 1]
+    rear = local[:, 3, 1] - local[:, 2, 1]
+    return (((front - rear).abs() - tolerance).clamp_min(0.) / std).square()
 
 
 class VelocityPostureCommand(CommandTerm):
