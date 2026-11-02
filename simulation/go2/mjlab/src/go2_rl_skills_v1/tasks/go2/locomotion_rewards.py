@@ -7,8 +7,12 @@ applied first, then each recipe overrides only its gait-specific objectives.
 from dataclasses import replace
 
 from mjlab.managers.reward_manager import RewardTermCfg
+from mjlab.managers.scene_entity_config import SceneEntityCfg
 
-from .locomotion_terms import track_body_posture
+from .locomotion_terms import (
+    body_roll_rate_l2, foot_shank_clearance_l2, front_rear_width_l2, hip_deviation_l2,
+    self_contact_cost, track_body_posture,
+)
 
 
 def _stage_rewards(rewards, stage):
@@ -47,13 +51,40 @@ def pace_rewards(rewards, stage):
 
 
 def bound_rewards(rewards, stage):
-    """Apply the forward-bound objectives used by the exported seed-44 policy."""
+    """Apply forward-bound objectives with independent lateral hip regularization."""
     rewards = _stage_rewards(rewards, stage)
     rewards["foot_gait"].weight = 6.
+    rewards["roll_rate"] = RewardTermCfg(func=body_roll_rate_l2, weight=-1.)
     rewards["foot_gait"].params.update(threshold=.4, synchronization_weight=1.)
     linear = rewards["track_linear_velocity"]
     linear.weight = 3.
     rewards["track_planar_velocity"] = replace(
         linear, weight=2., params={**linear.params, "std": .3, "vertical_weight": 0.},
+    )
+    # Keep a restoring cost even when large thigh/calf motion saturates pose reward.
+    rewards["hip_deviation"] = RewardTermCfg(
+        func=hip_deviation_l2, weight=-5.,
+        params={
+            "asset_cfg": SceneEntityCfg("robot", joint_names=(".*_hip_joint",)),
+            "tolerance": .1,
+        },
+    )
+    legs = ("FR", "FL", "RR", "RL")
+    rewards["front_rear_width"] = RewardTermCfg(
+        func=front_rear_width_l2, weight=-2.,
+        params={"asset_cfg": SceneEntityCfg("robot", site_names=legs, preserve_order=True)},
+    )
+    rewards["foot_shank_clearance"] = RewardTermCfg(
+        func=foot_shank_clearance_l2, weight=-2.,
+        params={
+            "asset_cfg": SceneEntityCfg(
+                "robot", site_names=legs,
+                body_names=tuple(f"{leg}_calf" for leg in legs), preserve_order=True,
+            ),
+            "clearance": .04,
+        },
+    )
+    rewards["self_contact"] = RewardTermCfg(
+        func=self_contact_cost, weight=-2., params={"sensor_name": "self_contact"},
     )
     return rewards

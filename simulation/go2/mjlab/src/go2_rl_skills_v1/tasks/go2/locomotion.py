@@ -7,6 +7,8 @@ from collections.abc import Callable
 
 
 from mjlab.managers.curriculum_manager import CurriculumTermCfg
+from mjlab.managers.metrics_manager import MetricsTermCfg
+from mjlab.sensor import ContactMatch, ContactSensorCfg
 from mjlab.tasks.registry import list_tasks, register_mjlab_task
 
 from go2_rl_skills_v1.task_families.locomotion.config.go2.env_cfgs import (
@@ -19,6 +21,7 @@ from go2_rl_skills_v1.task_families.locomotion.rl import VelocityOnPolicyRunner
 
 from .locomotion_terms import (
     VelocityPostureCommandCfg,
+    joint_power_l1,
     phase_from_velocity_command,
     velocity_posture_commands,
 )
@@ -31,7 +34,7 @@ from .locomotion_rewards import bound_rewards, pace_rewards, trot_rewards
 class Gait:
     name: str
     rewards: Callable
-    # Contact sensor order: FR, FL, RR, RL.
+    # Contact sensor resolves model order: FL, FR, RL, RR.
     offsets: tuple[float, float, float, float]
 
     @property
@@ -107,6 +110,19 @@ def _configure_forward_bound(cfg):
         friction={foot: (.6, .02, .01)}, solimp={foot: (.9, .95, .001)},
     )
     cfg.scene.entities["robot"] = replace(robot, collisions=(collision,))
+    cfg.scene.sensors += (ContactSensorCfg(
+        name="self_contact",
+        primary=ContactMatch(mode="geom", pattern=".*_collision", entity="robot"),
+        secondary=ContactMatch(mode="subtree", pattern="base_link", entity="robot"),
+        fields=("found", "force"), reduce="maxforce", history_length=cfg.decimation,
+    ),)
+    for name in ("self_contact", "foot_shank_clearance", "front_rear_width"):
+        reward = cfg.rewards[name]
+        cfg.metrics[name] = MetricsTermCfg(
+            func=reward.func, params=reward.params,
+            reduce="max" if name == "self_contact" else "mean",
+        )
+    cfg.metrics["joint_power"] = MetricsTermCfg(func=joint_power_l1, reduce="mean")
 
 
 def locomotion_v2_env_cfg(gait: Gait):

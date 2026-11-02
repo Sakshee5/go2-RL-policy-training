@@ -80,6 +80,23 @@ def test_bound_uses_the_chosen_forward_configuration_without_other_contract_chan
     assert planar.func is bound.rewards["track_linear_velocity"].func
     assert planar.weight == 2.
     assert planar.params == {"command_name": "twist", "std": .3, "vertical_weight": 0.}
+    hips = bound.rewards["hip_deviation"]
+    assert hips.weight == -5.
+    assert hips.params["tolerance"] == .1
+    assert hips.params["asset_cfg"].joint_names == (".*_hip_joint",)
+    assert bound.rewards["roll_rate"].weight == -1.
+    assert "joint_power" not in bound.rewards
+    assert "joint_power" in bound.metrics
+    assert bound.rewards["front_rear_width"].weight == -2.
+    clearance = bound.rewards["foot_shank_clearance"]
+    assert clearance.weight == -2.
+    assert clearance.params["clearance"] == .04
+    assert clearance.params["asset_cfg"].preserve_order
+    assert bound.rewards["self_contact"].weight == -2.
+    sensor = next(s for s in bound.scene.sensors if s.name == "self_contact")
+    assert sensor.secondary.mode == "subtree"
+    assert sensor.secondary.pattern == "base_link"
+    assert sensor.history_length == bound.decimation
     command = bound.commands["twist"]
     assert command.ranges.lin_vel_x == (.5, 1.)
     for name in ("lin_vel_y", "ang_vel_z", "body_pitch", "body_roll", "base_height_offset"):
@@ -95,6 +112,16 @@ def test_bound_uses_the_chosen_forward_configuration_without_other_contract_chan
     gait.params["threshold"] = trot.rewards["foot_gait"].params["threshold"]
     bound.rewards["track_linear_velocity"].weight = trot.rewards["track_linear_velocity"].weight
     bound.rewards.pop("track_planar_velocity")
+    bound.rewards.pop("hip_deviation")
+    bound.rewards.pop("foot_shank_clearance")
+    bound.rewards.pop("front_rear_width")
+    bound.rewards.pop("roll_rate")
+    bound.metrics.pop("joint_power")
+    bound.rewards.pop("self_contact")
+    bound.scene.sensors = tuple(s for s in bound.scene.sensors if s.name != "self_contact")
+    bound.metrics.pop("self_contact")
+    bound.metrics.pop("foot_shank_clearance")
+    bound.metrics.pop("front_rear_width")
     command.ranges = trot.commands["twist"].ranges
     bound.curriculum = trot.curriculum
     bound.scene.entities["robot"].collisions = trot.scene.entities["robot"].collisions
