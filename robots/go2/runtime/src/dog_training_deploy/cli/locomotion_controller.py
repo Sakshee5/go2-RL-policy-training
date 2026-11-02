@@ -92,7 +92,7 @@ class LatestLowState:
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     selection = parser.add_mutually_exclusive_group()
-    selection.add_argument("--gait", type=Path, metavar="PATH", help="Path to a three-field gait YAML (default: robots/go2/configs/trot-v3.yaml).")
+    selection.add_argument("--gait", type=Path, metavar="PATH", help="Path to a gait YAML with command limits and phase timing (default: robots/go2/configs/trot-v3.yaml).")
     selection.add_argument("--checkpoint", type=Path, help="Direct compatible 50-input TorchScript path.")
     actions = parser.add_mutually_exclusive_group()
     actions.add_argument("--animation-bundle", type=Path, help="Direct self-contained action bundle directory.")
@@ -196,16 +196,17 @@ def main() -> int:
                                       exit_hold_s=timing.exit_hold_s + timing.outro_duration_s)
     supervisor = AnimationSupervisor(tuple(float(x) for x in bundle.default_joint_pos.detach().cpu()), **supervisor_options)
     latest = LatestLowState()
+    command_limits = torch.tensor(policy_config.command_limits, dtype=torch.float32, device=bundle.device)
     command = clamp_command(
         torch.tensor(args.command, dtype=torch.float32, device=bundle.device),
-        bundle.command_limits,
+        command_limits,
     )
     input_source = None
     if args.teleop == "keyboard":
         command.zero_()
-        input_source = KeyboardCommandSource(command, bundle.command_limits, speed=args.speed)
+        input_source = KeyboardCommandSource(command, command_limits, speed=args.speed)
     elif args.teleop == "joycon":
-        input_source = JoyConCommandSource(command, bundle.command_limits)
+        input_source = JoyConCommandSource(command, command_limits)
     reported_state = AnimationState.WALK
     keyboard_epoch = 0
     walking_command = command.clone()

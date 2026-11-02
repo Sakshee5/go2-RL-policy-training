@@ -23,7 +23,8 @@ def make_policy_adapters(
     builder_cls = {
         "go2_locomotion_v1": LocomotionObservationBuilder,
     }[config.observation_adapter]
-    builder = builder_cls(default_joint_pos=default_joint_pos, device=device)
+    builder = builder_cls(default_joint_pos=default_joint_pos, device=device,
+                          phase_period_s=config.phase_period_s)
 
     def joint_position_action(raw_action: torch.Tensor) -> torch.Tensor:
         return process_raw_action(

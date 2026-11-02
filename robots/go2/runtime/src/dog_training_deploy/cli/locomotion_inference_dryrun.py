@@ -35,7 +35,7 @@ class LatestLowState:
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     selection = parser.add_mutually_exclusive_group()
-    selection.add_argument("--gait", type=Path, metavar="PATH", help="Path to a three-field gait YAML.")
+    selection.add_argument("--gait", type=Path, metavar="PATH", help="Path to a gait YAML with command limits and phase timing.")
     selection.add_argument("--checkpoint", type=Path, help="Direct compatible 50-input TorchScript path.")
     add_channel_arguments(parser)
     parser.add_argument("--device", default=resolve_device())
@@ -73,9 +73,10 @@ def main() -> int:
         device=bundle.device,
     )
     latest = LatestLowState()
+    command_limits = torch.tensor(policy_config.command_limits, dtype=torch.float32, device=bundle.device)
     command = clamp_command(
         torch.tensor(args.command, dtype=torch.float32, device=bundle.device),
-        bundle.command_limits,
+        command_limits,
     )
 
     initialize_unitree_dds(config, hardware=args.hardware)

@@ -29,3 +29,9 @@ evaluation resolve `tasks/go2/reference_actions.py`. Shared playback timing come
 directly from `robot_types`; no marking compatibility facade remains. Frozen
 references live under `data/motions/go2/<action>` so discovery does not require
 personal run outputs. See [adding an action](contracts/reference-policy-v1.md#training-ownership).
+
+Deployment gait YAMLs own command limits and phase timing alongside their model
+and adapter selection. The shared `robot_types.policy` loader validates these
+fields; both deployment CLIs consume them. Gaits with the same interface reuse
+the observation builder, action adapter, and teleop sources. See
+[adding a gait](../robots/go2/runtime/README.md#adding-a-gait).

@@ -67,7 +67,14 @@ interface does not establish that every gait/action transition has been tested.
 
 ## Local simulation
 
-`--gait PATH` selects a YAML file containing exactly `model`, `observation_adapter`, and `action_adapter`. Model paths resolve relative to that YAML. The controller defaults to `robots/go2/configs/trot-v3.yaml`; inference dry-run requires an explicit `--gait` or `--checkpoint`. Both commands accept a direct compatible TorchScript `--checkpoint` as an alternative to `--gait`.
+`--gait PATH` selects a YAML with `model`, `observation_adapter`, `action_adapter`,
+`command_limits`, and `phase_period_s`. Model paths resolve relative to that YAML.
+Limits apply to fixed commands, keyboard, Joy-Con, and inference dry-run; phase
+timing comes from the same config. The controller defaults to `robots/go2/configs/trot-v3.yaml`; inference dry-run requires an explicit `--gait` or `--checkpoint`. Both commands also accept a direct compatible TorchScript `--checkpoint`. That
+option uses generic limits (vx −0.75–1.25 m/s, vy ±0.4 m/s, yaw ±0.75 rad/s,
+pitch ±0.3 rad, roll ±0.2 rad, height ±0.06 m) and a 0.6 s phase period; it does
+not discover gait capabilities from the model filename. Prefer `--gait` for
+selected policies, especially bound.
 
 The trot bundle uses the 50-input `go2_locomotion_v1` observation adapter and `go2_joint_position_v1` action adapter. Adapter versions describe the interface independently of the training stage.
 
@@ -118,9 +125,11 @@ hardware takeover; confirm takeover in the terminal, then focus the window.
 Releasing a key changes the target on the next controller cycle, not the robot's
 physical velocity instantaneously.
 
-Command limits are currently shared across gaits. **For bound, use only forward
-0.5–1.0 m/s movement and neutral posture**; the keyboard does not enforce that
-validated envelope. Speed presets do not certify a policy for hardware.
+The bound YAML clamps forward commands to 0–1.0 m/s and disables reverse,
+lateral, yaw, and posture commands. Zero and intermediate speeds remain available
+for stopping and transitions; **0.5–1.0 m/s is the evaluated moving range**, not
+a guarantee for every command within the clamp. Trot, pace, and pronk retain their
+previous deployment limits. Speed presets do not certify a policy for hardware.
 
 For a locally paired right Joy-Con, use `--teleop joycon` instead. The stick controls forward/back and turning (Q/E) proportionally; hold the R bumper for strafing (A/D); the physical `Y` button requests the selected action and `X` stops until the stick is centered. The controller requires a device identified as `Joy-Con (R)` before hardware takeover, and neutralizes movement on disconnect until reconnection and recentering. Pygame reads the controller on the same host that runs the locomotion controller; this does not use the Go2 remote DDS topic. Pair the Joy-Con and verify the detected axes and printed X/Y/R button labels on the intended laptop first. Bluetooth availability, pairing, and input-device permissions on the robot host remain deployment prerequisites and must be checked there before onboard operation.
 
@@ -129,6 +138,27 @@ To observe inference without publishing commands, use the dry-run CLI while the 
 ```sh
 ./scripts/go2 deploy dog-training-locomotion-inference-dryrun --gait robots/go2/configs/trot-v3.yaml
 ```
+
+## Adding a gait
+
+For the existing 50-input locomotion interface, export the actor and metadata,
+then add one YAML under `robots/go2/configs`. Copy a config such as
+[pace-v3.yaml](../configs/pace-v3.yaml) and set the model path, trained phase
+period, and deployment command limits. Each range must include zero; `[0, 0]`
+disables an axis. The names are `vx`, `vy`, `yaw`, `pitch`, `roll`, and `height`
+(in m/s, m/s, rad/s, rad, rad, and m respectively). An older three-field local
+YAML must add these two capability fields explicitly.
+
+No new controller or keyboard class is needed. A different observation/action
+interface requires an explicit adapter; changing YAML cannot adapt model inputs.
+For example, select pace and marking with:
+
+```sh
+./scripts/go2 deploy dog-training-locomotion-controller --gait robots/go2/configs/pace-v3.yaml --action marking --teleop
+```
+
+For new actions, use the existing [reference-policy workflow](../../../docs/contracts/reference-policy-v1.md#adding-another-action):
+a matching bundle and catalog entry reuse the action runtime and supervisor.
 
 ## Named actions
 
