@@ -1,6 +1,7 @@
 import pytest
 import torch
 
+from dog_training_deploy.cli.command_event import CommandEvent
 from dog_training_deploy.cli.joycon_command import JoyConCommandSource
 
 
@@ -74,12 +75,16 @@ def test_dead_zone_and_proportional_scale(buttons, expected):
 def test_y_press_emits_mark_once_until_release():
     cmd, pg = source()
     pg.events = [type("E", (), {"type": 1, "button": 3})()]
-    assert [e.key for e in cmd.poll()] == ["m"]
+    events = cmd.poll()
+    assert isinstance(events[0], CommandEvent)
+    assert [(e.key, e.epoch) for e in events] == [("m", 0)]
     assert cmd.poll() == []
     pg.events = [type("E", (), {"type": 2, "button": 3})()]
     cmd.poll()
     pg.events = [type("E", (), {"type": 1, "button": 3})()]
-    assert [e.key for e in cmd.poll()] == ["m"]
+    events = cmd.poll()
+    assert isinstance(events[0], CommandEvent)
+    assert [(e.key, e.epoch) for e in events] == [("m", 0)]
 
 
 def test_x_stop_latches_until_stick_recenters():

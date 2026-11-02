@@ -35,3 +35,9 @@ and adapter selection. The shared `robot_types.policy` loader validates these
 fields; both deployment CLIs consume them. Gaits with the same interface reuse
 the observation builder, action adapter, and teleop sources. See
 [adding a gait](../robots/go2/runtime/README.md#adding-a-gait).
+
+Within runtime, `go2/state_buffer.py` owns the raw DDS sample handoff shared by
+the controller and inference dry-run; `go2/state_stream.py` owns control timing.
+Keyboard and Joy-Con sources emit `cli/command_event.py` events; the existing
+action supervisor owns transition acceptance. Input sources handle physical
+key/button edges, while the supervisor guards requests across control epochs.

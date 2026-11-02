@@ -5,7 +5,6 @@ import math
 import time
 from pathlib import Path
 from go2_description import repository_root
-from threading import Lock
 
 import torch
 from unitree_sdk2py.core.channel import (
@@ -21,6 +20,7 @@ from dog_training_deploy.go2.state_stream import StateStreamClock
 from dog_training_deploy.go2.animation_runtime import AnimationBundle
 from dog_training_deploy.go2.action_catalog import resolve_action_bundle
 from dog_training_deploy.go2.animation_supervisor import AnimationState, AnimationSupervisor, StateHealth
+from dog_training_deploy.go2.state_buffer import LatestLowState
 from dog_training_deploy.config import add_channel_arguments, channel_config_from_args
 from dog_training_deploy.dds import initialize_unitree_dds
 from dog_training_deploy.go2.hardware import (
@@ -69,24 +69,6 @@ def _positive_finite_speed(value: str) -> float:
     if not math.isfinite(speed) or speed <= 0:
         raise argparse.ArgumentTypeError("speed must be finite and > 0")
     return speed
-
-
-class LatestLowState:
-    def __init__(self) -> None:
-        self._lock = Lock()
-        self._msg: LowState_ | None = None
-        self._updates = 0
-        self._received_at = 0.0
-
-    def handle(self, msg: LowState_) -> None:
-        with self._lock:
-            self._msg = msg
-            self._updates += 1
-            self._received_at = time.perf_counter()
-
-    def snapshot(self) -> tuple[LowState_ | None, int, float]:
-        with self._lock:
-            return self._msg, self._updates, self._received_at
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:

@@ -3,23 +3,16 @@ from __future__ import annotations
 
 import math
 import time
-from dataclasses import dataclass
 
 import torch
 
+from dog_training_deploy.cli.command_event import CommandEvent
 from dog_training_deploy.go2.locomotion_runtime import clamp_command
 
 # Each held pair selects opposite directions; releasing both selects neutral.
 COMMAND_KEYS = (("w", "s"), ("a", "d"), ("q", "e"),
                 ("i", "k"), ("j", "l"), ("o", "h"))
 STOP_KEYS = {"x", "z", "space"}
-
-
-@dataclass(frozen=True, slots=True)
-class KeyboardEvent:
-    key: str
-    timestamp_s: float
-    epoch: int
 
 
 class KeyboardCommandSource:
@@ -78,13 +71,13 @@ class KeyboardCommandSource:
         self._epoch = epoch
         self.discard_pending_input()
 
-    def drain_events(self) -> list[KeyboardEvent]:
+    def drain_events(self) -> list[CommandEvent]:
         events = self._read_events()
         self._update_command()
         self._draw()
         return events
 
-    def _read_events(self, *, discard: bool = False) -> list[KeyboardEvent]:
+    def _read_events(self, *, discard: bool = False) -> list[CommandEvent]:
         pg = self._pygame
         events = []
         for event in pg.event.get():
@@ -111,9 +104,9 @@ class KeyboardCommandSource:
                     continue
                 if key in STOP_KEYS:
                     self.neutralize()
-                    events.append(KeyboardEvent("z", time.perf_counter(), self._epoch))
+                    events.append(CommandEvent("z", time.perf_counter(), self._epoch))
                 elif key in {"m", "b"}:
-                    events.append(KeyboardEvent(key, time.perf_counter(), self._epoch))
+                    events.append(CommandEvent(key, time.perf_counter(), self._epoch))
                 elif key in {"=", "+", "-"}:
                     delta = -.1 if key == "-" else .1
                     self._speed = min(float(self._limits[0, 1]), max(.1, round(self._speed + delta, 2)))

@@ -6,6 +6,7 @@ import pygame
 import pytest
 import torch
 
+from dog_training_deploy.cli.command_event import CommandEvent
 from dog_training_deploy.cli.keyboard_command import KeyboardCommandSource
 from dog_training_deploy.cli.locomotion_controller import parse_args
 
@@ -111,6 +112,7 @@ def test_focus_loss_stops_and_requires_fresh_press(source):
 def test_action_events_and_disabled_movement_do_not_resume_held_keys(source):
     event(source, pygame.KEYDOWN, key=pygame.K_w)
     events = event(source, pygame.KEYDOWN, key=pygame.K_m)
+    assert isinstance(events[0], CommandEvent)
     assert [(e.key, e.epoch) for e in events] == [("m", 0)]
     assert event(source, pygame.KEYDOWN, key=pygame.K_m, repeat=True) == []
     source.neutralize()

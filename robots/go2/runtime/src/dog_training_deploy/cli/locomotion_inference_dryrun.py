@@ -3,33 +3,17 @@ from __future__ import annotations
 import argparse
 import time
 from pathlib import Path
-from threading import Lock
 
 import torch
 from unitree_sdk2py.core.channel import ChannelSubscriber
 from unitree_sdk2py.idl.unitree_go.msg.dds_ import LowState_
 
+from dog_training_deploy.go2.state_buffer import LatestLowState
 from dog_training_deploy.config import add_channel_arguments, channel_config_from_args
 from dog_training_deploy.dds import initialize_unitree_dds
 from dog_training_deploy.go2.policy_config import resolve_policy_config
 from dog_training_deploy.go2.policy_registry import make_policy_adapters
 from dog_training_deploy.go2.locomotion_runtime import clamp_command, load_locomotion_policy, resolve_device
-
-
-class LatestLowState:
-    def __init__(self) -> None:
-        self._lock = Lock()
-        self._msg: LowState_ | None = None
-        self._updates = 0
-
-    def handle(self, msg: LowState_) -> None:
-        with self._lock:
-            self._msg = msg
-            self._updates += 1
-
-    def snapshot(self) -> tuple[LowState_ | None, int]:
-        with self._lock:
-            return self._msg, self._updates
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
@@ -97,7 +81,7 @@ def main() -> int:
     try:
         with torch.no_grad():
             while True:
-                low_state, updates = latest.snapshot()
+                low_state, updates, _ = latest.snapshot()
                 if low_state is None:
                     print("[dryrun] waiting for first lowstate message...")
                     time.sleep(args.period)
