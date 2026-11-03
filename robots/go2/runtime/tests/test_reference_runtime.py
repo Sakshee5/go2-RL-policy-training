@@ -8,7 +8,6 @@ import pytest
 import torch
 import yaml
 
-from dog_training_deploy.cli.keyboard_command import KeyboardCommandSource
 from dog_training_deploy.go2.animation_runtime import AnimationBundle
 from go2_description import FOOT_NAMES, JOINT_NAMES, JOINT_LIMITS
 from robot_types.reference_policy import EFFORT_LIMITS, KD, KP, STANDING_Q
@@ -107,25 +106,6 @@ def test_loader_rejects_provenance_hash_mismatch(tmp_path):
     provenance_path.write_text(json.dumps(provenance))
     with pytest.raises(ValueError, match="source hash"):
         AnimationBundle.load(root, device="cpu")
-
-
-def test_keyboard_flushes_buffered_terminal_events_and_blocks_movement_outside_walk():
-    """Drop buffered transition keys and suppress movement during animation so keyboard input cannot fight playback."""
-    command = torch.zeros(6)
-    limits = torch.tensor([[-1.0, 1.0]] * 6)
-    keyboard = KeyboardCommandSource(command, limits)
-    keyboard._apply_key("w")
-    assert keyboard.snapshot()[0] > 0
-    keyboard._apply_key("m")
-    keyboard._apply_key("b")
-    assert {event.key for event in keyboard.drain_events()} == {"m", "b"}
-    keyboard._apply_key("m")
-    keyboard.advance_epoch(4)
-    assert keyboard.drain_events() == []
-    keyboard.set_movement_enabled(False)
-    before = keyboard.snapshot()
-    keyboard._apply_key("w")
-    assert torch.equal(keyboard.snapshot(), before)
 
 
 def make_generic_bundle(tmp_path, *, cyclic=False):

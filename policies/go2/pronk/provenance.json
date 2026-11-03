@@ -1,0 +1,28 @@
+{
+  "format_version": 1,
+  "gait": "pronk",
+  "checkpoint": 4995,
+  "model_sha256": "28d6472256d8fd166ad6021897be115319477755018f18d61437a925d219c113",
+  "metadata_sha256": "94ad74bdecad3db21e07405acb54316b39af21c96bb131f8b5baff56f2ae8ad1",
+  "source_checkpoint": "/home/spatil2/go2_training_monorepo/outputs/pronk-recovery/model_4995.pt",
+  "source_checkpoint_sha256": "ca61c0d6264b1d10d8d296c59f5dafd4c38231877a87b2eb382a6aa5c3e50d28",
+  "source_run_url": "https://wandb.ai/jsmith242-chewy/go2-pronk/runs/0ut5cg8w",
+  "hardware_validated": false,
+  "validation_summary": "Recovered W&B checkpoint; export parity had zero maximum error on 129 observations. Deployment DDS smoke passed for marking and one tap; hardware unvalidated.",
+  "limitations": [
+    "Recovered from the original W&B checkpoint after removal of the training worktree.",
+    "Original local rollout reports were not recovered; no new physics rollout was performed during promotion.",
+    "Export parity and runtime loading do not establish locomotion or action-transition performance.",
+    "DDS results are short simulation smoke tests with synthetic key events, not hardware validation."
+  ],
+  "local_artifacts": "outputs/policy-artifacts/gaits/pronk",
+  "dds_smoke": {
+    "date": "2026-11-02",
+    "passed": true,
+    "summary": "DDS smoke trials passed for marking and one tap, including two-second 0.5 m/s hold/release, action return, stale-stream and tick-reset recovery, and no-fall checks. Synthetic Pygame input; hardware and physical keyboard delivery remain unvalidated.",
+    "local_reports": [
+      "outputs/validation/pronk-v3-marking.json",
+      "outputs/validation/pronk-v3-tap.json"
+    ]
+  }
+}

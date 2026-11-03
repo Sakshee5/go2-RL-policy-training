@@ -1,0 +1,11 @@
+model: ../../../policies/go2/bound/model_22900.ts
+observation_adapter: go2_locomotion_v1
+action_adapter: go2_joint_position_v1
+phase_period_s: 0.6
+command_limits:
+  vx: [0.0, 1.0]
+  vy: [0.0, 0.0]
+  yaw: [0.0, 0.0]
+  pitch: [0.0, 0.0]
+  roll: [0.0, 0.0]
+  height: [0.0, 0.0]

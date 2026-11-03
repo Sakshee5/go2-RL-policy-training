@@ -8,22 +8,12 @@ from pathlib import Path
 
 import torch
 
+from robot_types.policy import DEFAULT_PHASE_PERIOD_S
+
 COMMAND_DIM = 6
 ACTION_DIM = 12
 OBS_DIM = 50
 LOWCMD_MOTOR_DIM = 20
-PHASE_PERIOD_S = 0.6
-LOCOMOTION_COMMAND_LIMITS = (
-    (-0.75, 1.25),
-    (-0.40, 0.40),
-    (-0.75, 0.75),
-    (-0.30, 0.30),
-    (-0.20, 0.20),
-    (-0.06, 0.06),
-)
-COMMAND_NAMES = ("vx", "vy", "yaw", "pitch", "roll", "height")
-COMMAND_STEPS = (0.10, 0.05, 0.10, 0.04, 0.04, 0.01)
-
 # Policy joint order -> Unitree motor index.
 from go2_description import MOTOR_INDICES as GO2_JOINT_IDS_MAP
 GO2_STIFFNESS = (20.0, 20.0, 40.0, 20.0, 20.0, 40.0, 20.0, 20.0, 40.0, 20.0, 20.0, 40.0)
@@ -53,7 +43,6 @@ class LoadedLocomotionPolicy:
     device: str
     default_joint_pos: torch.Tensor
     action_scale: torch.Tensor
-    command_limits: torch.Tensor
     policy: torch.jit.ScriptModule
 
     def close(self) -> None:
@@ -79,7 +68,7 @@ def _load_meta(checkpoint: Path) -> dict:
 
 
 def load_locomotion_policy(checkpoint: Path, device: str | None = None) -> LoadedLocomotionPolicy:
-    """Load a TorchScript trot actor exported by training/recipes/go2/export_trot_torchscript.py."""
+    """Load a compatible TorchScript locomotion actor exported by training/recipes/go2/export_trot_torchscript.py."""
 
     if not checkpoint.is_file():
         raise FileNotFoundError(f"Checkpoint not found: {checkpoint}")
@@ -112,9 +101,6 @@ def load_locomotion_policy(checkpoint: Path, device: str | None = None) -> Loade
         device=selected_device,
         default_joint_pos=default_joint_pos,
         action_scale=action_scale,
-        command_limits=torch.tensor(
-            LOCOMOTION_COMMAND_LIMITS, dtype=torch.float32, device=selected_device
-        ),
         policy=policy,
     )
 
@@ -165,7 +151,7 @@ class LocomotionObservationBuilder:
         *,
         default_joint_pos: torch.Tensor,
         device: str,
-        phase_period_s: float = PHASE_PERIOD_S,
+        phase_period_s: float = DEFAULT_PHASE_PERIOD_S,
     ) -> None:
         self.default_joint_pos = default_joint_pos.to(device=device, dtype=torch.float32)
         self.device = device

@@ -5,7 +5,6 @@ import math
 import time
 from pathlib import Path
 from go2_description import repository_root
-from threading import Lock
 
 import torch
 from unitree_sdk2py.core.channel import (
@@ -16,12 +15,12 @@ from unitree_sdk2py.idl.unitree_go.msg.dds_ import LowCmd_, LowState_
 from unitree_sdk2py.utils.crc import CRC
 
 from dog_training_deploy.cli.keyboard_command import KeyboardCommandSource
-from dog_training_deploy.cli.hold_keyboard_command import HoldKeyboardCommandSource
 from dog_training_deploy.cli.joycon_command import JoyConCommandSource
 from dog_training_deploy.go2.state_stream import StateStreamClock
 from dog_training_deploy.go2.animation_runtime import AnimationBundle
 from dog_training_deploy.go2.action_catalog import resolve_action_bundle
 from dog_training_deploy.go2.animation_supervisor import AnimationState, AnimationSupervisor, StateHealth
+from dog_training_deploy.go2.state_buffer import LatestLowState
 from dog_training_deploy.config import add_channel_arguments, channel_config_from_args
 from dog_training_deploy.dds import initialize_unitree_dds
 from dog_training_deploy.go2.hardware import (
@@ -72,28 +71,10 @@ def _positive_finite_speed(value: str) -> float:
     return speed
 
 
-class LatestLowState:
-    def __init__(self) -> None:
-        self._lock = Lock()
-        self._msg: LowState_ | None = None
-        self._updates = 0
-        self._received_at = 0.0
-
-    def handle(self, msg: LowState_) -> None:
-        with self._lock:
-            self._msg = msg
-            self._updates += 1
-            self._received_at = time.perf_counter()
-
-    def snapshot(self) -> tuple[LowState_ | None, int, float]:
-        with self._lock:
-            return self._msg, self._updates, self._received_at
-
-
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     selection = parser.add_mutually_exclusive_group()
-    selection.add_argument("--gait", type=Path, metavar="PATH", help="Path to a three-field gait YAML (default: robots/go2/configs/trot-v3.yaml).")
+    selection.add_argument("--gait", type=Path, metavar="PATH", help="Path to a gait YAML with command limits and phase timing (default: robots/go2/configs/trot-v3.yaml).")
     selection.add_argument("--checkpoint", type=Path, help="Direct compatible 50-input TorchScript path.")
     actions = parser.add_mutually_exclusive_group()
     actions.add_argument("--animation-bundle", type=Path, help="Direct self-contained action bundle directory.")
@@ -127,11 +108,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--teleop",
         nargs="?",
         const="keyboard",
-        choices=("keyboard", "keyboard-hold", "joycon"),
-        help="Input: incremental keyboard (default), forward-only keyboard-hold window, or right Joy-Con.",
+        choices=("keyboard", "joycon"),
+        help="Input: hold-to-move keyboard window (default) or right Joy-Con.",
     )
-    parser.add_argument("--hold-speed", type=_positive_finite_speed, default=0.5,
-                        help="Forward speed in m/s while holding Space in keyboard-hold mode (default: 0.5).")
+    parser.add_argument("--speed", type=_positive_finite_speed, default=0.5,
+                        help="Keyboard translation speed in m/s while holding movement keys (default: 0.5).")
     parser.add_argument(
         "--yes",
         action="store_true",
@@ -197,20 +178,17 @@ def main() -> int:
                                       exit_hold_s=timing.exit_hold_s + timing.outro_duration_s)
     supervisor = AnimationSupervisor(tuple(float(x) for x in bundle.default_joint_pos.detach().cpu()), **supervisor_options)
     latest = LatestLowState()
+    command_limits = torch.tensor(policy_config.command_limits, dtype=torch.float32, device=bundle.device)
     command = clamp_command(
         torch.tensor(args.command, dtype=torch.float32, device=bundle.device),
-        bundle.command_limits,
+        command_limits,
     )
     input_source = None
     if args.teleop == "keyboard":
-        input_source = KeyboardCommandSource(command, bundle.command_limits)
-    elif args.teleop == "keyboard-hold":
-        if animation is not None:
-            raise ValueError("keyboard-hold does not support animation playback")
         command.zero_()
-        input_source = HoldKeyboardCommandSource(command, bundle.command_limits, speed=args.hold_speed)
+        input_source = KeyboardCommandSource(command, command_limits, speed=args.speed)
     elif args.teleop == "joycon":
-        input_source = JoyConCommandSource(command, bundle.command_limits)
+        input_source = JoyConCommandSource(command, command_limits)
     reported_state = AnimationState.WALK
     keyboard_epoch = 0
     walking_command = command.clone()
@@ -244,7 +222,7 @@ def main() -> int:
 
     next_log_at = time.perf_counter()
     try:
-        if isinstance(input_source, (JoyConCommandSource, HoldKeyboardCommandSource)):
+        if isinstance(input_source, (JoyConCommandSource, KeyboardCommandSource)):
             input_source.start()
         if args.hardware:
             print("[hardware] waiting for first lowstate before taking over...")
@@ -261,10 +239,8 @@ def main() -> int:
             took_over = True
             release_sport_mode()
 
-        if isinstance(input_source, HoldKeyboardCommandSource):
+        if isinstance(input_source, KeyboardCommandSource):
             input_source.discard_pending_input()
-        elif isinstance(input_source, KeyboardCommandSource):
-            input_source.start()
 
         with torch.no_grad():
             while True:

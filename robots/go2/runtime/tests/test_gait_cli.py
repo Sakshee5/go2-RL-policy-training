@@ -15,7 +15,7 @@ def cli(request):
 
 def test_gait_path_selects_bundle_relative_model(cli, tmp_path):
     gait = tmp_path / 'trot.yaml'
-    gait.write_text('model: actor.ts\nobservation_adapter: go2_locomotion_v1\naction_adapter: go2_joint_position_v1\n')
+    gait.write_text('model: actor.ts\nobservation_adapter: go2_locomotion_v1\naction_adapter: go2_joint_position_v1\nphase_period_s: 0.6\ncommand_limits: {vx: [-0.75, 1.25], vy: [-0.4, 0.4], yaw: [-0.75, 0.75], pitch: [-0.3, 0.3], roll: [-0.2, 0.2], height: [-0.06, 0.06]}\n')
     args = cli.parse_args(['--gait', str(gait)])
     config = resolve_policy_config(gait=args.gait, checkpoint=args.checkpoint)
     assert config.model == tmp_path / 'actor.ts'
@@ -78,7 +78,7 @@ def test_shared_resolver_rejects_conflicting_selection():
 
 def test_removed_adapter_is_rejected(tmp_path):
     gait = tmp_path / 'old.yaml'
-    gait.write_text('model: actor.ts\nobservation_adapter: go2_posture_v5\naction_adapter: go2_joint_position_v1\n')
+    gait.write_text('model: actor.ts\nobservation_adapter: go2_posture_v5\naction_adapter: go2_joint_position_v1\nphase_period_s: 0.6\ncommand_limits: {vx: [-0.75, 1.25], vy: [-0.4, 0.4], yaw: [-0.75, 0.75], pitch: [-0.3, 0.3], roll: [-0.2, 0.2], height: [-0.06, 0.06]}\n')
     with pytest.raises(ValueError, match='observation_adapter'):
         load_policy_config(gait)
 
@@ -93,3 +93,59 @@ def test_installed_entrypoints_and_modules_have_no_old_aliases():
         assert callable(scripts[f'dog-training-locomotion-{suffix}'].load())
     for module in ('cli.posture_controller', 'cli.posture_inference_dryrun', 'go2.posture_runtime'):
         assert find_spec(f'dog_training_deploy.{module}') is None
+
+
+@pytest.mark.parametrize('gait,checkpoint', [('bound-v1', 22900), ('pronk-v3', 4995)])
+def test_promoted_gait_loads_with_verified_provenance(gait, checkpoint):
+    import hashlib
+    import json
+    import torch
+    from go2_description import repository_root
+    from dog_training_deploy.go2.locomotion_runtime import load_locomotion_policy
+
+    config = load_policy_config(repository_root() / f'robots/go2/configs/{gait}.yaml')
+    assert config.model.name == f'model_{checkpoint}.ts'
+    provenance = json.loads((config.model.parent / 'provenance.json').read_text())
+    assert hashlib.sha256(config.model.read_bytes()).hexdigest() == provenance['model_sha256']
+    assert provenance['hardware_validated'] in (None, False)
+    assert {p.name for p in config.model.parent.iterdir()} == {
+        config.model.name, config.model.name + '.meta.json', 'provenance.json',
+        f'model_{checkpoint}.pt',
+    }
+    assert hashlib.sha256(config.model.with_suffix('.ts.meta.json').read_bytes()).hexdigest() == provenance['metadata_sha256']
+    training_checkpoint = config.model.with_suffix('.pt')
+    assert hashlib.sha256(training_checkpoint.read_bytes()).hexdigest() == provenance['source_checkpoint_sha256']
+    bundle = load_locomotion_policy(config.model, device='cpu')
+    with torch.no_grad():
+        output = bundle.policy(torch.zeros(1, 50))
+    assert output.shape == (1, 12)
+    assert torch.isfinite(output).all()
+
+
+@pytest.mark.parametrize('gait', ['trot-v3', 'pace-v3', 'pronk-v3', 'bound-v1'])
+def test_cli_uses_selected_limits_before_connecting_dds(cli, gait, monkeypatch):
+    from go2_description import repository_root
+    import torch
+
+    path = repository_root() / f'robots/go2/configs/{gait}.yaml'
+    args = cli.parse_args(['--gait', str(path), '--device', 'cpu',
+                           '--command', '-2', '1', '1', '1', '1', '1'])
+    monkeypatch.setattr(cli, 'parse_args', lambda: args)
+    clamp = cli.clamp_command
+
+    class ReachedCommand(Exception):
+        pass
+
+    def check_limits(command, limits):
+        expected = [[0,1]] + [[0,0]]*5 if gait == 'bound-v1' else [
+            [-.75,1.25], [-.4,.4], [-.75,.75], [-.3,.3], [-.2,.2], [-.06,.06]]
+        torch.testing.assert_close(limits, torch.tensor(expected, dtype=torch.float32))
+        if gait == 'bound-v1':
+            assert clamp(command, limits).count_nonzero() == 0
+            torch.testing.assert_close(clamp(torch.tensor([2.,1,1,1,1,1]), limits),
+                                       torch.tensor([1.,0,0,0,0,0]))
+        raise ReachedCommand
+
+    monkeypatch.setattr(cli, 'clamp_command', check_limits)
+    with pytest.raises(ReachedCommand):
+        cli.main()

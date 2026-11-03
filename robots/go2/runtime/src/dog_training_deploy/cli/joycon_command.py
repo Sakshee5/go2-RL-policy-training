@@ -2,10 +2,10 @@
 from __future__ import annotations
 
 import time
-from dataclasses import dataclass
 
 import torch
 
+from dog_training_deploy.cli.command_event import CommandEvent
 from dog_training_deploy.go2.locomotion_runtime import clamp_command
 
 RIGHT_NAME = "Joy-Con (R)"
@@ -13,13 +13,6 @@ X_BUTTON = 2
 Y_BUTTON = 3
 R_BUTTON = 5
 DEAD_ZONE = 0.08
-
-
-@dataclass(frozen=True, slots=True)
-class JoyConEvent:
-    key: str
-    timestamp_s: float
-    epoch: int = 0
 
 
 class JoyConCommandSource:
@@ -32,7 +25,7 @@ class JoyConCommandSource:
         self._command = command.clone()
         self._limits = command_limits
         self._joy = None
-        self._events: list[JoyConEvent] = []
+        self._events: list[CommandEvent] = []
         self._buttons: set[int] = set()
         self._stopped = False
         self._await_center = False
@@ -65,7 +58,7 @@ class JoyConCommandSource:
     def snapshot(self) -> torch.Tensor:
         return self._command.clone()
 
-    def drain_events(self) -> list[JoyConEvent]:
+    def drain_events(self) -> list[CommandEvent]:
         events, self._events = self._events, []
         return events
 
@@ -81,7 +74,7 @@ class JoyConCommandSource:
         if not enabled:
             self._command.zero_()
 
-    def poll(self) -> list[JoyConEvent]:
+    def poll(self) -> list[CommandEvent]:
         if self._joy is None or not self._joy.get_init():
             self.neutralize()
             self._await_center = True
@@ -94,7 +87,7 @@ class JoyConCommandSource:
                 button = event.button
                 if button not in self._buttons:
                     if button == Y_BUTTON:
-                        self._events.append(JoyConEvent("m", time.perf_counter(), self._epoch))
+                        self._events.append(CommandEvent("m", time.perf_counter(), self._epoch))
                     elif button == X_BUTTON:
                         self._stopped = True
                         self.neutralize()

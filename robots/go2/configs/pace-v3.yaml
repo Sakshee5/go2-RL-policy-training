@@ -1,3 +1,11 @@
 model: ../../../policies/go2/pace/model_8997.ts
 observation_adapter: go2_locomotion_v1
 action_adapter: go2_joint_position_v1
+phase_period_s: 0.6
+command_limits:
+  vx: [-0.75, 1.25]
+  vy: [-0.4, 0.4]
+  yaw: [-0.75, 0.75]
+  pitch: [-0.3, 0.3]
+  roll: [-0.2, 0.2]
+  height: [-0.06, 0.06]

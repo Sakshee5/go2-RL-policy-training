@@ -1,0 +1,31 @@
+{
+  "format": "torchscript",
+  "source_checkpoint": "/home/spatil2/go2_training_monorepo/logs/rsl_rl/go2_locomotion_bound/2026-10-31_15-29-49_bound-roll-control-seed44/model_22900.pt",
+  "obs_dim": 50,
+  "action_dim": 12,
+  "hidden_dims": [
+    512,
+    256,
+    128
+  ],
+  "activation": "elu",
+  "obs_normalization": true,
+  "normalizer_eps": 0.01,
+  "default_joint_pos": [
+    -0.1,
+    0.9,
+    -1.8,
+    0.1,
+    0.9,
+    -1.8,
+    -0.1,
+    0.9,
+    -1.8,
+    0.1,
+    0.9,
+    -1.8
+  ],
+  "action_scale": 0.25,
+  "source_iter": 22900,
+  "rationale": "TorchScript keeps deploy on the existing PyTorch stack with no onnxruntime dependency. Revisit ONNX for C++/Unitree hardware."
+}

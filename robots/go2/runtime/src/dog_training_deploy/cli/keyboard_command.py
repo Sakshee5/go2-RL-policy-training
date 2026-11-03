@@ -1,168 +1,150 @@
+"""Window-based hold-to-move keyboard input with real key-release events."""
 from __future__ import annotations
 
-import os
-import select
-import sys
-import termios
-import tty
+import math
 import time
-from dataclasses import dataclass
-from threading import Lock, Thread
 
 import torch
 
-from dog_training_deploy.go2.locomotion_runtime import (
-    COMMAND_NAMES,
-    COMMAND_STEPS,
-    clamp_command,
-)
+from dog_training_deploy.cli.command_event import CommandEvent
+from dog_training_deploy.go2.locomotion_runtime import clamp_command
 
-# Incremental keyboard map for the 6D velocity and posture command.
-KEY_DELTAS = {
-    "w": (0, +1),
-    "s": (0, -1),
-    "a": (1, +1),
-    "d": (1, -1),
-    "q": (2, +1),
-    "e": (2, -1),
-    "i": (3, +1),
-    "k": (3, -1),
-    "j": (4, +1),
-    "l": (4, -1),
-    "o": (5, +1),
-    "h": (5, -1),
-}
-
-
-@dataclass(frozen=True, slots=True)
-class KeyboardEvent:
-    key: str
-    timestamp_s: float
-    epoch: int
+# Each held pair selects opposite directions; releasing both selects neutral.
+COMMAND_KEYS = (("w", "s"), ("a", "d"), ("q", "e"),
+                ("i", "k"), ("j", "l"), ("o", "h"))
+STOP_KEYS = {"x", "z", "space"}
 
 
 class KeyboardCommandSource:
-    """Read incremental 6D velocity and posture commands from a raw terminal."""
+    """Pump Pygame on the controller thread; never infer release from repeats."""
 
-    def __init__(self, command: torch.Tensor, command_limits: torch.Tensor) -> None:
-        self._lock = Lock()
-        self._command = command.clone()
+    def __init__(self, command: torch.Tensor, command_limits: torch.Tensor, *, speed: float = .5) -> None:
+        if not math.isfinite(speed) or not 0 < speed <= float(command_limits[0, 1]):
+            raise ValueError("speed must be finite, positive and within the forward command limit")
+        self._command = torch.zeros_like(command)
         self._limits = command_limits
-        self._steps = torch.tensor(
-            COMMAND_STEPS, dtype=torch.float32, device=command.device
-        )
-        self._running = False
-        self._thread: Thread | None = None
-        self._old_term: list | None = None
-        self._events: list[KeyboardEvent] = []
+        self._speed = speed
+        self._pressed: set[str] = set()
+        self._blocked: set[str] = set()
         self._epoch = 0
         self._movement_enabled = True
-        self._last_terminal_at: dict[str, float] = {"b": float("-inf"), "m": float("-inf")}
+        self._focused = True
+        self._window = None
+        self._last_display = None
 
     def start(self) -> None:
-        if not sys.stdin.isatty():
-            raise RuntimeError("Keyboard teleop requires an interactive terminal.")
-        self._old_term = termios.tcgetattr(sys.stdin)
-        tty.setcbreak(sys.stdin.fileno())
-        os.set_blocking(sys.stdin.fileno(), False)
-        self._running = True
-        self._thread = Thread(target=self._loop, name="keyboard-teleop", daemon=True)
-        self._thread.start()
-        print(
-            "Keyboard teleop: W/S vx, A/D vy, Q/E yaw, I/K pitch, J/L roll, "
-            "O/H height, X stop velocity, Z zero all, B ramp neutral, M selected action."
-        )
-        self._print_command()
+        import pygame
+
+        self._pygame = pygame
+        pygame.display.init()
+        pygame.font.init()
+        self._window = pygame.display.set_mode((780, 280))
+        pygame.display.set_caption("Go2 keyboard control")
+        self._draw()
 
     def stop(self) -> None:
-        self._running = False
-        if self._old_term is not None:
-            termios.tcsetattr(sys.stdin, termios.TCSADRAIN, self._old_term)
-            os.set_blocking(sys.stdin.fileno(), True)
-            self._old_term = None
+        self.neutralize()
+        if self._window is not None:
+            self._pygame.display.quit()
+            self._pygame.font.quit()
+            self._window = None
 
     def snapshot(self) -> torch.Tensor:
-        with self._lock:
-            return self._command.clone()
-
-    def drain_events(self) -> list[KeyboardEvent]:
-        with self._lock:
-            events = self._events
-            self._events = []
-            return events
-
-    def advance_epoch(self, epoch: int) -> None:
-        """Atomically advance the event epoch and discard unread terminal input."""
-        with self._lock:
-            self._epoch = epoch
-            self._events = []
-            if self._old_term is not None:
-                termios.tcflush(sys.stdin.fileno(), termios.TCIFLUSH)
+        return self._command.clone()
 
     def neutralize(self) -> None:
-        with self._lock:
-            self._command.zero_()
+        self._command.zero_()
+        # A stop/transition cannot re-arm keys still physically held down.
+        self._blocked.update(self._pressed)
 
     def set_movement_enabled(self, enabled: bool) -> None:
-        with self._lock:
-            self._movement_enabled = enabled
+        self._movement_enabled = enabled
+        if not enabled:
+            self.neutralize()
 
-    def _print_command(self) -> None:
-        with self._lock:
-            values = self._command.detach().cpu().tolist()
-        printable = ", ".join(
-            f"{name}={value:+.2f}" for name, value in zip(COMMAND_NAMES, values)
+    def discard_pending_input(self) -> None:
+        """Consume releases but discard requests queued during takeover/transitions."""
+        self._read_events(discard=True)
+        self.neutralize()
+
+    def advance_epoch(self, epoch: int) -> None:
+        self._epoch = epoch
+        self.discard_pending_input()
+
+    def drain_events(self) -> list[CommandEvent]:
+        events = self._read_events()
+        self._update_command()
+        self._draw()
+        return events
+
+    def _read_events(self, *, discard: bool = False) -> list[CommandEvent]:
+        pg = self._pygame
+        events = []
+        for event in pg.event.get():
+            if event.type == pg.QUIT or (event.type == pg.KEYDOWN and event.key == pg.K_ESCAPE):
+                self.neutralize()
+                raise KeyboardInterrupt
+            if event.type == pg.WINDOWFOCUSLOST:
+                self._focused = False
+                self.neutralize()
+            elif event.type == pg.WINDOWFOCUSGAINED:
+                self._focused = True
+            elif event.type == pg.KEYUP:
+                key = pg.key.name(event.key)
+                self._pressed.discard(key)
+                self._blocked.discard(key)
+            elif event.type == pg.KEYDOWN:
+                key = pg.key.name(event.key)
+                repeated = key in self._pressed or getattr(event, "repeat", False)
+                self._pressed.add(key)
+                if discard or not self._focused:
+                    self._blocked.add(key)
+                    continue
+                if repeated or key in self._blocked:
+                    continue
+                if key in STOP_KEYS:
+                    self.neutralize()
+                    events.append(CommandEvent("z", time.perf_counter(), self._epoch))
+                elif key in {"m", "b"}:
+                    events.append(CommandEvent(key, time.perf_counter(), self._epoch))
+                elif key in {"=", "+", "-"}:
+                    delta = -.1 if key == "-" else .1
+                    self._speed = min(float(self._limits[0, 1]), max(.1, round(self._speed + delta, 2)))
+                elif not self._movement_enabled or self._pressed & STOP_KEYS:
+                    self._blocked.add(key)
+        return events
+
+    def _update_command(self) -> None:
+        if not self._movement_enabled or not self._focused or self._pressed & STOP_KEYS:
+            self.neutralize()
+            return
+        active = self._pressed - self._blocked
+        # Speed controls translation. Yaw and posture have separate fixed presets.
+        presets = (self._speed, self._speed, .5, .12, .12, .03)
+        target = torch.tensor(
+            [(int(positive in active) - int(negative in active)) * value
+             for (positive, negative), value in zip(COMMAND_KEYS, presets)],
+            dtype=self._command.dtype, device=self._command.device,
         )
-        print(f"[teleop] {printable}")
+        self._command.copy_(clamp_command(target, self._limits))
 
-    def _apply_key(self, key: str) -> None:
-        changed = False
-        with self._lock:
-            changed = self._apply_key_locked(key)
-        if changed:
-            self._print_command()
-
-    def _apply_key_locked(self, key: str) -> bool:
-        """Apply a byte while holding ``_lock`` so epoch tagging is atomic."""
-        changed = False
-        now_s = time.perf_counter()
-        key = key.lower()
-        if key == "z":
-            self._command.zero_()
-            self._events.append(KeyboardEvent(key, now_s, self._epoch))
-            changed = True
-        elif key == "x":
-            self._command[:3].zero_()
-            changed = True
-        elif key in {"b", "m"}:
-            previous = self._last_terminal_at[key]
-            self._last_terminal_at[key] = now_s
-            # Account for terminal repeats even while a non-WALK epoch drops them.
-            if now_s - previous >= 0.30:
-                self._events.append(KeyboardEvent(key, now_s, self._epoch))
-                changed = True
-        elif key in KEY_DELTAS:
-            if not self._movement_enabled:
-                return False
-            dim, direction = KEY_DELTAS[key]
-            self._command[dim] += direction * self._steps[dim]
-            self._command.copy_(clamp_command(self._command, self._limits))
-            changed = True
-        return changed
-
-    def _loop(self) -> None:
-        fd = sys.stdin.fileno()
-        while self._running:
-            ready, _, _ = select.select([fd], [], [], 0.05)
-            if not ready:
-                continue
-            try:
-                with self._lock:
-                    data = os.read(fd, 64)
-                    changed = False
-                    for byte in data:
-                        changed = self._apply_key_locked(chr(byte)) or changed
-            except BlockingIOError:
-                continue
-            if changed:
-                self._print_command()
+    def _draw(self) -> None:
+        state = (self._speed, self._movement_enabled, self._focused, tuple(self._command.tolist()))
+        if state == self._last_display:
+            return
+        self._last_display = state
+        pg = self._pygame
+        self._window.fill((25, 30, 35))
+        font = pg.font.Font(None, 25)
+        status = "READY" if self._movement_enabled and self._focused else "MOVEMENT DISABLED"
+        lines = [f"Speed: {self._speed:.2f} m/s   +/- adjusts by 0.10   {status}",
+                 "Hold W/S: forward/back   A/D: strafe   Q/E: turn (0.5 rad/s)",
+                 "Hold I/K: pitch   J/L: roll (0.12 rad)   O/H: height (0.03 m)",
+                 "Release keys: neutral. Focus loss: stop. Release before restarting.",
+                 "M: selected action   B: ramp to zero / finish current action cycle",
+                 "Space / X / Z: zero commands; cancel request / finish current cycle",
+                 "Esc / close: exit (hardware damping, no standing hold)",
+                 "Command: " + ", ".join(f"{v:+.2f}" for v in self._command.tolist())]
+        for row, line in enumerate(lines):
+            self._window.blit(font.render(line, True, (235, 235, 235)), (14, 12 + row * 32))
+        pg.display.flip()
