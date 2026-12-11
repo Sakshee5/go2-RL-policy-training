@@ -4,6 +4,27 @@ An integrated checkout for Go2 motion authoring, simulation and training, policy
 
 Includes trot, pace, bound, and pronk locomotion, a separate baseline, stand-from-scratch, marking, cyclic tap, and the animator. Shared packages provide motion serialization, policy configuration, and robot assets.
 
+## Trained policies
+
+These six Go2 policies run in MuJoCo. Select a preview to watch the full rollout, or select a policy name to open its model bundle.
+
+| [Trot](policies/go2/trot/) | [Pace](policies/go2/pace/) |
+| --- | --- |
+| [![Trot rollout](docs/videos/trot.webp)](docs/videos/trot.mp4) | [![Pace rollout](docs/videos/pace.webp)](docs/videos/pace.mp4) |
+| Diagonal leg pairs step together. | The two legs on each side step together. |
+
+| [Bound](policies/go2/bound/) | [Pronk](policies/go2/pronk/) |
+| --- | --- |
+| [![Bound rollout](docs/videos/bound.webp)](docs/videos/bound.mp4) | [![Pronk rollout](docs/videos/pronk.webp)](docs/videos/pronk.mp4) |
+| The front pair and rear pair take turns pushing off. | All four legs push off together. |
+
+| [Marking](policies/go2/marking-v1/) | [Cyclic tap](policies/go2/tap-v1/) |
+| --- | --- |
+| [![Marking rollout](docs/videos/marking.webp)](docs/videos/marking.mp4) | [![Cyclic tap rollout](docs/videos/tap.webp)](docs/videos/tap.mp4) |
+| The Go2 lifts its left hind leg, holds it, then returns to stance. | The Go2 taps three times with its right front foot, then returns to stance. |
+
+For gait selection, action playback, and validation notes, see the [runtime guide](robots/go2/runtime/README.md#selected-policies).
+
 ## Start here
 
 Use Linux and Python 3.12 with uv. Run the following from this repository's root. Each application has its own locked environment; there is intentionally no root `pyproject.toml`.
